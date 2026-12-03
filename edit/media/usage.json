@@ -1244,6 +1244,12 @@
   "/journal/": {
    "t": "Journal",
    "u": {
+    "assets/nathalor.webp": [
+     "inline"
+    ],
+    "assets/l.webp": [
+     "inline"
+    ],
     "assets/thalancord.webp": [
      "inline"
     ],
@@ -1443,9 +1449,6 @@
      "inline"
     ],
     "assets/the-twlight-of-the-setting-suns.png": [
-     "inline"
-    ],
-    "assets/nathalor.webp": [
      "inline"
     ]
    }

@@ -3740,6 +3740,24 @@
         "jason"
       ],
       "everyone": true
+    },
+    "l": {
+      "path": "assets/l.webp",
+      "title": "l",
+      "tags": [],
+      "uploadedBy": "devin",
+      "date": "2026-12-03T15:14:27.709Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
