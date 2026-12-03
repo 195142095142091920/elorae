@@ -3758,6 +3758,21 @@
         "jason"
       ],
       "everyone": true
+    },
+    "perstrin-naba-elder": {
+      "path": "assets/perstrin-naba-elder.webp",
+      "title": "Perstrin Naba, Elder",
+      "tags": [
+        "Perstrin Naba",
+        "Elder"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-03T19:42:12.625Z",
+      "owner": "devin",
+      "allowed": [
+        "devin"
+      ],
+      "everyone": false
     }
   },
   "hidden": [

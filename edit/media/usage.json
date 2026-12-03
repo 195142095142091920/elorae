@@ -1861,6 +1861,14 @@
     ]
    }
   },
+  "/journal/telorins-journal/": {
+   "t": "Telorin's Journal",
+   "u": {
+    "assets/perstrin-naba-elder.webp": [
+     "inline"
+    ]
+   }
+  },
   "/journal/vaereks-journal/": {
    "t": "Vaerek's Journal",
    "u": {
