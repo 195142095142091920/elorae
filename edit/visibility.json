@@ -365,6 +365,29 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "jon-journal-1": {
+      "title": "Journal: Telorin's Journal",
+      "owner": "jon",
+      "path": "journal/telorins-journal/index.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin",
+        "jon"
+      ]
+    },
+    "jon-journal-nav": {
+      "title": "Journal: Telorin's Journal sidebar link",
+      "owner": "jon",
+      "path": "",
+      "kind": "nav",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin",
+        "jon"
+      ]
     }
   }
 }
