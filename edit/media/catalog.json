@@ -3773,6 +3773,20 @@
         "devin"
       ],
       "everyone": false
+    },
+    "sen-teloch-ini-i": {
+      "path": "assets/sen-teloch-ini-i.webp",
+      "title": "Sen Teloch Ini I",
+      "tags": [
+        "Sen Teloch Ini"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-04T02:24:12.137Z",
+      "owner": "devin",
+      "allowed": [
+        "devin"
+      ],
+      "everyone": false
     }
   },
   "hidden": [
