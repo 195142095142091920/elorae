@@ -321,9 +321,9 @@ main.read .ee-editable img { max-width: 100%; height: auto; vertical-align: midd
 #ee-stylebar .ee-al-btn svg { width: 14px; height: 12px; display: block; }
 #ee-stylebar .ee-al-btn[aria-pressed="true"] { color: #f3eee6; }
 #ee-stylebar #ee-al-cycle { display: none; }
-.ee-al-left, html body .ee-al-left.ee-al-left.ee-al-left { text-align: left; }
-.ee-al-center, html body .ee-al-center.ee-al-center.ee-al-center { text-align: center; }
-.ee-al-right, html body .ee-al-right.ee-al-right.ee-al-right { text-align: right; }
+.ee-al-left, html body .ee-al-left.ee-al-left.ee-al-left.ee-al-left.ee-al-left { text-align: left; }
+.ee-al-center, html body .ee-al-center.ee-al-center.ee-al-center.ee-al-center.ee-al-center { text-align: center; }
+.ee-al-right, html body .ee-al-right.ee-al-right.ee-al-right.ee-al-right.ee-al-right { text-align: right; }
 /* Gallery: what a click on a picture does (pages with hero art). */
 
 
@@ -387,16 +387,16 @@ html.ee-page-editing main.ee-page .ee-locked {
 /* Editor point sizes (toolbar Size menu). Work on inline spans AND whole paragraphs
    (p.ee-pt-*), so the line box shrinks too; the repeated class out-ranks the article,
    journal and lore paragraph rules (e.g. body.article .art-sec .art-life). */
-.ee-pt-10, html body .ee-pt-10.ee-pt-10.ee-pt-10 { font-size: calc((10pt) * var(--fs,1.5094)); }
-.ee-pt-11, html body .ee-pt-11.ee-pt-11.ee-pt-11 { font-size: calc((11pt) * var(--fs,1.5094)); }
-.ee-pt-12, html body .ee-pt-12.ee-pt-12.ee-pt-12 { font-size: calc((12pt) * var(--fs,1.5094)); }
-.ee-pt-14, html body .ee-pt-14.ee-pt-14.ee-pt-14 { font-size: calc((14pt) * var(--fs,1.5094)); }
-.ee-pt-16, html body .ee-pt-16.ee-pt-16.ee-pt-16 { font-size: calc((16pt) * var(--fs,1.5094)); }
-.ee-pt-18, html body .ee-pt-18.ee-pt-18.ee-pt-18 { font-size: calc((18pt) * var(--fs,1.5094)); }
-.ee-pt-20, html body .ee-pt-20.ee-pt-20.ee-pt-20 { font-size: calc((20pt) * var(--fs,1.5094)); }
-.ee-pt-24, html body .ee-pt-24.ee-pt-24.ee-pt-24 { font-size: calc((24pt) * var(--fs,1.5094)); }
-html body .ee-serif.ee-serif.ee-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
-html body .ee-sans.ee-sans.ee-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.ee-pt-10, html body .ee-pt-10.ee-pt-10.ee-pt-10.ee-pt-10.ee-pt-10 { font-size: calc((10pt) * var(--fs,1.5094)); }
+.ee-pt-11, html body .ee-pt-11.ee-pt-11.ee-pt-11.ee-pt-11.ee-pt-11 { font-size: calc((11pt) * var(--fs,1.5094)); }
+.ee-pt-12, html body .ee-pt-12.ee-pt-12.ee-pt-12.ee-pt-12.ee-pt-12 { font-size: calc((12pt) * var(--fs,1.5094)); }
+.ee-pt-14, html body .ee-pt-14.ee-pt-14.ee-pt-14.ee-pt-14.ee-pt-14 { font-size: calc((14pt) * var(--fs,1.5094)); }
+.ee-pt-16, html body .ee-pt-16.ee-pt-16.ee-pt-16.ee-pt-16.ee-pt-16 { font-size: calc((16pt) * var(--fs,1.5094)); }
+.ee-pt-18, html body .ee-pt-18.ee-pt-18.ee-pt-18.ee-pt-18.ee-pt-18 { font-size: calc((18pt) * var(--fs,1.5094)); }
+.ee-pt-20, html body .ee-pt-20.ee-pt-20.ee-pt-20.ee-pt-20.ee-pt-20 { font-size: calc((20pt) * var(--fs,1.5094)); }
+.ee-pt-24, html body .ee-pt-24.ee-pt-24.ee-pt-24.ee-pt-24.ee-pt-24 { font-size: calc((24pt) * var(--fs,1.5094)); }
+html body .ee-serif.ee-serif.ee-serif.ee-serif.ee-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
+html body .ee-sans.ee-sans.ee-sans.ee-sans.ee-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 
 /* Index organizer: where a dragged card will land */
 html.ee-index-org a.index-card.ee-index-before { box-shadow: -3px 0 0 0 rgba(243,238,230,.85); }
@@ -872,3 +872,10 @@ html.ee-page-editing .ee-page figure img { cursor: pointer; }
 @keyframes ee-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ee-stale-ic { animation: none; } }
 #ee-panel .ee-galm-upbtn[hidden] { display: none !important; }
+
+/* Toolbar note when a pick has nothing to act on: floats above the style bar, never takes clicks. */
+#ee-stylenote { position: fixed; z-index: 9061; left: 50%; bottom: calc(120px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(460px, calc(100vw - 32px)); box-sizing: border-box; pointer-events: none;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(243,238,230,.12); background: rgba(11,11,11,.96); color: #f3eee6;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: calc((12px) * var(--ee-px, 1.2075)); letter-spacing: .04em; line-height: 1.4; }
+/* The save/success toast floats right over the style bar for ~3.5s; it must not swallow a press meant for a bar control. */
+#ee-toast { pointer-events: none; }

@@ -728,6 +728,20 @@
     { id: "cap", label: "Cap", cls: "ee-caption" }
   ];
   var savedStyleRange = null;
+  // A toolbar pick that has nothing to act on says so (a silent no-op reads as a flaky editor).
+  // Own little note (not EloraeToast: that is a click-catching success pill that would sit on top of
+  // the style bar and swallow the next press).
+  function styleNotice(msg) {
+    try {
+      var n = $("ee-stylenote"); if (n) n.remove();
+      n = el("div", { id: "ee-stylenote", role: "status", "data-ee-ui": "1" }); n.textContent = msg;
+      var sb = $("ee-stylebar");
+      if (sb && !sb.hidden) { var r = sb.getBoundingClientRect(); if (r.height) n.style.bottom = Math.round(window.innerHeight - r.top + 8) + "px"; }
+      document.body.appendChild(n);
+      clearTimeout(styleNotice.t); styleNotice.t = setTimeout(function () { if (n.parentNode) n.remove(); }, 2600);
+    } catch (e) {}
+  }
+  var barPressAt = 0;
   function captureStyleRange() {
     var sel = window.getSelection && window.getSelection();
     if (!sel || !sel.rangeCount) return;
@@ -773,6 +787,24 @@
     try { fn(); } catch (e) {}
     captureStyleRange();
   }
+  /* Bold / Italic / Underline / Link run through execCommand, whose own undo history breaks as soon
+     as one of our class/span changes (Size, Font, Block, Alignment) touches the same text. So these
+     record the same before/after block snapshots as the style changes: Ctrl+Z / Ctrl+Shift+Z walk
+     every toolbar change in order, whichever kind it was. */
+  function runInlineCommand(fn) {
+    restoreStyleRange();
+    var sel = window.getSelection && window.getSelection(), blocks = [];
+    try {
+      var root = state.page ? state.page.el : selectionEditable();
+      if (sel && sel.rangeCount && root && root.contains(sel.getRangeAt(0).commonAncestorContainer)) blocks = targetBlocks(sel.getRangeAt(0), root);
+    } catch (e0) {}
+    var before = blocks.map(snapBlock);
+    try { fn(); } catch (e) {}
+    var entry = before.map(function (b) { return { el: b.el, html: b.html, cls: b.cls, html2: b.el.innerHTML, cls2: b.el.getAttribute("class") }; })
+      .filter(function (x) { return x.el.isConnected && (x.html !== x.html2 || x.cls !== x.cls2); });
+    if (entry.length) { styleUndo.push(entry); if (styleUndo.length > 60) styleUndo.shift(); styleRedo = []; markDirty(); }
+    captureStyleRange();
+  }
   function ensureStyleBar() {
     if (!state.editing) { removeStyleBar(); return; }
     var b = $("ee-stylebar");
@@ -786,7 +818,15 @@
         if (e.target.closest && e.target.closest("button")) e.preventDefault();
       });
       b.addEventListener("focusin", function () { captureStyleRange(); });
+      // Touch/pen: the page selection can be cleared before a "mousedown" ever fires, so
+      // note the press here (keeps the bar from hiding under the finger, see onSelChange).
+      b.addEventListener("pointerdown", function () { barPressAt = Date.now(); captureStyleRange(); });
     }
+    // Built once per edit session: editBar() runs again after saves, art changes and so on,
+    // and rebuilding the selects then threw away an open dropdown (the pick never landed).
+    var kind = state.page ? "page" : "blocks";
+    if (b.getAttribute("data-built") === kind) { positionStyleBar(); return; }
+    b.setAttribute("data-built", kind);
     b.innerHTML =
       '<select id="ee-font" aria-label="Font" title="Font">' +
         '<option value="" hidden selected>Font</option>' +
@@ -830,10 +870,10 @@
       runStyleCommand(function () { applyBlockStyle(v); });
     };
     $("ee-bold").onclick = function () {
-      runStyleCommand(function () { document.execCommand("bold", false, null); });
+      runInlineCommand(function () { document.execCommand("bold", false, null); });
     };
     $("ee-italic").onclick = function () {
-      runStyleCommand(function () { document.execCommand("italic", false, null); });
+      runInlineCommand(function () { document.execCommand("italic", false, null); });
     };
     Array.prototype.forEach.call(b.querySelectorAll("[data-al]"), function (btn) {
       btn.onclick = function () { runStyleCommand(function () { applyAlign(btn.getAttribute("data-al")); }); };
@@ -842,7 +882,7 @@
       runStyleCommand(function () { applyAlign(ALIGNS[(ALIGNS.indexOf(currentAlign()) + 1) % 3]); });
     };
     $("ee-link").onclick = function () {
-      runStyleCommand(function () {
+      runInlineCommand(function () {
         var cur = "";
         try {
           var n = window.getSelection() && window.getSelection().anchorNode;
@@ -896,7 +936,9 @@
   var FAMILIES = {
     size: { re: /^ee-(pt-\d+|size-(sm|md|lg))$/, valid: /^(10|11|12|14|16|18|20|24)$/, cls: function (v) { return "ee-pt-" + v; } },
     font: { re: /^ee-(serif|sans)$/, valid: /^(serif|sans)$/, cls: function (v) { return "ee-" + v; } },
-    cap: { re: /^ee-caption$/, valid: /^cap$/, cls: function () { return "ee-caption"; }, toggle: true },
+    // Caption is a whole-block style (it sets its own size): never an inline span, or a later Size pick on
+    // the same words could not reach the text inside the caption span.
+    cap: { re: /^ee-caption$/, valid: /^cap$/, cls: function () { return "ee-caption"; }, toggle: true, block: true },
     head: { re: /^ee-(h2|h3|caption)$/, valid: /^(h2|h3|cap)$/, cls: function (v) { return v === "cap" ? "ee-caption" : "ee-" + v; } },
     // Alignment is always a whole-block class (never an inline span). Left is the default:
     // the class is dropped, unless the block is centred by the page itself.
@@ -995,10 +1037,13 @@
     try { r.setStart(block, 0); r.setEnd(node, off); } catch (e) { return 0; }
     return r.toString().length;
   }
-  function pointAt(block, n) {
+  // Text position n inside a block. A range START sitting exactly on the boundary between two text
+  // nodes goes into the NEXT one (forStart), so after a style change the selection starts inside
+  // the freshly styled text, not just before it (a later pick then sees the span as part of it).
+  function pointAt(block, n, forStart) {
     var w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), t, last = null;
     while ((t = w.nextNode())) {
-      if (n <= t.nodeValue.length) return { node: t, off: n };
+      if (n < t.nodeValue.length || (n === t.nodeValue.length && !forStart)) return { node: t, off: n };
       n -= t.nodeValue.length; last = t;
     }
     return last ? { node: last, off: last.nodeValue.length } : { node: block, off: block.childNodes.length };
@@ -1045,6 +1090,28 @@
       if (!sp.hasAttribute("class") || (sp.getAttribute("class") || "").split(/\s+/).some(function (c) { return re.test(c); })) sp.remove();
     });
   }
+  // Keep inline style spans tidy after a partial change: no empty ee-/bare spans, and neighbouring
+  // spans with exactly the same class are one span (repeated picks must not pile up fragments).
+  function tidySpans(block) {
+    Array.prototype.forEach.call(block.querySelectorAll("span[style]"), function (sp) { if (!sp.getAttribute("style").trim()) sp.removeAttribute("style"); });
+    Array.prototype.slice.call(block.querySelectorAll("span")).forEach(function (sp) {
+      if (!sp.isConnected || sp.textContent || sp.querySelector("img,br")) return;
+      if (!sp.attributes.length || (sp.attributes.length === 1 && sp.hasAttribute("class") && /^(\s*ee-[\w-]+\s*)+$/.test(sp.getAttribute("class")))) sp.remove();
+    });
+    var again = true;
+    while (again) {
+      again = false;
+      var spans = block.querySelectorAll("span[class]");
+      for (var i = 0; i < spans.length; i++) {
+        var a = spans[i], b = a.nextSibling;
+        if (a.attributes.length !== 1 || !b || b.nodeType !== 1 || b.tagName !== "SPAN" || b.attributes.length !== 1) continue;
+        if (!/^(\s*ee-[\w-]+\s*)+$/.test(a.getAttribute("class")) || a.getAttribute("class") !== b.getAttribute("class")) continue;
+        while (b.firstChild) a.appendChild(b.firstChild);
+        b.remove(); a.normalize(); again = true; break;
+      }
+    }
+    block.normalize();
+  }
   function selectBetween(a, b) {
     var sel = window.getSelection(), r = document.createRange();
     r.setStartAfter(a); r.setEndBefore(b);
@@ -1080,8 +1147,8 @@
     var startOff = textOffset(block, sm, 0), endOff = textOffset(block, em, 0);
     sm.remove(); em.remove();
     dropEmptyFamilySpans(block, re);
-    block.normalize();
-    var p1 = pointAt(block, startOff), p2 = pointAt(block, endOff);
+    tidySpans(block);
+    var p1 = pointAt(block, startOff, true), p2 = pointAt(block, endOff);
     try {
       var r = document.createRange(); r.setStart(p1.node, p1.off); r.setEnd(p2.node, p2.off);
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
@@ -1097,12 +1164,12 @@
     if (value && !F.valid.test(value)) return;
     var cls = value ? F.cls(value) : "";
     var sel = window.getSelection && window.getSelection();
-    if (!sel || !sel.rangeCount) return;
+    if (!sel || !sel.rangeCount) { styleNotice("Click in the text first."); return; }
     var range = sel.getRangeAt(0);
     var root = state.page ? state.page.el : selectionEditable();
-    if (!root || !root.contains(range.commonAncestorContainer)) return;
+    if (!root || !root.contains(range.commonAncestorContainer)) { styleNotice("Click in the text first."); return; }
     var blocks = targetBlocks(range, root);
-    if (!blocks.length) return;
+    if (!blocks.length) { styleNotice("This part of the page can't take that style."); return; }
     var before = blocks.map(snapBlock);
     var whole = F.block || range.collapsed || blocks.length > 1 || coversBlock(range, blocks[0]);
     if (whole) {
@@ -1122,10 +1189,10 @@
           }
         }
         if (F.post) F.post(b);
-        b.normalize();
+        tidySpans(b);
       });
       try {
-        var p1 = pointAt(first, so), p2 = pointAt(last, eo);
+        var p1 = pointAt(first, so, true), p2 = so === eo && first === last ? p1 : pointAt(last, eo);
         var r = document.createRange(); r.setStart(p1.node, p1.off); r.setEnd(p2.node, p2.off);
         sel.removeAllRanges(); sel.addRange(r);
       } catch (e) {}
@@ -1175,6 +1242,45 @@
     markDirty();
     return true;
   }
+  /* Block format: swap each target block for a new element of the wanted tag, moving the
+     children over untouched (so <br> lines, links, spans and sizes inside survive), then
+     put the selection back. One undo entry for the whole change. */
+  function retagBlocks(blocks, tag) {
+    var sel = window.getSelection(), r0 = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    var first = blocks[0], last = blocks[blocks.length - 1];
+    var so = r0 ? textOffset(first, r0.startContainer, r0.startOffset) : 0;
+    var eo = r0 ? textOffset(last, r0.endContainer, r0.endOffset) : 0;
+    var pairs = [];
+    var made = blocks.map(function (b) {
+      if (b.tagName.toLowerCase() === tag) return b;
+      var n = document.createElement(tag);
+      Array.prototype.forEach.call(b.attributes, function (a) { if (a.name !== "class") n.setAttribute(a.name, a.value); });
+      var al = (b.className.match(/\bee-al-\w+/) || [""])[0];
+      if (al) n.className = al;
+      while (b.firstChild) n.appendChild(b.firstChild);
+      b.parentNode.replaceChild(n, b);
+      fixBlockClass(n);
+      pairs.push({ from: b, to: n, html: n.innerHTML, cls: n.getAttribute("class") });
+      return n;
+    });
+    if (!pairs.length) return;
+    try {
+      var p1 = pointAt(made[0], so, true), p2 = so === eo && made.length === 1 ? p1 : pointAt(made[made.length - 1], eo);
+      var r = document.createRange(); r.setStart(p1.node, p1.off); r.setEnd(p2.node, p2.off);
+      sel.removeAllRanges(); sel.addRange(r);
+    } catch (e) {}
+    function swap(a, b, i) { while (a.firstChild) b.appendChild(a.firstChild); a.parentNode.replaceChild(b, a); }
+    var entry = [];
+    entry.custom = {
+      canUndo: function () { return pairs.every(function (x) { return x.to.isConnected && !x.from.isConnected && x.to.innerHTML === x.html && x.to.getAttribute("class") === x.cls; }); },
+      canRedo: function () { return pairs.every(function (x) { return x.from.isConnected && !x.to.isConnected && x.from.innerHTML === x.html; }); },
+      undo: function () { pairs.forEach(function (x) { swap(x.to, x.from); }); caretInto(pairs[0].from, true); },
+      redo: function () { pairs.forEach(function (x) { swap(x.from, x.to); }); caretInto(pairs[0].to, true); }
+    };
+    styleUndo.push(entry); if (styleUndo.length > 60) styleUndo.shift();
+    styleRedo = [];
+    markDirty();
+  }
   function applyFont(id) {
     if (!id) return;
     applyFamily("font", id === "default" ? "" : id);
@@ -1188,25 +1294,19 @@
     if (state.page) {
       if (id === "cap") { applyFamily("cap", "cap"); return; }
       // Heading = the page's own section heading (h2), Subheading = h3; both take the
-      // page's real heading styles. formatBlock keeps native undo but drops classes, so
-      // paragraphs get their body class (art-life …) back and headings carry none.
+      // page's real heading styles; paragraphs get their body class (art-life …) back and
+      // headings carry none. Done by hand (retagBlocks), NOT execCommand("formatBlock"):
+      // formatBlock converts only the caret's visual LINE, so in a paragraph with <br> line
+      // breaks (most journal paragraphs) just the first line became the heading and the rest
+      // was left as loose text beside it (and a <br><br> was later squashed on save).
       var tag = { p: "p", h2: "h2", h3: "h3" }[id];
       if (!tag) return;
       var sel = window.getSelection(), root = state.page.el;
-      if (!sel || !sel.rangeCount || !root.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
-      var r0 = sel.getRangeAt(0);
-      var blocks = targetBlocks(r0, root).filter(function (b) { return /^(P|H[1-6]|DIV)$/.test(b.tagName); });
-      if (!blocks.length) return;
-      var als = blocks.map(function (b) { return (b.className.match(/\bee-al-\w+/) || [""])[0]; });
-      document.execCommand("formatBlock", false, tag);
-      var r1 = sel.rangeCount ? sel.getRangeAt(0) : null;
-      var after = r1 ? targetBlocks(r1, root) : [];
-      after.forEach(fixBlockClass);
-      // formatBlock drops classes: put each block's alignment back (same order).
-      if (after.length === als.length) after.forEach(function (b, i) { if (als[i] && !b.classList.contains(als[i])) b.classList.add(als[i]); });
-      var lf = leafOf(selNode(), root);
-      if (lf) fixBlockClass(lf);
-      markDirty();
+      if (!sel || !sel.rangeCount || !root.contains(sel.getRangeAt(0).commonAncestorContainer)) { styleNotice("Click in the text first."); return; }
+      var blocks = targetBlocks(sel.getRangeAt(0), root).filter(function (b) { return /^(P|H[1-6]|DIV)$/.test(b.tagName); });
+      if (!blocks.length) { styleNotice("Paragraph and heading styles only apply to body paragraphs and headings."); return; }
+      retagBlocks(blocks, tag);
+      captureStyleRange();
       return;
     }
     applyFamily("head", id === "p" ? "" : id);
@@ -1221,7 +1321,7 @@
       captureStyleRange();
       b.hidden = false;
       syncAlignButtons();
-    } else if (!onBar) {
+    } else if (!onBar && Date.now() - barPressAt > 1000) {
       b.hidden = true;
     }
     positionStyleBar();
@@ -2314,6 +2414,10 @@
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && state.page) {
       var ak = { l: "left", e: "center", r: "right" }[(e.key || "").toLowerCase()];
       if (ak && !isTitleField(e.target) && !isTitleField(selNode())) { e.preventDefault(); applyAlign(ak); return; }
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && state.page && !isTitleField(e.target) && !isTitleField(selNode())) {
+      var ik = { b: "bold", i: "italic", u: "underline" }[(e.key || "").toLowerCase()];
+      if (ik) { e.preventDefault(); runInlineCommand(function () { document.execCommand(ik, false, null); }); return; }
     }
     if (e.key === "Enter" && !e.isComposing) {
       e.preventDefault();

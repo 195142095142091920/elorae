@@ -5029,16 +5029,16 @@ body.article .art-life:empty { min-height: 1.65em; }
 /* Editor point sizes (toolbar Size menu). Work on inline spans AND whole paragraphs
    (p.ee-pt-*), so the line box shrinks too; the repeated class out-ranks the article,
    journal and lore paragraph rules (e.g. body.article .art-sec .art-life). */
-.ee-pt-10, html body .ee-pt-10.ee-pt-10.ee-pt-10 { font-size: calc((10pt) * var(--fs,1.5094)); }
-.ee-pt-11, html body .ee-pt-11.ee-pt-11.ee-pt-11 { font-size: calc((11pt) * var(--fs,1.5094)); }
-.ee-pt-12, html body .ee-pt-12.ee-pt-12.ee-pt-12 { font-size: calc((12pt) * var(--fs,1.5094)); }
-.ee-pt-14, html body .ee-pt-14.ee-pt-14.ee-pt-14 { font-size: calc((14pt) * var(--fs,1.5094)); }
-.ee-pt-16, html body .ee-pt-16.ee-pt-16.ee-pt-16 { font-size: calc((16pt) * var(--fs,1.5094)); }
-.ee-pt-18, html body .ee-pt-18.ee-pt-18.ee-pt-18 { font-size: calc((18pt) * var(--fs,1.5094)); }
-.ee-pt-20, html body .ee-pt-20.ee-pt-20.ee-pt-20 { font-size: calc((20pt) * var(--fs,1.5094)); }
-.ee-pt-24, html body .ee-pt-24.ee-pt-24.ee-pt-24 { font-size: calc((24pt) * var(--fs,1.5094)); }
-html body .ee-serif.ee-serif.ee-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
-html body .ee-sans.ee-sans.ee-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.ee-pt-10, html body .ee-pt-10.ee-pt-10.ee-pt-10.ee-pt-10.ee-pt-10 { font-size: calc((10pt) * var(--fs,1.5094)); }
+.ee-pt-11, html body .ee-pt-11.ee-pt-11.ee-pt-11.ee-pt-11.ee-pt-11 { font-size: calc((11pt) * var(--fs,1.5094)); }
+.ee-pt-12, html body .ee-pt-12.ee-pt-12.ee-pt-12.ee-pt-12.ee-pt-12 { font-size: calc((12pt) * var(--fs,1.5094)); }
+.ee-pt-14, html body .ee-pt-14.ee-pt-14.ee-pt-14.ee-pt-14.ee-pt-14 { font-size: calc((14pt) * var(--fs,1.5094)); }
+.ee-pt-16, html body .ee-pt-16.ee-pt-16.ee-pt-16.ee-pt-16.ee-pt-16 { font-size: calc((16pt) * var(--fs,1.5094)); }
+.ee-pt-18, html body .ee-pt-18.ee-pt-18.ee-pt-18.ee-pt-18.ee-pt-18 { font-size: calc((18pt) * var(--fs,1.5094)); }
+.ee-pt-20, html body .ee-pt-20.ee-pt-20.ee-pt-20.ee-pt-20.ee-pt-20 { font-size: calc((20pt) * var(--fs,1.5094)); }
+.ee-pt-24, html body .ee-pt-24.ee-pt-24.ee-pt-24.ee-pt-24.ee-pt-24 { font-size: calc((24pt) * var(--fs,1.5094)); }
+html body .ee-serif.ee-serif.ee-serif.ee-serif.ee-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
+html body .ee-sans.ee-sans.ee-sans.ee-sans.ee-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 
 /* Editor Block menu: a Heading added inside a section reads like the section's own heading
    (spaced from the text above); a Subheading is a quiet serif line in the body face. */
@@ -5052,9 +5052,9 @@ body.article .art-sec > h3:first-child { margin-top: 0; }
 
 /* Editor alignment (style bar left / center / right): whole-block classes on paragraphs,
    headings and captions; the repeated class out-ranks article, journal and lore rules. */
-.ee-al-left, html body .ee-al-left.ee-al-left.ee-al-left { text-align: left; }
-.ee-al-center, html body .ee-al-center.ee-al-center.ee-al-center { text-align: center; }
-.ee-al-right, html body .ee-al-right.ee-al-right.ee-al-right { text-align: right; }
+.ee-al-left, html body .ee-al-left.ee-al-left.ee-al-left.ee-al-left.ee-al-left { text-align: left; }
+.ee-al-center, html body .ee-al-center.ee-al-center.ee-al-center.ee-al-center.ee-al-center { text-align: center; }
+.ee-al-right, html body .ee-al-right.ee-al-right.ee-al-right.ee-al-right.ee-al-right { text-align: right; }
 
 /* No page backdrop: the readability scrim behind .read (inset -340px) is invisible on black and only
    made the page scroll sideways; keep it inside the column. */
