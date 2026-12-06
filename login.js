@@ -188,8 +188,8 @@ function loginScriptBase() {
 }
 
 function indexHref() {
-  /* Guest / quiet leave: root Index entry (no login gate, no login prompt). */
-  return "/index/ancients/";
+  /* Guest / quiet leave: the site home, which is the Journal (Alku, Dec 6 2026). */
+  return "/journal/";
 }
 
 function loginHref() {
