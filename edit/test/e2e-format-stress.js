@@ -21,7 +21,7 @@ const results = [];
 function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); if (!ok || process.env.VERBOSE) console.log((ok ? "PASS " : "FAIL ") + name + (detail ? "  — " + detail : "")); }
 const VPS = { desktop: { width: 1366, height: 860 }, phone: { width: 390, height: 844 } };
 const PAGES = [
-  ["article", "articles/aghor/"], ["article (Codex layout)", "articles/vaerek/"], ["private article", "articles/cressana/"],
+  ["article", "articles/aghor/"], ["article (Codex layout)", "articles/vaerek/"], ["private article", "articles/nilarem-kavari/"],
   ["journal (long, flow)", "journal/"], ["journal chapter page", "journal/telorins-journal/"], ["ghostly-wanderer journal", "journal/ghostly-wanderer/my-tale/"],
   ["player page", "players/devin/"], ["atlas page", "atlas/hesk/"], ["codex page", "codex/magics/"], ["codex book", "codex/lore/"]
 ];

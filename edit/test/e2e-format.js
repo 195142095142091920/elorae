@@ -211,12 +211,28 @@ async function gwTests(browser, vpName) {
   await ctx.close();
 }
 
+async function emptyTests(browser, vpName) {
+  // A brand-new article: one EMPTY body paragraph. The toolbar must work there before any text exists.
+  const { ctx, page, errs } = await open(browser, VPS[vpName], "articles/cressana/");
+  await page.evaluate(() => { const p = document.querySelector("#lore p"); p.scrollIntoView({ block: "center" }); const r = document.createRange(); r.setStart(p, 0); r.collapse(true); window.EloraeEditor.state.page.el.focus(); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+  await pick(page, "#ee-block", "h2");
+  await page.keyboard.type("Hello");
+  let h = await page.evaluate(() => document.querySelector("#lore").innerHTML);
+  check(`[${vpName}] empty paragraph → Heading, then typing lands in the h2`, /<h2>Hello<\/h2>/.test(h), h);
+  await pick(page, "#ee-block", "p"); await pick(page, "#ee-size", "18");
+  await page.keyboard.type(" there");
+  h = await page.evaluate(() => document.querySelector("#lore").innerHTML);
+  check(`[${vpName}] …back to Paragraph + Size 18, typing continues in the same paragraph`, /<p class="art-life ee-pt-18">Hello there<\/p>/.test(h), h);
+  check(`[${vpName}] no page errors`, errs.length === 0, errs.join(" | "));
+  await ctx.close();
+}
+
 (async () => {
   fs.mkdirSync(process.env.SHOTS || "/tmp/ee-format", { recursive: true });
   const srv = await serverForTests(); BASE = srv.base;
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox"] });
   try {
-    for (const vp of ["desktop", "phone"]) for (const [n, fn] of [["block", blockTests], ["save", saveTests], ["bar", barTests], ["gw", gwTests]]) {
+    for (const vp of ["desktop", "phone"]) for (const [n, fn] of [["block", blockTests], ["save", saveTests], ["bar", barTests], ["gw", gwTests], ["empty", emptyTests]]) {
       try { await fn(browser, vp); } catch (e) { check(`[${vp}] ${n} stage ran without exceptions`, false, e.stack.split("\n").slice(0, 3).join(" ")); }
     }
   } finally { await browser.close(); srv.close(); }
