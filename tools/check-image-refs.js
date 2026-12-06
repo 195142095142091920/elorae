@@ -14,8 +14,27 @@ const { execSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 
+function unescapeHtml(s) {
+  return String(s).replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos|nbsp);/g, (all, ent) => {
+    const e = ent.toLowerCase();
+    if (e === "amp") return "&";
+    if (e === "lt") return "<";
+    if (e === "gt") return ">";
+    if (e === "quot") return "\"";
+    if (e === "apos") return "'";
+    if (e === "nbsp") return " ";
+    if (e.charAt(0) === "#") {
+      const n = e.charAt(1) === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      if (Number.isFinite(n) && n >= 0 && n <= 0x10ffff) {
+        try { return String.fromCodePoint(n); } catch (err) { return all; }
+      }
+    }
+    return all;
+  });
+}
+
 function assetFromSrc(src) {
-  const raw = String(src == null ? "" : src).trim();
+  const raw = unescapeHtml(String(src == null ? "" : src).trim());
   if (!raw) return { kind: "empty", src: raw };
   if (/^(data:|blob:|about:|javascript:)/i.test(raw)) return { kind: "special", src: raw };
   let u = raw.split("?")[0].split("#")[0];
@@ -32,6 +51,8 @@ function assetFromSrc(src) {
 }
 
 function imgSrcs(html) {
+  // HTML comments may contain example <img> tags (e.g. "swap in <img src=...>"). Those are not live refs.
+  html = String(html == null ? "" : html).replace(/<!--[\s\S]*?-->/g, "");
   const srcs = [];
   const re = /<img\b[^>]*>/gi;
   let m;
@@ -99,6 +120,6 @@ function main(argv) {
   return result.missing.length ? 1 : 0;
 }
 
-module.exports = { assetFromSrc, imgSrcs, listedHtml, checkFiles, formatReport, main, ROOT };
+module.exports = { unescapeHtml, assetFromSrc, imgSrcs, listedHtml, checkFiles, formatReport, main, ROOT };
 
 if (require.main === module) process.exit(main());

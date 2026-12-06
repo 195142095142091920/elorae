@@ -26,6 +26,13 @@ check("assetFromSrc blob", a5.kind === "special");
 const a6 = C.assetFromSrc("https://example.com/x.png");
 check("assetFromSrc external", a6.kind === "external");
 
+const a7 = C.assetFromSrc("/assets/Galand&#x27;s First Flight.png");
+check("assetFromSrc html entity apostrophe", a7.kind === "asset" && a7.rel === "assets/Galand's First Flight.png", JSON.stringify(a7));
+
+const commented = '<!-- No art yet: <img src="/assets/..."> and drop no-art when art exists. -->\n<img src="/assets/exists.webp">';
+const csrc = C.imgSrcs(commented);
+check("imgSrcs skips tags inside HTML comments", csrc.length === 1 && csrc[0] === "/assets/exists.webp", JSON.stringify(csrc));
+
 const html = '<p>x</p><figure><img src="/assets/exists.webp" alt="ok"></figure>' +
   '<figure><img src="/assets/missing.webp" alt="dead"></figure>' +
   '<img src="">' +
