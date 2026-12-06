@@ -1,7 +1,8 @@
 /* E2E: pictures with captions in the editor (editor.js ic1).
    Image on the edit bar -> gallery (insert-only) -> <figure><img><figcaption> at the caret, caption
-   placeholder, empty captions never saved, Add / Remove caption on existing pictures (Journal),
-   upload (2400px WebP shrink) as a captioned figure, players only on their own pages without
+   placeholder, empty captions never saved, Add / Remove caption and Remove image on existing pictures (Journal),
+   upload (2400px WebP shrink) as a captioned figure, save strips a confirmed-broken image,
+   players only on their own pages without
    upload, rich paste still works. Run: PLAYWRIGHT=<path> CHROME=/usr/bin/google-chrome node edit/test/e2e-caption.js
    SHOTS=<dir> also writes img-caption-edit-1440.png. */
 "use strict";
@@ -160,6 +161,51 @@ const figs = (t) => (t.match(/<figure>[\s\S]*?<\/figure>/g) || []);
     check("journal: upload saved as a 2400px WebP in assets/", !!webp && sz && Math.max(sz.w, sz.h) === 2400, webp + " " + JSON.stringify(sz));
     check("journal: uploaded picture inserted as a captioned figure", webp && new RegExp('<figure><img src="/' + webp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" alt="Wide Test Art"><figcaption>Uploaded and captioned</figcaption></figure>').test(j1), (j1.match(/<figure><img src="\/assets\/wide[^>]*>.{0,80}/) || [""])[0]);
     check("journal: captions unchanged elsewhere (count)", (j1.match(/<figcaption>/g) || []).length === jcap0 + 1, (j1.match(/<figcaption>/g) || []).length + " vs " + jcap0);
+
+    // Remove image: delete the just-uploaded figure and confirm the save drops it.
+    await openEdit(page, J);
+    const leaf = webp && webp.split("/").pop();
+    const removed = await page.evaluate((name) => {
+      const im = name && Array.from(document.querySelectorAll("main figure img")).find((el) => {
+        const src = el.getAttribute("src") || "";
+        const orig = el.getAttribute("data-eimg-orig") || "";
+        return src.indexOf(name) >= 0 || orig.indexOf(name) >= 0;
+      });
+      if (!im) return false;
+      im.scrollIntoView({ block: "center" });
+      im.click();
+      return true;
+    }, leaf);
+    check("journal: found the uploaded picture to remove", removed);
+    await page.waitForSelector('#ee-cap-tools [data-cap="del"]', { timeout: 5000 });
+    check("journal: clicking a picture offers Remove image", (await page.textContent("#ee-cap-tools")).includes("Remove image"));
+    await page.click('#ee-cap-tools [data-cap="del"]');
+    const goneLive = await page.evaluate((name) => !Array.from(document.querySelectorAll("main figure img")).some((el) => {
+      const src = el.getAttribute("src") || "";
+      const orig = el.getAttribute("data-eimg-orig") || "";
+      return name && (src.indexOf(name) >= 0 || orig.indexOf(name) >= 0);
+    }), leaf);
+    check("journal: Remove image drops the figure from the page", goneLive);
+    await saveNow(page);
+    const j2 = T(JP);
+    check("journal: both Journal copies identical after remove", j2 === T("journal.html"));
+    check("journal: removed figure is not in the saved source", !!(webp && !j2.includes(webp)), (j2.match(/<figure><img src="\/assets\/wide[^>]*>.{0,80}/) || [""])[0]);
+    check("journal: other captions still present after remove", (j2.match(/<figcaption>/g) || []).length === jcap0, (j2.match(/<figcaption>/g) || []).length + " vs " + jcap0);
+
+    // Save-time strip: a picture with an empty src is removed after confirm (tests auto-accept dialogs).
+    await openEdit(page, J);
+    await page.evaluate(() => {
+      const p = document.querySelector("main p");
+      if (!p) return;
+      const f = document.createElement("figure");
+      f.innerHTML = '<img src="" alt="broken test">';
+      p.parentNode.insertBefore(f, p.nextSibling);
+    });
+    await saveNow(page);
+    const j3 = T(JP);
+    check("journal: save strips an empty-src image after confirm", !/alt="broken test"/.test(j3) && !/<img src="">/.test(j3), (j3.match(/<img src=""[^>]*>/) || [""])[0]);
+    check("journal: both Journal copies identical after strip", j3 === T("journal.html"));
+
     check("journal: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();
 

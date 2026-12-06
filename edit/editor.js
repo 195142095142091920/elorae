@@ -1985,13 +1985,74 @@
     var fig = img && img.closest("figure"), fc = fig && fig.querySelector("figcaption");
     if (fc) { fc.remove(); markDirty(); }
   }
+  /* Remove the whole picture (the <figure> if it has one, otherwise the <img>), and leave the
+     caret in a neighbour so the page stays typable. Backspace in an empty caption, Delete when
+     the picture is selected, and the "Remove image" button all go through here. */
+  function removeFigure(imgOrFig) {
+    capToolsClose();
+    if (!imgOrFig || !state.page || !state.page.el) return false;
+    var root = state.page.el;
+    var node = (imgOrFig.tagName === "FIGURE") ? imgOrFig : ((imgOrFig.closest && imgOrFig.closest("figure")) || imgOrFig);
+    if (!node || !root.contains(node) || node === root) return false;
+    if (node.closest && node.closest(".ee-locked, .art-hero")) return false;
+    var parent = node.parentNode;
+    var next = node.nextElementSibling;
+    var prev = node.previousElementSibling;
+    parent.removeChild(node);
+    markDirty();
+    var dest = next || prev;
+    if (!dest && parent) {
+      dest = document.createElement("p");
+      dest.appendChild(document.createElement("br"));
+      parent.appendChild(dest);
+      fixBlockClass(dest);
+    }
+    if (dest) caretInto(dest, !!(prev && !next));
+    return true;
+  }
+  function isEditorChrome(n) {
+    return !!(n && n.closest && n.closest("#ee-bar,#ee-panel,#ee-stylebar,#ee-arts,#ee-cap-tools,[data-ee-ui]"));
+  }
+  function isLocalAssetSrc(src) {
+    var path = String(src || "").replace(/^https?:\/\/(?:www\.)?elorae\.world/i, "").split("?")[0];
+    path = path.replace(/^\//, "");
+    return /^assets\//.test(path) || /cdn-cgi\/image\/[^/]+\/assets\//.test(path);
+  }
+  /* Pictures that are clearly broken in the live DOM: no src, a rejected protocol, or a failed
+     load that is not a local /assets/ file (those can 404 for a minute after an upload, until
+     Pages rebuilds — don't strip them). Pending blob previews are ignored. */
+  function deadPageImages(root) {
+    var dead = [];
+    if (!root) return dead;
+    Array.prototype.forEach.call(root.querySelectorAll("img"), function (im) {
+      if (isEditorChrome(im)) return;
+      if (im.getAttribute("data-ee-pending")) return;
+      var src = String(im.getAttribute("src") || "").trim();
+      if (!src || safeSrc(src) == null) { dead.push(im); return; }
+      if (/^(blob:|data:)/i.test(src)) return;
+      if (im.complete && im.naturalWidth === 0 && !isLocalAssetSrc(src)) dead.push(im);
+    });
+    return dead;
+  }
+  function confirmDeadImages() {
+    var root = (state.page && state.page.el) || document.querySelector("main");
+    var dead = deadPageImages(root);
+    if (!dead.length) return true;
+    var ok = window.confirm(dead.length === 1
+      ? "1 image on this page failed to load. Remove it before saving?"
+      : dead.length + " images on this page failed to load. Remove them before saving?");
+    if (!ok) return false;
+    dead.forEach(function (im) { removeFigure(im); });
+    return true;
+  }
   function capToolsClose() { var t = $("ee-cap-tools"); if (t) t.remove(); }
   function capTools(img) {
     capToolsClose();
     var fig = img.closest("figure"), has = !!(fig && fig.querySelector("figcaption"));
     var t = document.createElement("div");
     t.id = "ee-cap-tools"; t.className = "ee-cap-tools"; t.setAttribute("data-ee-ui", "1"); t.setAttribute("contenteditable", "false");
-    t.innerHTML = has ? '<button type="button" class="ee-btn" data-cap="rm">Remove caption</button>' : '<button type="button" class="ee-btn" data-cap="add">Add caption</button>';
+    t.innerHTML = (has ? '<button type="button" class="ee-btn" data-cap="rm">Remove caption</button>' : '<button type="button" class="ee-btn" data-cap="add">Add caption</button>') +
+      '<button type="button" class="ee-btn" data-cap="del">Remove image</button>';
     document.body.appendChild(t);
     var r = img.getBoundingClientRect();
     t.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - t.offsetWidth - 8, r.left + 8))) + "px";
@@ -2000,7 +2061,10 @@
     t.addEventListener("click", function (e) {
       var b = e.target.closest("[data-cap]"); if (!b) return;
       e.preventDefault(); e.stopPropagation();
-      if (b.getAttribute("data-cap") === "add") addCaption(img); else removeCaption(img);
+      var act = b.getAttribute("data-cap");
+      if (act === "add") addCaption(img);
+      else if (act === "rm") removeCaption(img);
+      else if (act === "del") removeFigure(img);
       capToolsClose();
     });
   }
@@ -2008,7 +2072,13 @@
     if (!state.editing || !state.page) return;
     if (e.target.closest && e.target.closest("#ee-cap-tools")) return;
     var img = e.target.tagName === "IMG" ? e.target : null;
-    if (img && state.page.el.contains(img) && !img.closest(".ee-locked, .art-hero")) { capTools(img); return; }
+    if (img && state.page.el.contains(img) && !img.closest(".ee-locked, .art-hero")) {
+      try {
+        var rImg = document.createRange(); rImg.selectNode(img);
+        var sImg = window.getSelection(); sImg.removeAllRanges(); sImg.addRange(rImg);
+      } catch (eSel) {}
+      capTools(img); return;
+    }
     capToolsClose();
   }
   function onCapInput() { capMarkAll(); }
@@ -2427,6 +2497,20 @@
       if (state.page && capEnter()) return;
       if (!e.shiftKey && state.page && enterParagraph()) return;
       document.execCommand("insertLineBreak");
+    }
+    if ((e.key === "Backspace" || e.key === "Delete") && state.page && !e.altKey && !e.metaKey && !e.ctrlKey && !isTitleField(e.target) && !isTitleField(selNode())) {
+      var kn = selNode();
+      var kimg = (e.target && e.target.tagName === "IMG") ? e.target : (kn && kn.tagName === "IMG" ? kn : null);
+      var kfc = kn && kn.closest && kn.closest("figcaption");
+      if (!kimg && kfc && state.page.el.contains(kfc) && !norm(kfc.textContent)) {
+        var kfig = kfc.closest("figure");
+        kimg = kfig && kfig.querySelector("img");
+      }
+      if (kimg && state.page.el.contains(kimg) && !kimg.closest(".ee-locked, .art-hero")) {
+        e.preventDefault();
+        removeFigure(kimg);
+        return;
+      }
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
   }
@@ -3939,6 +4023,7 @@
 
   function save() {
     if (!state.editing || state.busy) return;
+    if (!confirmDeadImages()) { editBar("Save cancelled."); return; }
     state.busy = true;
     var pr = state.profile, mode = P.saveMode(pr);
     var msg = "Edit " + PATH + " via edit mode [edit-mode]";
@@ -4027,14 +4112,21 @@
         }
       }
       state.records.forEach(function (rec) { rec.original = rec.el.innerHTML; });
-      // New pictures keep showing from memory until the site has them; the page (and the next
-      // save) treats them as their real /assets/ files.
+      // New pictures keep showing from memory until the site has them; the saved HTML (and the
+      // next save) uses their real /assets/ paths. Don't point the live <img> at /assets/ yet —
+      // Pages hasn't rebuilt, so that URL 404s and the picture looks dead. Don't set
+      // data-eimg-fell either: that would block img.js from swapping to the original later.
       (prep.used || []).forEach(function (u) {
         if (u.art) { u.art.src = u.rel; u.art.blobUrl = u.pd && u.pd.url; u.art.pending = null; return; }
         var im = u.img || (u.hero && state.hero && state.hero.el);
         if (!im) return;
         im.removeAttribute("data-ee-pending");
-        if (u.rel) { im.setAttribute("data-eimg-orig", u.rel); im.setAttribute("data-eimg-fell", "1"); }
+        if (u.pd && u.pd.url) {
+          im.setAttribute("src", u.pd.url);
+          im.removeAttribute("srcset");
+          im.removeAttribute("sizes");
+        }
+        if (u.rel) im.setAttribute("data-eimg-orig", u.rel);
       });
       if (state.arts && artsDirty() && mode === "direct") { try { refreshHeroDom(done.r.out); } catch (eh) {} }
       state.hero = null; state.pending = {};
