@@ -2501,6 +2501,14 @@
     if ((e.key === "Backspace" || e.key === "Delete") && state.page && !e.altKey && !e.metaKey && !e.ctrlKey && !isTitleField(e.target) && !isTitleField(selNode())) {
       var kn = selNode();
       var kimg = (e.target && e.target.tagName === "IMG") ? e.target : (kn && kn.tagName === "IMG" ? kn : null);
+      // A clicked picture is selected as a range around the <img> (anchor = its parent), not as the img itself.
+      if (!kimg) {
+        var ksel = window.getSelection(), krg = ksel && ksel.rangeCount ? ksel.getRangeAt(0) : null;
+        if (krg && !krg.collapsed && krg.startContainer === krg.endContainer && krg.endOffset === krg.startOffset + 1) {
+          var kcn = krg.startContainer.childNodes[krg.startOffset];
+          if (kcn && kcn.tagName === "IMG") kimg = kcn;
+        }
+      }
       var kfc = kn && kn.closest && kn.closest("figcaption");
       if (!kimg && kfc && state.page.el.contains(kfc) && !norm(kfc.textContent)) {
         var kfig = kfc.closest("figure");
