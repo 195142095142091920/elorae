@@ -1244,6 +1244,12 @@
   "/journal/": {
    "t": "Journal",
    "u": {
+    "assets/cover-nathalor-besieged-3.webp": [
+     "inline"
+    ],
+    "assets/cover-nathalor-besieged-3-2.webp": [
+     "inline"
+    ],
     "assets/nathalor.webp": [
      "inline"
     ],

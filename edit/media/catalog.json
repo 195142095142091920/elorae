@@ -3787,6 +3787,46 @@
         "devin"
       ],
       "everyone": false
+    },
+    "cover-nathalor-besieged-3": {
+      "path": "assets/cover-nathalor-besieged-3.webp",
+      "title": "Cover - Nathalor Besieged 3",
+      "tags": [
+        "Nathalor Besieged"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-06T18:54:20.438Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
+    },
+    "cover-nathalor-besieged-3-2": {
+      "path": "assets/cover-nathalor-besieged-3-2.webp",
+      "title": "Cover - Nathalor Besieged 3",
+      "tags": [
+        "Nathalor Besieged 3.49"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-06T18:54:20.439Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
