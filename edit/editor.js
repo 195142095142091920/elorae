@@ -3421,12 +3421,12 @@
         "<link rel=\"icon\" href=\"/favicon.svg\">\n</head>\n<body class=\"article\">\n" +
         "<div class=\"mast\"><header class=\"topbar\"><span class=\"mark\"></span>" +
         "<form action=\"/search/\"><input id=\"seek\" name=\"q\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\"></form>" +
-        "<nav class=\"filters\"><a href=\"/atlas/\">Atlas</a><a href=\"/codex/lore/\">Codex</a><a class=\"active\" href=\"/index/ancients/\">Index</a><a href=\"/journal/\">Journal</a></nav></header></div>\n" +
+        "<nav class=\"filters\"><a href=\"/atlas/\">Atlas</a><a href=\"/codex/lore/\">Codex</a><a class=\"active\" href=\"/index/ancients/\">Index</a><a href=\"/journal/\">Journal</a><a href=\"https://play.elorae.world/\" target=\"_blank\" rel=\"noreferrer noopener\">Play</a></nav></header></div>\n" +
         "<main class=\"art-body\">\n" +
         "<header class=\"art-title\"><h1>" + escTitle + "</h1><p class=\"art-epithet\"></p></header>\n" +
         "<section class=\"art-sec\" id=\"lore\"><h2>Lore</h2><p class=\"art-life\"></p></section>\n" +
         "</main>\n" +
-        "<script src=\"/search.js?v=fs125\"></script><script src=\"/login.js?v=vt1\"></script><script src=\"/player-mark.js?v=pretty-urls\"></script>\n" +
+        "<script src=\"/search.js?v=fs125\"></script><script src=\"/login.js?v=vt1\"></script><script src=\"/player-mark.js?v=nt2\"></script>\n" +
         "<canvas id=\"friend-glow\"></canvas>\n<script src=\"/glow.js?v=nt32-ambient\"></script>\n" +
         "<script src=\"/peek.js?v=vt1\" defer></script>\n" +
         "<script src=\"/art-fit.js?v=afd2\" defer></script>\n" +

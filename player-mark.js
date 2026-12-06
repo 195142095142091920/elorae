@@ -1,4 +1,4 @@
-/* player-mark.js (nt1): text nav by default; optional engraved white glyphs (ni2 look)
+/* player-mark.js (nt2): text nav by default; optional engraved white glyphs (ni2 look)
    when a signed-in person opts in via Settings on their player page
    (localStorage elorae-nav-icons:<who>=1). Guests/logged-out always see words.
    Profile link for every signed-in person (text mode = silhouette; icon mode = cameo).
@@ -20,6 +20,7 @@
     codex: svg("<path d=\"M5 3h13a1 1 0 0 1 1 1v14H6.5a1 1 0 0 0 0 2H19v1H6.5A2.5 2.5 0 0 1 4 18.5V4a1 1 0 0 1 1-1zm4 4v1h7V7zm0 3v1h5v-1z\"/><path d=\"M17 10h3v4h-3z\"/>"),
     index: svg("<path d=\"M6 3h11a3 3 0 0 1 0 6h-1v9a3 3 0 0 1-3 3H5a2 2 0 0 1 0-4h1zm2 3v1h6V6zm0 3v1h6V9zm0 3v1h5v-1z\"/>"),
     journal: svg("<path d=\"M20 2c-5 1-9 5-11 11l1.5 1.5C16 12 19 7 20 2zM9.2 14.6L7 19l4.4-2.2z\"/><path d=\"M3 19h8v2H3z\"/>"),
+    play: svg("<path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6z\"/><path d=\"M9.6 7.4v9.2L18.2 12z\"/>"),
     gallery: svg("<path d=\"M3 3h18v18H3zm2.5 2.5v13h13v-13z\"/><path d=\"M12 7a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 12 7zm-4.5 10c.5-3 2.3-4.4 4.5-4.4s4 1.4 4.5 4.4z\"/>"),
     edit: svg("<path d=\"M12 2l4 7-3 9h-2L8 9zm0 5.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z\"/><path d=\"M11 18h2v4h-2z\"/>"),
     logout: svg("<path d=\"M4 21V5l9-3v19zm6.5-10a1 1 0 1 0 0 2 1 1 0 0 0 0-2z\"/><path d=\"M14 4h5v17h-5v-2h3V6h-3z\"/>"),
@@ -49,7 +50,7 @@
     "body:not(.login-devin) #ee-edit,body:not(.login-devin) #ee-gallery,body:not(.login-devin) #ee-dash{display:none!important}";
   document.head.appendChild(css);
 
-  var NAV = { atlas: "Atlas", codex: "Codex", index: "Index", journal: "Journal" };
+  var NAV = { atlas: "Atlas", codex: "Codex", index: "Index", journal: "Journal", play: "Play" };
   var SIL =
     '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.2 13.2c.4-2.8 2.2-4.2 4.8-4.2s4.4 1.4 4.8 4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 

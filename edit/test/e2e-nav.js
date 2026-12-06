@@ -63,7 +63,7 @@ const PLAYERS = ["jack", "jon", "julie", "sawyer", "sylum", "jason", "devin"];
         else check(tag + " profile", r.pmVis && /\/players\/(\w+)\/$/.test(r.pm) && r.pm.endsWith("/players/" + who + "/"), r.pm);
         if (r.nav.length) {
           // Default = text words, no data-ni, and wide enough to be words (not icon-only ~40px).
-          check(tag + " nav text default", r.nav.length === 4 && r.nav.every((n) => !n.ni && /^(Atlas|Codex|Index|Journal)$/.test(n.text) && n.w > 40), JSON.stringify(r.nav.map((n) => [n.ni, n.text, Math.round(n.w)])));
+          check(tag + " nav text default", r.nav.length === 5 && r.nav.every((n) => !n.ni && /^(Atlas|Codex|Index|Journal|Play)$/.test(n.text) && n.w > 40), JSON.stringify(r.nav.map((n) => [n.ni, n.text, Math.round(n.w)])));
         }
         if (who === "devin" && vp.width === 1440 && p !== "404.html") {
           check(tag + " edit/gallery/logout text", r.ed && r.gal && r.lo && !r.edNi && !r.galNi && !r.loNi);
@@ -102,7 +102,7 @@ const PLAYERS = ["jack", "jon", "julie", "sawyer", "sylum", "jason", "devin"];
         nav: [...document.querySelectorAll(".mast .filters a")].map((a) => [a.getAttribute("data-ni"), a.title]),
         pref: localStorage.getItem("elorae-nav-icons:" + (localStorage.getItem("elorae-login") || ""))
       }));
-      check(`${who} toggle on`, r.pressed === "true" && r.pref === "1" && r.nav.length === 4 && r.nav.every((n) => n[0] && n[1]), JSON.stringify(r.nav));
+      check(`${who} toggle on`, r.pressed === "true" && r.pref === "1" && r.nav.length === 5 && r.nav.every((n) => n[0] && n[1]), JSON.stringify(r.nav));
       if (who === "devin" && SHOTS) {
         await page.screenshot({ path: `${SHOTS}/nav-settings-control.png`, fullPage: false });
         // Crop-ish: also grab journal with icons
