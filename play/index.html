@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/session-gate.js?v=jason-ghost"></script>
+<script src="/back-scroll.js?v=bs1"></script>
+
+<meta charset="utf-8">
+<script src="/img.js?v=img-resize"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play — Elorae</title>
+<meta name="description" content="Play Elorae at the table: the Foundry game, opened inside the site.">
+<meta property="og:site_name" content="Elorae">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play — Elorae">
+<meta property="og:description" content="Play Elorae at the table: the Foundry game, opened inside the site.">
+<meta property="og:url" content="https://elorae.world/play/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/styles.css?v=ts1">
+<link rel="stylesheet" href="/html.css?v=ts1">
+<link rel="icon" href="/favicon.svg">
+<style>
+/* Play page: slim site bar (40px) on top, the Foundry game fills the rest of the window. */
+html,body.play-page{height:100%;margin:0;overflow:hidden;background:#070707}
+body.play-page{display:flex;flex-direction:column;height:100dvh}
+.play-page .mast{position:relative;flex:0 0 40px;height:40px;min-height:40px;overflow:hidden;z-index:5;background:#070707;border-bottom:1px solid #1d1b19}
+.play-page .mast .topbar{position:relative;display:flex;align-items:center;justify-content:center;height:40px;min-height:40px;padding:0 8px;margin:0;box-sizing:border-box}
+.play-page .mast .topbar .filters{position:static;transform:none;height:40px;display:flex;align-items:center;gap:0;font-size:14px;letter-spacing:.14em;margin:0}
+.play-page .mast .topbar .filters a{font-size:14px;line-height:1;padding:0}
+.play-page .mast .topbar .filters a + a::before{padding:0 9px}
+.play-page .mast .topbar form{display:none}
+.play-page .mast .topbar > .mark{position:absolute;left:8px;top:0;height:40px;display:flex;align-items:center;font-size:12px}
+.play-page .mast .seek-glyph,.play-page .mast .topbar .filters .seek-glyph{display:none!important}
+.play-page .play-tools{position:absolute;right:8px;top:0;height:40px;display:flex;align-items:center;gap:12px;z-index:6}
+.play-page .play-out{font:12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#8f8a82;text-decoration:none;white-space:nowrap}
+.play-page .play-out:hover,.play-page .play-out:focus-visible{color:#f3eee6;outline:none}
+.play-page .play-fold{appearance:none;background:none;border:0;color:#8f8a82;cursor:pointer;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.play-page .play-fold:hover,.play-page .play-fold:focus-visible{color:#f3eee6;outline:none}
+.play-page .play-fold svg,.play-page .play-tab svg{width:14px;height:14px;display:block}
+.play-page #play-main{flex:1 1 auto;min-height:0;position:relative}
+.play-page #play-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#070707}
+.play-page .play-tab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;width:40px;height:16px;padding:0;border:0;border-radius:0 0 6px 6px;background:rgba(7,7,7,.78);color:#8f8a82;cursor:pointer;align-items:center;justify-content:center}
+.play-page .play-tab:hover,.play-page .play-tab:focus-visible{background:#070707;color:#f3eee6;outline:none}
+.play-page .play-tab svg{width:12px;height:12px}
+body.play-page.bar-off .mast{display:none}
+body.play-page.bar-off .play-tab{display:inline-flex}
+@media (max-width:800px){
+  body.play-page:not(.article):not([hidden]):not(.journal-page):not(.login-page){padding:0!important;margin:0!important;--phone-mast-h:0px}
+  .play-page .mast{flex:0 0 40px!important;height:40px!important;min-height:40px!important;padding:0!important;position:relative!important}
+  .play-page .mast .topbar{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;height:40px!important;min-height:40px!important;padding:0 40px 0 8px!important;margin:0!important;gap:0!important;position:relative!important}
+  .play-page .mast .topbar > .mark{display:none!important}
+  .play-page .mast .topbar .filters{position:static!important;transform:none!important;height:40px!important;margin:0!important;padding:0!important;font-size:12px;letter-spacing:.08em;overflow:hidden}
+  .play-page .mast .topbar .filters a{font-size:12px}
+  .play-page .mast .topbar .filters a + a::before{padding:0 6px}
+  .play-page .mast .topbar .filters .seek-glyph::before{content:none!important}
+  .play-page .play-out{display:none}
+  .play-page .play-tools{gap:4px}
+}
+</style>
+</head>
+<body class="play-page">
+<script>try{if(localStorage.getItem("elorae-play-bar")==="0")document.body.classList.add("bar-off")}catch(e){}</script>
+<div class="mast" id="play-mast"><header class="topbar"><span class="mark"></span><form action="/search/"><input id="seek" name="q" type="search" placeholder="Search" aria-label="Search"></form><nav class="filters"><a class="" href="/atlas/" target="_blank" rel="noopener">Atlas</a><a class="" href="/codex/lore/" target="_blank" rel="noopener">Codex</a><a class="" href="/index/ancients/" target="_blank" rel="noopener">Index</a><a class="" href="/journal/" target="_blank" rel="noopener">Journal</a><a class="active" href="/play/" aria-current="page">Play</a></nav><div class="play-tools"><a class="play-out" href="https://play.elorae.world/" target="_blank" rel="noreferrer noopener">Open in new tab</a><button type="button" class="play-fold" id="play-fold" aria-label="Hide the bar" title="Hide the bar"><svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3,10.5 8,5.5 13,10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></header></div>
+<button type="button" class="play-tab" id="play-tab" aria-label="Show the bar" title="Show the bar"><svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3,5.5 8,10.5 13,5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<main id="play-main"><iframe id="play-frame" src="https://play.elorae.world/" title="Elorae game table (Foundry)" allow="fullscreen; microphone; camera; autoplay; clipboard-read; clipboard-write; display-capture" allowfullscreen></iframe></main>
+<script>
+(function () {
+  var b = document.body, KEY = "elorae-play-bar";
+  function set(off) { b.classList.toggle("bar-off", off); try { localStorage.setItem(KEY, off ? "0" : "1"); } catch (e) {} }
+  document.getElementById("play-fold").addEventListener("click", function () { set(true); });
+  document.getElementById("play-tab").addEventListener("click", function () { set(false); });
+  /* Any other site link on this page (including the profile mark added later) opens in a new tab,
+     so a stray click never leaves the game. Play itself and Log out stay as they are. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".mast a[href]");
+    if (!a || a.id === "login-logout" || a.getAttribute("target")) return;
+    var h = a.getAttribute("href") || "";
+    if (h === "#" || h.indexOf("/play/") === 0) return;
+    a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
+  }, true);
+})();
+</script>
+<script src="/search.js?v=fs125"></script><script src="/login.js?v=vt1"></script><script src="/player-mark.js?v=nt2"></script>
+</body>
+</html>
