@@ -37,7 +37,12 @@ body.play-page{display:flex;flex-direction:column;height:100dvh}
 .play-page .play-fold:hover,.play-page .play-fold:focus-visible{color:#f3eee6;outline:none}
 .play-page .play-fold svg,.play-page .play-tab svg{width:14px;height:14px;display:block}
 .play-page #play-main{flex:1 1 auto;min-height:0;position:relative}
-.play-page #play-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#070707}
+.play-page #play-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;z-index:1}
+.play-page .play-fallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#cfc6b8;font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.play-page .play-fallback p{margin:0;max-width:44ch}
+.play-page .play-fallback .play-fb-title{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#8f8a82}
+.play-page .play-fallback a{color:#f3eee6;border:1px solid #5c5852;padding:10px 18px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.play-page .play-fallback a:hover,.play-page .play-fallback a:focus-visible{border-color:#f3eee6;outline:none}
 .play-page .play-tab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;width:40px;height:16px;padding:0;border:0;border-radius:0 0 6px 6px;background:rgba(7,7,7,.78);color:#8f8a82;cursor:pointer;align-items:center;justify-content:center}
 .play-page .play-tab:hover,.play-page .play-tab:focus-visible{background:#070707;color:#f3eee6;outline:none}
 .play-page .play-tab svg{width:12px;height:12px}
@@ -61,7 +66,7 @@ body.play-page.bar-off .play-tab{display:inline-flex}
 <script>try{if(localStorage.getItem("elorae-play-bar")==="0")document.body.classList.add("bar-off")}catch(e){}</script>
 <div class="mast" id="play-mast"><header class="topbar"><span class="mark"></span><form action="/search/"><input id="seek" name="q" type="search" placeholder="Search" aria-label="Search"></form><nav class="filters"><a class="" href="/atlas/" target="_blank" rel="noopener">Atlas</a><a class="" href="/codex/lore/" target="_blank" rel="noopener">Codex</a><a class="" href="/index/ancients/" target="_blank" rel="noopener">Index</a><a class="" href="/journal/" target="_blank" rel="noopener">Journal</a><a class="active" href="/play/" aria-current="page">Play</a></nav><div class="play-tools"><a class="play-out" href="https://play.elorae.world/" target="_blank" rel="noreferrer noopener">Open in new tab</a><button type="button" class="play-fold" id="play-fold" aria-label="Hide the bar" title="Hide the bar"><svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3,10.5 8,5.5 13,10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></header></div>
 <button type="button" class="play-tab" id="play-tab" aria-label="Show the bar" title="Show the bar"><svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3,5.5 8,10.5 13,5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<main id="play-main"><iframe id="play-frame" src="https://play.elorae.world/" title="Elorae game table (Foundry)" allow="fullscreen; microphone; camera; autoplay; clipboard-read; clipboard-write; display-capture" allowfullscreen></iframe></main>
+<main id="play-main"><div class="play-fallback" aria-live="polite"><p class="play-fb-title">Game table</p><p>If the game does not appear here, it may not be running yet, or your browser may not be allowed to show it inside this page.</p><a href="https://play.elorae.world/" target="_blank" rel="noreferrer noopener">Open the game in a new tab</a></div><iframe id="play-frame" src="https://play.elorae.world/join" title="Elorae game table (Foundry)" allow="fullscreen; microphone; camera; autoplay; clipboard-read; clipboard-write; display-capture" allowfullscreen></iframe></main>
 <script>
 (function () {
   var b = document.body, KEY = "elorae-play-bar";
