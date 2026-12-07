@@ -94,8 +94,8 @@
     return false;
   }
   // Resize/compress a picked image to the policy above. Resolves { blob, mime, ext, width, height, resized }.
-  function shrink(file) {
-    var mime = file.type;
+  function shrink(file, type) {
+    var mime = type || file.type;
     if (mime === "image/gif" || typeof createImageBitmap !== "function") return Promise.resolve({ blob: file, mime: mime, ext: OK_TYPES[mime], resized: false });
     return createImageBitmap(file).then(function (bmp) {
       var w = bmp.width, h = bmp.height, k = Math.min(1, MAX_EDGE / Math.max(w, h));
@@ -116,13 +116,24 @@
       });
     });
   }
+  /* The picture's MIME type: file.type, or (when the browser gives none / octet-stream, as some
+     systems do for .webp) the one its extension names. */
+  var EXT_TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" };
+  function fileType(file) {
+    var t = String((file && file.type) || "").toLowerCase();
+    if (OK_TYPES[t]) return t;
+    if (t && t !== "application/octet-stream") return t;
+    var m = /\.([a-z0-9]+)$/i.exec(String((file && file.name) || ""));
+    return (m && EXT_TYPES[m[1].toLowerCase()]) || t;
+  }
   function validateFile(file) {
     if (!file) return Promise.reject(new Error("No file chosen."));
     if (file.__eeReady) return Promise.resolve(file.__eeReady);
-    var ext = OK_TYPES[file.type];
+    var ftype = fileType(file);
+    var ext = OK_TYPES[ftype];
     if (!ext) return Promise.reject(new Error("Use a PNG, JPEG, WebP or GIF."));
     if (file.size > MAX_INPUT) return Promise.reject(new Error("Image must be 60 MB or smaller."));
-    return shrink(file).catch(function () { return { blob: file, mime: file.type, ext: ext, resized: false }; }).then(function (r) {
+    return shrink(file, ftype).catch(function () { return { blob: file, mime: ftype, ext: ext, resized: false }; }).then(function (r) {
       if (r.blob.size > MAX_BYTES) throw new Error(r.mime === "image/gif" ? "GIFs must be 5 MB or smaller." : "This image is still over 5 MB after resizing; please export a smaller copy.");
       return r.blob.arrayBuffer().then(function (buf) {
         var u8 = stripMetadata(new Uint8Array(buf), r.mime);
@@ -788,6 +799,7 @@
     slugify: slugify,
     cleanFilename: cleanFilename,
     validateFile: validateFile,
+    fileType: fileType,
     stripMetadata: stripMetadata,
     canSee: canSee,
     listVisible: listVisible,

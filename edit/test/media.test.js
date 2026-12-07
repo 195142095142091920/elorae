@@ -47,5 +47,11 @@ check("seedFromAssetPaths skips subfolders/dupes", seeded.skipped >= 2);
 check("seedFromAssetPaths everyone", seeded.catalog.media["vaerek-at-ease"].everyone === true);
 check("isAssetImagePath", Media.isAssetImagePath("assets/Foo.png") && !Media.isAssetImagePath("assets/lore-blur/x.jpg"));
 
+check("fileType: empty type + .webp name -> image/webp", Media.fileType({ type: "", name: "Art.WEBP" }) === "image/webp");
+check("fileType: octet-stream + .jpeg name -> image/jpeg", Media.fileType({ type: "application/octet-stream", name: "a.jpeg" }) === "image/jpeg");
+check("fileType: real type wins", Media.fileType({ type: "image/png", name: "a.webp" }) === "image/png");
+check("fileType: unknown ext stays unsupported", !Media.fileType({ type: "", name: "a.bmp" }));
+
+
 console.log("\n" + pass + "/" + (pass + fail) + " passed");
 process.exit(fail ? 1 : 0);

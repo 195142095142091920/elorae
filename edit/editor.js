@@ -408,6 +408,7 @@
         document.addEventListener("paste", onPaste, true);
         document.addEventListener("copy", onCopy, true);
         document.addEventListener("cut", onCopy, true);
+        document.addEventListener("error", onImgError, true);
         document.addEventListener("click", onClick, true);
         document.addEventListener("click", onCapClick, true);
         mainEl.addEventListener("input", onCapInput);
@@ -447,6 +448,7 @@
       document.addEventListener("paste", onPaste, true);
       document.addEventListener("copy", onCopy, true);
       document.addEventListener("cut", onCopy, true);
+        document.addEventListener("error", onImgError, true);
       document.addEventListener("click", onClick, true);
       document.addEventListener("selectionchange", onSelChange);
       window.addEventListener("resize", positionStyleBar);
@@ -1725,6 +1727,7 @@
         var m = sel && catalog.media[sel] ? Object.assign({ id: sel }, catalog.media[sel]) : null;
         d.innerHTML = detailHtml(m);
         if (!m) return;
+        detailFallback(d);
         drawUsed(m);
         $("ee-galm-deselect").onclick = function () { sel = null; drawGrid(); drawDetail(); };
         if ($("ee-galm-pick")) $("ee-galm-pick").onclick = function () { choose(m.id); };
@@ -1825,6 +1828,44 @@
         return true;
       });
     });
+  }
+
+  /* Raw-file fallback (rf1): a file that was just committed is not on the site until Pages rebuilds
+     (~1 min), and the site caches that 404 for 4 hours. A picture pointing at /assets/<file> that fails
+     to load shows the repo's raw copy instead, and keeps the real /assets/ path in data-eimg-orig so
+     Save writes the /assets/ path, never the raw URL. */
+  function rawUrlFor(path) {
+    return "https://raw.githubusercontent.com/" + E.REPO + "/" + E.BRANCH + "/" + String(path).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+  }
+  function assetPathOf(src) {
+    var s = String(src || "").replace(/^https?:\/\/(?:www\.)?elorae\.world/i, "").replace(/^\/cdn-cgi\/image\/[^\/]+/i, "").split(/[?#]/)[0];
+    try { s = decodeURIComponent(s); } catch (e) {}
+    s = s.replace(/^\//, "");
+    return /^assets\/[^\/]+$/.test(s) ? s : null;
+  }
+  function rawFallback(im) {
+    if (!im || im.getAttribute("data-ee-raw")) return false;
+    var path = assetPathOf(im.getAttribute("data-eimg-orig") || im.getAttribute("src"));
+    if (!path) return false;
+    im.setAttribute("data-ee-raw", "1");
+    im.setAttribute("data-eimg-orig", "/" + path);
+    im.removeAttribute("srcset"); im.removeAttribute("sizes");
+    im.setAttribute("src", rawUrlFor(path));
+    return true;
+  }
+  function onImgError(e) {
+    var im = e.target;
+    if (!im || im.tagName !== "IMG" || !state.page || !state.page.el || !state.page.el.contains(im) || isEditorChrome(im)) return;
+    if (im.closest(".art-hero")) return;
+    rawFallback(im);
+  }
+  function detailFallback(root) {
+    var im = root && root.querySelector(".ee-galm-pic img");
+    if (!im) return;
+    var path = assetPathOf(im.getAttribute("src"));
+    function fail() { if (!path || im.getAttribute("data-ee-raw")) return; im.setAttribute("data-ee-raw", "1"); im.src = rawUrlFor(path); }
+    im.addEventListener("error", fail);
+    if (im.complete && im.naturalWidth === 0 && im.getAttribute("src")) fail();
   }
 
   /* A picture uploaded a moment ago is in the repo but not on the site until it rebuilds (~1 min),
@@ -2030,7 +2071,7 @@
       var src = String(im.getAttribute("src") || "").trim();
       if (!src || safeSrc(src) == null) { dead.push(im); return; }
       if (/^(blob:|data:)/i.test(src)) return;
-      if (im.complete && im.naturalWidth === 0 && !isLocalAssetSrc(src)) dead.push(im);
+      if (im.complete && im.naturalWidth === 0 && !isLocalAssetSrc(im.getAttribute("data-eimg-orig") || src)) dead.push(im);
     });
     return dead;
   }
@@ -3256,6 +3297,7 @@
     document.removeEventListener("paste", onPaste, true);
     document.removeEventListener("copy", onCopy, true);
     document.removeEventListener("cut", onCopy, true);
+    document.removeEventListener("error", onImgError, true);
     document.removeEventListener("click", onClick, true);
     document.removeEventListener("click", onCapClick, true);
     if (state.page && state.page.el) state.page.el.removeEventListener("input", onCapInput);
@@ -3422,6 +3464,7 @@
       if (n.tagName === "IMG") {
         var k = imgKey(n.getAttribute("data-eimg-orig") || n.getAttribute("src"));
         if (mode === "canon") { n.setAttribute("src", k); n.removeAttribute("srcset"); n.removeAttribute("sizes"); }
+        else if (n.getAttribute("data-ee-raw") && n.getAttribute("data-eimg-orig")) { n.setAttribute("src", n.getAttribute("data-eimg-orig")); n.removeAttribute("srcset"); n.removeAttribute("sizes"); }
         else {
           var sa = pageSrc().imgs[k];
           if (sa && (n.getAttribute("data-eimg-fell") || !n.hasAttribute("srcset"))) {
