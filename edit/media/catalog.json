@@ -3787,6 +3787,26 @@
         "devin"
       ],
       "everyone": false
+    },
+    "revenants-within-nathalor": {
+      "path": "assets/revenants-within-nathalor.webp",
+      "title": "Revenants Within Nathalor",
+      "tags": [
+        "Revenants Within Nathalor"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-07T15:46:51.042Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
