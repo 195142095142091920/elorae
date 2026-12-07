@@ -1244,6 +1244,9 @@
   "/journal/": {
    "t": "Journal",
    "u": {
+    "assets/revenants-within-nathalor.webp": [
+     "inline"
+    ],
     "assets/nathalor.webp": [
      "inline"
     ],
