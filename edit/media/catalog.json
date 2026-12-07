@@ -3807,6 +3807,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "nilarem-vomits-the-dark": {
+      "path": "assets/nilarem-vomits-the-dark.webp",
+      "title": "Nilarem Vomits the Dark",
+      "tags": [
+        "Nilarem Vomits the Dark"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-07T16:45:35.459Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
