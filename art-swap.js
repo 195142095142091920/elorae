@@ -4,15 +4,54 @@
    paused while the page is being edited. */
 (function () {
   var cur = 0, btns = [], hero = null, bound = false;
+  /* art10: the hero art cycles on its own every 10s with a soft crossfade (one art = nothing to cycle). Any manual
+     pick (thumbnail, arrow, key, swipe) restarts the 10s; hovering the switcher, a hidden tab, edit mode, the
+     "whole picture" fit view and reduced motion all pause it. */
+  var AUTO_MS = 10000, XFADE_MS = 1100, autoT = 0, xf = 0, hovering = false;
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   function editing() { return document.documentElement.classList.contains("ee-editing"); }
-  function show(i) {
+  function dropFade() { xf++; Array.prototype.forEach.call(document.querySelectorAll(".art-hero > img.art-xfade"), function (n) { n.remove(); }); }
+  function show(i, keepFade) {
     if (!btns.length || !hero) return;
+    if (!keepFade) dropFade();
+    schedule();
     cur = (i + btns.length) % btns.length;
     var b = btns[cur];
     hero.src = b.getAttribute("data-src");
     hero.alt = b.getAttribute("data-alt") || hero.alt;
     hero.style.objectPosition = b.getAttribute("data-pos") || "";
     btns.forEach(function (o, n) { o.classList.toggle("on", n === cur); o.setAttribute("aria-pressed", n === cur ? "true" : "false"); });
+  }
+  function schedule() {
+    clearTimeout(autoT); autoT = 0;
+    if (btns.length < 2) return;
+    autoT = setTimeout(tick, AUTO_MS);
+  }
+  function tick() {
+    autoT = 0;
+    var box = hero && hero.parentNode;
+    if (!box || btns.length < 2) return;
+    if (document.hidden || editing() || hovering || box.classList.contains("art-fit-full") || document.documentElement.classList.contains("ee-editing")) { schedule(); return; }
+    var n = (cur + 1) % btns.length, src = btns[n].getAttribute("data-src");
+    if (reduceMQ.matches) { show(n); return; }
+    var token = ++xf, ov = new Image();
+    ov.className = "art-xfade"; ov.alt = ""; ov.setAttribute("aria-hidden", "true"); ov.setAttribute("data-ee-ui", "1"); ov.decoding = "async";
+    ov.style.objectPosition = btns[n].getAttribute("data-pos") || "";
+    ov.style.cssText += ";opacity:0;pointer-events:none;transition:opacity " + XFADE_MS + "ms ease"; /* inline: no stylesheet change needed; .art-hero img already fills the hero */
+    ov.onload = function () {
+      if (token !== xf || !hero || !hero.isConnected || editing()) { ov.remove(); return; }
+      hero.parentNode.insertBefore(ov, hero.nextSibling);
+      void ov.offsetWidth; ov.style.opacity = "1"; ov.classList.add("on");
+      setTimeout(function () {
+        if (token !== xf) return;
+        if (editing()) { dropFade(); return; }
+        var fin = function () { if (token === xf) { ov.remove(); } };
+        hero.addEventListener("load", fin, { once: true }); setTimeout(fin, 250);
+        show(n, true); /* the new art under the fading layer; the layer is removed once the hero has it */
+      }, XFADE_MS);
+    };
+    ov.onerror = function () { if (token === xf) show(n); };
+    ov.src = src;
   }
   function init() {
     hero = document.querySelector(".art-hero > img");
@@ -31,8 +70,12 @@
     if (prev && !prev.__eaSwap) { prev.__eaSwap = true; prev.addEventListener("click", function () { if (!editing()) show(cur - 1); }); }
     if (next && !next.__eaSwap) { next.__eaSwap = true; next.addEventListener("click", function () { if (!editing()) show(cur + 1); }); }
     bindTouch();
+    var sw = document.querySelector(".art-swap");
+    if (sw && !sw.__eaAuto) { sw.__eaAuto = true; sw.addEventListener("mouseenter", function () { hovering = true; }); sw.addEventListener("mouseleave", function () { hovering = false; schedule(); }); }
+    schedule();
     if (bound) return;
     bound = true;
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) schedule(); });
     /* Keyboard: ←/→ cycle hero arts (skip when typing in a field, or while editing). */
     document.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;

@@ -240,7 +240,7 @@
      <div class="art-swap" role="group" aria-label="Arts"><div class="art-swap-thumbs"><button …
      data-src data-alt>thumb</button>…</div><div class="art-swap-nav">‹ ›</div></div></section>,
      plus <script src="/art-swap.js?v=…"></script> after </main>. One art = a plain hero. */
-  var ART_SWAP_V = "art9";
+  var ART_SWAP_V = "art10";
   var SWAP_NAV = '<div class="art-swap-nav"><button type="button" class="art-prev" aria-label="Previous art"><svg viewBox="0 0 8 14" aria-hidden="true"><polyline points="7,1 1,7 7,13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button><button type="button" class="art-next" aria-label="Next art"><svg viewBox="0 0 8 14" aria-hidden="true"><polyline points="1,1 7,7 1,13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button></div>';
   function decAttr(s) {
     return String(s == null ? "" : s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
