@@ -115,8 +115,8 @@ html.jr:not(.ee-editing).jr-noart body.rise-page .jr-hero { height: 34vh; height
 html.jr:not(.ee-editing).jr-noart body.rise-page .jr-cue { display: none; }
 html.jr:not(.ee-editing).jr-noart body.rise-page main.read { margin-top: 0 !important; padding-top: 24px !important; }
 @media (min-width: 801px) {
-  body.rise-page .jr-stage, body.rise-page .jr-topfade { left: var(--rail-w, 275px); }
-  body.rise-page .jr-cap { left: calc(var(--rail-w, 275px) + 28px); }
-  html.jr:not(.ee-editing) body.rise-page .jr-hero { margin-left: var(--rail-w, 275px); }
-  html.jr:not(.ee-editing) body.rise-page main.read { margin-left: var(--rail-w, 275px) !important; }
+  body.rise-page:has(aside.toc) .jr-stage, body.rise-page:has(aside.toc) .jr-topfade { left: var(--rail-w, 275px); }
+  body.rise-page:has(aside.toc) .jr-cap { left: calc(var(--rail-w, 275px) + 28px); }
+  html.jr:not(.ee-editing) body.rise-page:has(aside.toc) .jr-hero { margin-left: var(--rail-w, 275px); }
+  html.jr:not(.ee-editing) body.rise-page:has(aside.toc) main.read { margin-left: var(--rail-w, 275px) !important; }
 }
