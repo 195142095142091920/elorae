@@ -15,7 +15,24 @@
   var main = document.querySelector("body.journal-rise main.read");
   function done() { root.classList.add("jr-done"); }
   if (!main) { done(); return; }
-  var RE = /^\s*Act\s+([IVXLCDM]+)\s*,\s*Chapter\s+([IVXLCDM]+)(?:\s*,\s*(.+?))?\s*$/i;
+  /* A chapter heading reads "Act III, Chapter XLIX" and may carry a subtitle: after a comma/colon/dash on the same line,
+     or on its own line (<br> or a block such as <b>) as in "Act III, XLIX<br><b>Nathalor in Darkness</b>". The word
+     "Chapter" is optional. headText() turns <br> and block edges into line breaks so lines never run together. */
+  var RE = /^\s*Act\s+([IVXLCDM]+)(?:\s*[,.:\u2013\u2014-]\s*|\s+)(?:Chapter\s+)?([IVXLCDM]+)\b(?:\s*[,:\u00b7\u2013\u2014-]\s*|\s+)?(.*?)\s*$/i;
+  function headText(n) {
+    var c = n.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll("br"), function (b) { b.replaceWith("\n"); });
+    Array.prototype.forEach.call(c.querySelectorAll("p,div,li,h1,h2,h3,h4,h5,h6,blockquote"), function (b) { b.insertAdjacentText("beforebegin", "\n"); b.insertAdjacentText("afterend", "\n"); });
+    return c.textContent;
+  }
+  function parseHead(n) {
+    var lines = headText(n).split(/\n+/).map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    if (!lines.length) return null;
+    var m = RE.exec(lines[0]);
+    if (!m) return null;
+    var sub = (m[3] || "").trim(), rest = lines.slice(1).join(" \u00b7 ");
+    return { act: m[1], num: m[2], sub: sub && rest ? sub + " \u00b7 " + rest : sub || rest };
+  }
   var RP = document.body.classList.contains("rise-page"); /* Codex / Atlas article pages: one entry, no chapters (jr3) */
   var GW = document.body.classList.contains("gw-page"); /* private journals (Galand, Vaerek, Telorin, Ghostly Wanderer) */
   var RV = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
@@ -64,13 +81,13 @@
   function scan() {
     var kids = main.children, list = [], c = null, seen = {};
     for (var i = 0; i < kids.length; i++) {
-      var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? RE.exec(n.textContent) : null;
+      var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? parseHead(n) : null;
       if (m) {
-        var slug = n.id || (m[1] + "-" + m[2]).toLowerCase();
+        var slug = n.id || (m.act + "-" + m.num).toLowerCase();
         while (seen[slug]) slug += "-b";
         seen[slug] = 1;
-        c = { head: n, idx: i + 1, start: i + 1, end: i + 1, slug: slug, act: m[1].toUpperCase(), num: m[2].toUpperCase(), sub: (m[3] || "").trim(),
-              key: roman(m[1]) * 10000 + roman(m[2]), arts: [], order: list.length };
+        c = { head: n, idx: i + 1, start: i + 1, end: i + 1, slug: slug, act: m.act.toUpperCase(), num: m.num.toUpperCase(), sub: m.sub,
+              key: roman(m.act) * 10000 + roman(m.num), arts: [], order: list.length };
         list.push(c);
       } else if (c) {
         c.end = i + 1;
