@@ -63,7 +63,7 @@ async function run(browser, vpName, [key, path]) {
 (async () => {
   let srv; if (process.env.LIVE) BASE = process.env.LIVE; else { srv = await require("./server.js").serverForTests(); BASE = srv.base; }
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox"] });
-  try { for (const vp of ["desktop", "phone"]) for (const p of PAGES) { try { await run(browser, vp, p); } catch (e) { check(`[${vp} ${p[0]}] stage ran`, false, e.stack.split("\n").slice(0, 3).join(" ")); } } }
+  try { for (const vp of ["desktop", "phone"]) for (const p of PAGES.filter((q) => !process.env.ONLY || q[0] === process.env.ONLY)) { try { await run(browser, vp, p); } catch (e) { check(`[${vp} ${p[0]}] stage ran`, false, e.stack.split("\n").slice(0, 3).join(" ")); } } }
   finally { await browser.close(); if (srv) srv.close(); }
   const fail = results.filter((r) => !r.ok); console.log(`\n${results.length - fail.length}/${results.length} passed`); process.exit(fail.length ? 1 : 0);
 })();
