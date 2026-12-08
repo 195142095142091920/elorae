@@ -1,0 +1,19 @@
+/* article-rise.css (ar1, Dec 8 2026): the Rise reading view on article pages. The page opens on the full-screen art (the hero is
+   already pinned); as you scroll, the text rises over it with no panel behind it, while the art darkens (a veil drawn by the hero's
+   ::before, driven by article-rise.js through --ar-veil) and the title / switcher fade out (--ar-hero). Nothing is added to the page:
+   no nodes, no classes on content. Articles with no art (hero.no-art) keep the old solid panel. The Index sidebar is untouched.
+   Everything is off in edit mode (html.ee-editing): the editor keeps the classic hero + panel. */
+html:not(.ee-editing) body.article > section.art-hero:not(.no-art)::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; pointer-events: none;
+  background: #070707; opacity: var(--ar-veil, 0);
+}
+html:not(.ee-editing) body.article > section.art-hero:not(.no-art)::after { opacity: var(--ar-hero, 1); }
+html:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-title,
+html:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-swap { opacity: var(--ar-hero, 1); }
+html.ar-past:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-title,
+html.ar-past:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-swap { visibility: hidden !important; }
+/* the text: no solid panel; readable over the art */
+html:not(.ee-editing) body.article > section.art-hero:not(.no-art) ~ main.art-body {
+  border-image: none; background: transparent;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5);
+}

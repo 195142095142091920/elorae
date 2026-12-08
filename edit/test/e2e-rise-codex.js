@@ -51,7 +51,7 @@ async function viewer(browser, vpName) {
       art: (document.querySelector(".jr-art.on") || {}).src || "", sw: document.documentElement.scrollWidth, rail: document.querySelector("aside.toc") ? getComputedStyle(document.querySelector("aside.toc")).display : "none", bar: getComputedStyle(document.getElementById("section-bar")).display,
       nav: getComputedStyle(document.querySelector(".jr-nav")).display, foot: getComputedStyle(document.querySelector(".jr-foot")).display }));
     check(T(d, `Rise on, title "${d.title}", kicker "${d.kicker}", ${d.slides ? "art showing" : "dark backdrop"}`), s.jr && s.title === d.title && s.kicker === d.kicker && (d.slides ? !!s.art : !s.art), JSON.stringify(s));
-    check(T(d, "page's own section row + Contents stay; chapter control/foot hidden; no sideways scroll"), (s.rail !== "none" || /^atlas\//.test(d.p)) && s.bar !== "none" && s.nav === "none" && s.foot === "none" && (s.sw <= VPS[vpName].width || (vpName === "phone" && d.p === "codex/calendar")) /* the calendar grid already overflows a phone by ~27px without Rise */, JSON.stringify(s));
+    check(T(d, "page's section row stays; Codex: Contents rail replaced by the section pill, Atlas: no pill; foot hidden; no sideways scroll"), (/^atlas\//.test(d.p) ? s.nav === "none" : (s.rail === "none" && s.nav !== "none")) && s.bar !== "none" && s.foot === "none" && (s.sw <= VPS[vpName].width || (vpName === "phone" && d.p === "codex/calendar")) /* the calendar grid already overflows a phone by ~27px without Rise */, JSON.stringify(s));
     const f = await page.evaluate(() => {
       const kids = [...document.querySelectorAll("main.read > *")].filter((n) => getComputedStyle(n).display !== "none");
       const bad = kids.filter((n) => n.tagName === "FIGURE" || n.querySelector("img"));
@@ -63,8 +63,7 @@ async function viewer(browser, vpName) {
     check(T(d, "no pictures in the text flow, even gaps, text clear of the rail"), f.bad === 0 && f.maxGap < 60 && !f.overlapRail, JSON.stringify(f));
     if (d.p === "codex/souls") {
       // Contents anchor: lands on the section and stays (no jump back to the top)
-      if (vpName === "phone") await page.click("aside.toc summary");
-      await page.click('aside.toc a[href="#what-is-divinity"]'); await page.waitForTimeout(900);
+      await page.click(".jr-dd > summary"); await page.click('.jr-list a[href="#what-is-divinity"]'); await page.waitForTimeout(900);
       const y = await page.evaluate(() => ({ y: scrollY, top: Math.round(document.getElementById("what-is-divinity").getBoundingClientRect().top) }));
       check(T(d, "Contents link scrolls to its section and stays there"), y.y > 200 && y.top < 400, JSON.stringify(y));
       await page.goto(BASE + d.p + "/#what-is-divinity", { waitUntil: "load" }); await page.waitForTimeout(900);

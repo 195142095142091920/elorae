@@ -51,7 +51,7 @@ async function viewer(browser, vpName) {
   const ui = await page.evaluate(() => [...document.querySelectorAll(".jr-ui")].every((n) => n.getAttribute("data-ee-ui") === "1" && !n.closest("main.read")));
   check(T("all Rise UI is outside main.read and data-ee-ui"), ui);
   const n = await page.evaluate(() => [...document.querySelectorAll(".jr-list a[data-jr]")].map((a) => a.textContent));
-  check(T("dropdown lists every chapter newest first (22)"), n.length === 22 && n[0] === "III. XLIX" && n[1] === "III. XLVIII" && n[21] === "III. XIX", n.slice(0, 3).join(","));
+  check(T("dropdown lists every chapter newest first (22)"), n.length === 22 && /^III\. XLIX\b/.test(n[0]) && n[1] === "III. XLVIII" && n[21] === "III. XIX", n.slice(0, 3).join(","));
   await page.click(".jr-dd > summary"); await page.waitForTimeout(200);
   const more = await page.evaluate(() => { const m = document.querySelector(".jr-more"); return { hidden: m.hidden, vis: [...document.querySelectorAll(".jr-list a.jr-pj")].filter((a) => getComputedStyle(a).display !== "none").length }; });
   check(T("guest: no private journals in the dropdown"), more.hidden && more.vis === 0, JSON.stringify(more));

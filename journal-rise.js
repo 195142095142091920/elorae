@@ -35,6 +35,24 @@
   }
   var RP = document.body.classList.contains("rise-page"); /* Codex / Atlas article pages: one entry, no chapters (jr3) */
   var GW = document.body.classList.contains("gw-page"); /* private journals (Galand, Vaerek, Telorin, Ghostly Wanderer) */
+  /* Codex pages (jr5): the left Contents rail becomes the same control as the Journal's chapter pill, with its arrows
+     stepping through the page's sections. secs = the rail's entries that point at a heading in the page. */
+  var TD = false, secs = [], secCur = -2, tocJump = "";
+  function tocName() {
+    var h = document.querySelector("aside.toc .toc-list > h3");
+    return (h && h.textContent.trim()) || document.title.replace(/\s+-\s+Elorae\s*$/i, "");
+  }
+  function readToc() {
+    secs = []; TD = false;
+    var t = RP ? document.querySelector("aside.toc") : null;
+    if (!t) return;
+    Array.prototype.forEach.call(t.querySelectorAll(".toc-list a[href^='#']"), function (a) {
+      var id = a.getAttribute("href").slice(1); try { id = decodeURIComponent(id); } catch (e) {}
+      var h = document.getElementById(id);
+      if (h && main.contains(h)) secs.push({ id: id, label: a.textContent.replace(/\s+/g, " ").trim(), el: h, href: "#" + a.getAttribute("href").slice(1) });
+    });
+    TD = secs.length > 0;
+  }
   var RV = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
   function roman(s) {
     var n = 0; s = s.toUpperCase();
@@ -218,10 +236,13 @@
     dyn.textContent = css;
     if (cur.page) { kicker.textContent = seriesName(); title.textContent = cur.label; sub.textContent = ""; }
     else { kicker.textContent = "Act " + cur.act; title.textContent = "Chapter " + cur.num; sub.textContent = cur.sub; }
-    sum.textContent = cur.label;
-    var nb = neighbours(), older = nb.prev, newer = nb.next;
-    nav.classList.toggle("jr-solo", !older && !newer && !(cur.page && tabs().length > 1) && chapters.length < 2);
-    arrow(prevA, older, "Previous"); arrow(nextA, newer, "Next");
+    var nb = TD ? { prev: null, next: null } : neighbours(), older = nb.prev, newer = nb.next;
+    if (TD) syncSec(true);
+    else {
+      sum.textContent = cur.label;
+      nav.classList.toggle("jr-solo", !older && !newer && !(cur.page && tabs().length > 1) && chapters.length < 2);
+      arrow(prevA, older, "Previous"); arrow(nextA, newer, "Next");
+    }
     foot.innerHTML = "";
     if (older) foot.appendChild(link(older, "jr-earlier", "\u2039\u2002" + older.label, "Previous, " + older.label));
     if (newer) foot.appendChild(link(newer, "jr-later", newer.label + "\u2002\u203a", "Next, " + newer.label));
@@ -248,7 +269,38 @@
     if (ch) { a.href = ch.href; a.setAttribute("data-tip", ch.label); a.setAttribute("aria-label", word + ", " + ch.label); a.classList.remove("jr-dis"); a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); }
     else { a.removeAttribute("href"); a.removeAttribute("data-tip"); a.setAttribute("aria-label", word); a.classList.add("jr-dis"); a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; }
   }
+  /* Codex: which section the reader is in (the last heading above the line under the pill), or -1 before the first one */
+  function secIndex() {
+    var mastH = parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0, line = mastH + 90, idx = -1;
+    secs.forEach(function (x, i) { if (x.el.getBoundingClientRect().top <= line) idx = i; });
+    if (tocJump && window.innerHeight + (window.scrollY || 0) >= root.scrollHeight - 2) secs.forEach(function (x, i) { if (x.id === tocJump) idx = i; });
+    return idx;
+  }
+  function setSum(t) {
+    var sp = sum.firstElementChild;
+    if (!sp || sum.childNodes.length !== 1) { sum.textContent = ""; sp = document.createElement("span"); sp.className = "jr-sl"; sum.appendChild(sp); }
+    sp.textContent = t;
+  }
+  function syncSec(force) {
+    if (!TD) return;
+    var i = secIndex();
+    if (i === secCur && !force) return;
+    secCur = i;
+    setSum(i >= 0 ? secs[i].label : tocName());
+    Array.prototype.forEach.call(list.querySelectorAll("a[data-sec]"), function (a, k) {
+      var on = k === i; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    var pv = i > 0 ? secs[i - 1] : null, nx = i < secs.length - 1 ? secs[i + 1] : null;
+    nav.classList.remove("jr-solo");
+    arrow(prevA, pv && { href: pv.href, label: pv.label }, "Previous section"); arrow(nextA, nx && { href: nx.href, label: nx.label }, "Next section");
+  }
+  function buildTocList() {
+    list.innerHTML = "";
+    var h = document.createElement("div"); h.className = "jr-act"; h.textContent = tocName(); list.appendChild(h);
+    secs.forEach(function (x) { var a = document.createElement("a"); a.href = x.href; a.textContent = x.label; a.setAttribute("data-sec", x.id); list.appendChild(a); });
+  }
   function buildList() {
+    if (TD) { buildTocList(); return; }
     list.innerHTML = "";
     var act = null;
     if (chapters.length && chapters[0].page) {
@@ -330,6 +382,7 @@
       if (k !== slide) setSlide(k);
     }
     topfade.style.opacity = clamp((y - h * 0.35) / (h * 0.3)).toFixed(2);
+    if (TD) syncSec();
     /* caption: small over the art. Desktop keeps it in the left margin while reading; phone only on the opening. */
     var c = slides[slide] ? slides[slide].cap : "", o = phoneMQ.matches || RP ? 1 - heroT : 1;
     if (c && cap.textContent !== c) cap.textContent = c;
@@ -362,7 +415,8 @@
     return bySlug[h] ? h : "";
   }
   function start() {
-    scan();
+    scan(); readToc();
+    root.classList.toggle("jr-tdd", TD); nav.classList.toggle("jr-tdd", TD);
     if (!chapters.length) { root.classList.remove("jr"); dyn.textContent = ""; done(); return false; }
     buildList();
     root.classList.add("jr");
@@ -397,6 +451,15 @@
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", function () { setMast(); queue(); });
   ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, function () { userMoved = true; }, { passive: true, once: true }); });
+  /* Codex: a pick from the list or an arrow is the section to show even where the page ends before it can reach the line */
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (t) { window.addEventListener(t, function () { tocJump = ""; }, { passive: true }); });
+  document.addEventListener("click", function (e) {
+    if (!TD || editing()) return;
+    var a = e.target.closest && e.target.closest(".jr-nav a[href^='#']");
+    if (!a) return;
+    tocJump = a.getAttribute("href").slice(1); dd.open = false; queue();
+  }, true);
+  if (location.hash.length > 1) { try { tocJump = decodeURIComponent(location.hash.slice(1)); } catch (e) { tocJump = location.hash.slice(1); } }
 
   /* Content changed (editor save, page swap): re-read the chapters, keep the one being read. */
   var rescanT = 0;
