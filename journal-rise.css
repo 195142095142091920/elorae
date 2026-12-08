@@ -23,13 +23,12 @@ html.jr:not(.ee-editing) body.journal-rise main.read > nav.nt-chapnav { display:
 .jr-stage { position: fixed; left: 0; right: 0; top: var(--jr-mast, 72px); bottom: 0; z-index: 0; overflow: hidden; background: #050505; pointer-events: none; }
 .jr-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transition: opacity .9s ease; max-width: none; }
 .jr-art.on { opacity: 1; }
+.jr-stage.jr-fast .jr-art { transition-duration: .3s; }
 .jr-vig { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 50%, rgba(0,0,0,.62)); }
 .jr-veil { position: absolute; inset: 0; background: #070707; opacity: 0; }
 .jr-stage.jr-noart .jr-vig { background: radial-gradient(ellipse at 50% 45%, #1a1712 0%, #070707 70%); }
 .jr-topfade { position: fixed; z-index: 15; left: 0; right: 0; top: var(--jr-mast, 72px); height: 124px; pointer-events: none; opacity: 0;
   background: linear-gradient(rgba(7,7,7,.97), rgba(7,7,7,.92) 42%, rgba(7,7,7,0)); }
-.jr-progress { position: fixed; z-index: 45; left: 0; right: 0; top: var(--jr-mast, 72px); height: 2px; pointer-events: none; }
-.jr-progress i { display: block; height: 100%; width: 0; background: rgba(201,169,106,.78); }
 
 /* Chapter control: ‹ [III. XLVII ▾] › */
 .jr-nav { position: fixed; z-index: 16; top: calc(var(--jr-mast, 72px) + 16px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
@@ -81,7 +80,6 @@ html.jr:not(.ee-editing) body.journal-rise main.read::before { display: none !im
 html.jr:not(.ee-editing) body.journal-rise main.read > * { max-width: 680px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 html.jr:not(.ee-editing) body.journal-rise main.read p {
   font-size: calc(17px * var(--fs,1.5094)); line-height: 1.75; color: #f0e9de; text-shadow: 0 1px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5); }
-html.jr:not(.ee-editing) body.journal-rise main.read figure img:not(.atlas-map) { max-height: 520px; }
 .jr-foot { position: relative; z-index: 2; box-sizing: border-box; max-width: 680px; margin: 0 auto; padding: 34px 24px 96px; display: flex; justify-content: space-between; gap: 24px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: calc(11px * var(--fs,1.5094)); letter-spacing: .14em; text-transform: uppercase; }
 .jr-foot a { color: #8f8a82; text-decoration: none; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
@@ -102,3 +100,8 @@ html.jr:not(.ee-editing) body.journal-rise main.read figure img:not(.atlas-map) 
   .jr-art { transition-duration: .01s; }
   .jr-cue svg { animation: none; }
 }
+
+.jr-sub { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .3em; font-size: calc(11.5px * var(--fs,1.5094)); color: #d8d1c5; text-shadow: 0 1px 10px #000; margin: -12px 0 20px; }
+.jr-sub:empty, .jr-kicker:empty { display: none; }
+.jr-nav.jr-solo .jr-arrow { display: none; }
+.jr-list a.jr-home { margin-top: 2px; text-transform: none; letter-spacing: .04em; }

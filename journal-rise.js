@@ -15,7 +15,8 @@
   var main = document.querySelector("body.journal-rise main.read");
   function done() { root.classList.add("jr-done"); }
   if (!main) { done(); return; }
-  var RE = /^\s*Act\s+([IVXLCDM]+)\s*,\s*Chapter\s+([IVXLCDM]+)\s*$/i;
+  var RE = /^\s*Act\s+([IVXLCDM]+)\s*,\s*Chapter\s+([IVXLCDM]+)(?:\s*,\s*(.+?))?\s*$/i;
+  var GW = document.body.classList.contains("gw-page"); /* private journals (Galand, Vaerek, Telorin, Ghostly Wanderer) */
   var RV = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
   function roman(s) {
     var n = 0; s = s.toUpperCase();
@@ -41,7 +42,20 @@
       var nx = n.nextElementSibling;
       if (nx && nx.classList.contains("ee-caption")) { capEl = nx; cap = nx.textContent.trim(); }
     } else return null;
+    if (!capEl && n.tagName === "FIGURE" && GW) { var h6 = n.nextElementSibling; if (h6 && h6.tagName === "H6") { capEl = h6; cap = cap || h6.textContent.trim(); } } /* Ghostly Wanderer captions are an h6 after the figure */
     return { el: n, img: im, cap: cap, capEl: capEl };
+  }
+  /* the Ghostly Wanderer's tabs (section bar links; ghostly-swap.js swaps them in place) */
+  function tabs() {
+    var bar = document.getElementById("section-bar");
+    return bar && bar.classList.contains("gw-tabs") ? Array.prototype.map.call(bar.querySelectorAll("a[href]"), function (a) { return { href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("active") }; }) : [];
+  }
+  function seriesName() { var bar = document.getElementById("section-bar"); return bar && bar.classList.contains("gw-tabs") ? (bar.getAttribute("aria-label") || "") : ""; }
+  function pageTitle() {
+    var t = tabs().filter(function (x) { return x.on; })[0];
+    if (t) return t.label;
+    var st = main.querySelector(":scope > p.ee-al-center strong");
+    return (st && st.textContent.trim()) || document.title.replace(/\s+-\s+Elorae\s*$/i, "");
   }
   function scan() {
     var kids = main.children, list = [], c = null, seen = {};
@@ -51,7 +65,7 @@
         var slug = n.id || (m[1] + "-" + m[2]).toLowerCase();
         while (seen[slug]) slug += "-b";
         seen[slug] = 1;
-        c = { head: n, idx: i + 1, start: list.length ? i + 1 : 1, end: i + 1, slug: slug, act: m[1].toUpperCase(), num: m[2].toUpperCase(),
+        c = { head: n, idx: i + 1, start: i + 1, end: i + 1, slug: slug, act: m[1].toUpperCase(), num: m[2].toUpperCase(), sub: (m[3] || "").trim(),
               key: roman(m[1]) * 10000 + roman(m[2]), arts: [], order: list.length };
         list.push(c);
       } else if (c) {
@@ -60,10 +74,16 @@
         if (a) { a.idx = i + 1; a.capIdx = a.capEl ? i + 2 : 0; c.arts.push(a); }
       }
     }
+    if (!list.length && kids.length) {
+      /* a page without "Act, Chapter" headings (the Ghostly Wanderer tabs): the whole page is one entry */
+      c = { head: null, idx: 0, start: 1, end: kids.length, slug: "page", act: "", num: "", sub: "", key: 0, arts: [], order: 0, page: true };
+      for (var j = 0; j < kids.length; j++) { var a2 = artOf(kids[j]); if (a2) { a2.idx = j + 1; a2.capIdx = a2.capEl ? j + 2 : 0; c.arts.push(a2); } }
+      list.push(c);
+    }
     /* Newest first (the dropdown order), whatever order the page is in. */
     list.sort(function (a, b) { return b.key - a.key || a.order - b.order; });
     chapters = list; bySlug = {};
-    list.forEach(function (ch, i) { ch.pos = i; ch.label = ch.act + ". " + ch.num; bySlug[ch.slug] = ch; });
+    list.forEach(function (ch, i) { ch.pos = i; ch.label = ch.page ? pageTitle() : ch.act + ". " + ch.num + (ch.sub ? " \u00b7 " + ch.sub : ""); bySlug[ch.slug] = ch; });
   }
 
   /* ---------- the built UI (outside main.read, data-ee-ui) ---------- */
@@ -74,7 +94,6 @@
   var vig = el("div", "jr-vig"), veil = el("div", "jr-veil");
   stage.appendChild(vig); stage.appendChild(veil);
   var topfade = el("div", "jr-ui jr-topfade");
-  var prog = el("div", "jr-ui jr-progress", "<i></i>"), progBar = prog.firstChild;
   var nav = el("nav", "jr-ui jr-nav"); nav.setAttribute("aria-label", "Journal chapters");
   var prevA = el("a", "jr-arrow jr-prev", ARROW_L), nextA = el("a", "jr-arrow jr-next", ARROW_R);
   prevA.rel = "prev"; nextA.rel = "next";
@@ -83,16 +102,16 @@
   dd.appendChild(sum); dd.appendChild(list);
   nav.appendChild(prevA); nav.appendChild(dd); nav.appendChild(nextA);
   var hero = el("header", "jr-ui jr-hero");
-  var kicker = el("div", "jr-kicker"), title = el("div", "jr-title"), cue = el("button", "jr-cue", "<span>Scroll to read</span>" + '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg>');
+  var kicker = el("div", "jr-kicker"), title = el("div", "jr-title"), sub = el("div", "jr-sub"), cue = el("button", "jr-cue", "<span>Scroll to read</span>" + '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg>');
   cue.type = "button";
-  hero.appendChild(kicker); hero.appendChild(title); hero.appendChild(cue);
+  hero.appendChild(kicker); hero.appendChild(title); hero.appendChild(sub); hero.appendChild(cue);
   var cap = el("div", "jr-ui jr-cap"); cap.setAttribute("aria-hidden", "true");
   var foot = el("nav", "jr-ui jr-foot"); foot.setAttribute("aria-label", "Chapter navigation");
   var body = document.body;
   body.insertBefore(stage, body.firstChild);
   var mast = document.querySelector(".mast");
   /* fixed pieces + the opening, right before the column (aside.toc and #section-bar are hidden while Rise is on) */
-  [topfade, prog, nav, hero].forEach(function (n) { main.parentNode.insertBefore(n, main); });
+  [topfade, nav, hero].forEach(function (n) { main.parentNode.insertBefore(n, main); });
   body.appendChild(cap);
   main.parentNode.insertBefore(foot, main.nextSibling);
 
@@ -109,8 +128,9 @@
     if (im.getAttribute("data-ee-raw") || im.getAttribute("data-eimg-fell")) return im.currentSrc || im.src;
     return window.eloraeImg ? window.eloraeImg.orig(s) : s;
   }
-  function showArt(a) {
+  function showArt(a, fast) {
     var src = a ? srcOf(a) : "";
+    stage.classList.toggle("jr-fast", !!fast); /* a new chapter's art fades in quickly; the 5s slideshow keeps the slow fade */
     stage.classList.toggle("jr-noart", !src);
     if (src === want) return;
     want = src;
@@ -141,59 +161,91 @@
   function render() {
     if (!cur) { dyn.textContent = ""; return; }
     var css = P + ":not(:nth-child(n+" + cur.start + "):nth-child(-n+" + cur.end + ")){display:none!important}";
-    css += P + ":nth-child(" + cur.idx + "){font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
+    if (cur.idx) css += P + ":nth-child(" + cur.idx + "){text-align:center!important;font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
       "padding:0 0 16px!important;border-top:0!important;border-bottom:1px solid rgba(243,238,230,.18)!important;text-shadow:0 1px 14px rgba(0,0,0,.9)}";
-    cur.arts.forEach(function (a, i) {
-      var sel = P + ":nth-child(" + a.idx + ")";
-      if (i === 0) {
-        css += sel + (a.capIdx ? "," + P + ":nth-child(" + a.capIdx + ")" : "") + "{display:none!important}";
-      } else {
-        css += sel + "{position:relative;height:74vh;height:74svh;max-width:none!important;margin:0 calc(-1 * var(--jr-pad,24px))!important;padding:0!important;pointer-events:none}";
-        css += sel + " > *{visibility:hidden!important}";
-        if (a.capIdx) css += P + ":nth-child(" + a.capIdx + "){display:none!important}";
-      }
-    });
+    /* Every picture (and its caption line) leaves the text flow: the art is the background slideshow. */
+    var hide = [];
+    cur.arts.forEach(function (a) { hide.push(P + ":nth-child(" + a.idx + ")"); if (a.capIdx) hide.push(P + ":nth-child(" + a.capIdx + ")"); });
+    if (hide.length) css += hide.join(",") + "{display:none!important}";
+    /* No blank lines at the edges of a paragraph (a trailing/leading <br> where a picture used to sit), no empty paragraphs.
+       Done per paragraph by position, so a <br> in the middle of a paragraph is never touched. */
+    var kids = main.children, edge = [], empty = [], artAt = {};
+    cur.arts.forEach(function (a) { artAt[a.idx] = 1; if (a.capIdx) artAt[a.capIdx] = 1; });
+    /* a rule that sat next to a picture (or another rule) would leave a stray divider/gap: hide it */
+    for (var q = cur.start; q <= cur.end && q <= kids.length; q++) {
+      if (kids[q - 1].tagName !== "HR") continue;
+      var pv = kids[q - 2], nx2 = kids[q];
+      if (artAt[q - 1] || artAt[q + 1] || (pv && pv.tagName === "HR") || (nx2 && nx2.tagName === "HR") || q === cur.start || q === cur.end) edge.push(P + ":nth-child(" + q + ")");
+    }
+    for (var k = cur.start; k <= cur.end && k <= kids.length; k++) {
+      var pe = kids[k - 1];
+      if (!pe || pe.tagName !== "P" || pe.querySelector("img")) continue;
+      if (!pe.textContent.trim() && !pe.children.length) { empty.push(P + ":nth-child(" + k + ")"); continue; }
+      var lead = 0, trail = 0, nodes = Array.prototype.filter.call(pe.childNodes, function (c) { return c.nodeType === 1 || (c.nodeType === 3 && c.nodeValue.trim()); });
+      while (lead < nodes.length && nodes[lead].nodeName === "BR") lead++;
+      while (trail < nodes.length - lead && nodes[nodes.length - 1 - trail].nodeName === "BR") trail++;
+      if (lead) edge.push(P + ":nth-child(" + k + ") > br:nth-child(-n+" + lead + ")");
+      if (trail) edge.push(P + ":nth-child(" + k + ") > br:nth-last-child(-n+" + trail + ")");
+    }
+    if (edge.length) css += edge.join(",") + "{display:none}";
+    if (empty.length) css += empty.join(",") + "{display:none!important}";
     dyn.textContent = css;
-    var hero0 = cur.arts[0];
-    kicker.textContent = "Act " + cur.act;
-    title.textContent = "Chapter " + cur.num;
+    if (cur.page) { kicker.textContent = seriesName(); title.textContent = cur.label; sub.textContent = ""; }
+    else { kicker.textContent = "Act " + cur.act; title.textContent = "Chapter " + cur.num; sub.textContent = cur.sub; }
     sum.textContent = cur.label;
-    var older = chapters[cur.pos + 1], newer = chapters[cur.pos - 1];
-    arrow(prevA, older, "Previous chapter"); arrow(nextA, newer, "Next chapter");
+    var nb = neighbours(), older = nb.prev, newer = nb.next;
+    nav.classList.toggle("jr-solo", !older && !newer && !(cur.page && tabs().length > 1) && chapters.length < 2);
+    arrow(prevA, older, "Previous"); arrow(nextA, newer, "Next");
     foot.innerHTML = "";
-    if (older) foot.appendChild(link(older, "jr-earlier", "\u2039\u2002" + older.label, "Previous chapter, " + older.label));
-    if (newer) foot.appendChild(link(newer, "jr-later", newer.label + "\u2002\u203a", "Next chapter, " + newer.label));
+    if (older) foot.appendChild(link(older, "jr-earlier", "\u2039\u2002" + older.label, "Previous, " + older.label));
+    if (newer) foot.appendChild(link(newer, "jr-later", newer.label + "\u2002\u203a", "Next, " + newer.label));
     Array.prototype.forEach.call(list.querySelectorAll("a[data-jr]"), function (a) {
       var on = a.getAttribute("data-jr") === cur.slug;
       a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
-    showArt(hero0 || null);
+    startShow();
     update();
   }
+  /* previous = left arrow (the older chapter, or the previous tab); next = right arrow */
+  function neighbours() {
+    if (cur.page) {
+      var t = tabs(), i = -1; t.forEach(function (x, k) { if (x.on) i = k; });
+      return { prev: i > 0 ? t[i - 1] : null, next: i >= 0 && i < t.length - 1 ? t[i + 1] : null };
+    }
+    var o = chapters[cur.pos + 1], n = chapters[cur.pos - 1];
+    return { prev: o ? { href: "#" + o.slug, label: o.label } : null, next: n ? { href: "#" + n.slug, label: n.label } : null };
+  }
   function link(ch, cls, text, label) {
-    var a = document.createElement("a"); a.className = cls; a.href = "#" + ch.slug; a.textContent = text; a.setAttribute("aria-label", label); return a;
+    var a = document.createElement("a"); a.className = cls; a.href = ch.href; a.textContent = text; a.setAttribute("aria-label", label); return a;
   }
   function arrow(a, ch, word) {
-    if (ch) { a.href = "#" + ch.slug; a.setAttribute("data-tip", ch.label); a.setAttribute("aria-label", word + ", " + ch.label); a.classList.remove("jr-dis"); a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); }
+    if (ch) { a.href = ch.href; a.setAttribute("data-tip", ch.label); a.setAttribute("aria-label", word + ", " + ch.label); a.classList.remove("jr-dis"); a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); }
     else { a.removeAttribute("href"); a.removeAttribute("data-tip"); a.setAttribute("aria-label", word); a.classList.add("jr-dis"); a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; }
   }
   function buildList() {
     list.innerHTML = "";
     var act = null;
+    if (chapters.length && chapters[0].page) {
+      var tl = tabs();
+      if (tl.length) { var h0 = document.createElement("div"); h0.className = "jr-act"; h0.textContent = seriesName(); list.appendChild(h0); }
+      tl.forEach(function (t) { var a = document.createElement("a"); a.href = t.href; a.textContent = t.label; if (t.on) a.className = "on"; list.appendChild(a); });
+    }
     chapters.forEach(function (ch) {
+      if (ch.page) return;
       if (ch.act !== act) { act = ch.act; var h = document.createElement("div"); h.className = "jr-act"; h.textContent = "Act " + act; list.appendChild(h); }
       var a = document.createElement("a"); a.href = "#" + ch.slug; a.textContent = ch.label; a.setAttribute("data-jr", ch.slug); list.appendChild(a);
     });
-    var more = document.createElement("div"); more.className = "jr-more"; more.textContent = "Private journals"; more.hidden = true;
+    var more = document.createElement("div"); more.className = "jr-more"; more.textContent = GW ? "Journals" : "Private journals"; more.hidden = !GW;
     list.appendChild(more);
+    if (GW) { var home = document.createElement("a"); home.className = "jr-home"; home.href = "/journal/"; home.textContent = "The Journal"; list.appendChild(home); }
   }
   /* Private journals the viewer may see: copies of the rail's links (same private/data-owner
      gating; vis-gate.js may reveal more after load, so refreshed on every open). */
   function refreshMore() {
     var more = list.querySelector(".jr-more"); if (!more) return;
     Array.prototype.forEach.call(list.querySelectorAll("a.jr-pj"), function (a) { a.remove(); });
-    var any = false;
-    Array.prototype.forEach.call(document.querySelectorAll('aside.toc .toc-list a[href]:not([href^="#"])'), function (src) {
+    var any = GW;
+    Array.prototype.forEach.call(document.querySelectorAll('aside.toc .toc-list a[href]:not([href^="#"]):not([data-jc]):not([data-gwt])'), function (src) {
       var a = src.cloneNode(true);
       a.removeAttribute("style"); a.classList.add("jr-pj");
       list.appendChild(a);
@@ -201,6 +253,41 @@
     });
     more.hidden = !any;
   }
+
+  /* ---------- background slideshow ---------- */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)"), phoneMQ = window.matchMedia("(max-width: 800px)");
+  var slides = [], slide = 0, timer = 0, INTERVAL = 5000;
+  function setSlide(i, fast) {
+    slide = i;
+    showArt(slides[i] || null, fast);
+    var nx = slides[(i + 1) % slides.length];
+    if (nx && slides.length > 1) { var im = new Image(); im.src = srcOf(nx); } /* warm the next picture */
+    queue();
+  }
+  var warm = [];
+  /* load the first art of the next and previous chapter ahead of a click (same sizes the layer asks for) */
+  function warmNeighbours() {
+    warm = [];
+    [chapters[cur.pos - 1], chapters[cur.pos + 1]].forEach(function (ch) {
+      var a = ch && ch.arts[0]; if (!a) return;
+      var src = srcOf(a), im = new Image();
+      if (window.eloraeImg && /^\//.test(src)) window.eloraeImg.set(im, src, BG); else im.src = src;
+      warm.push(im);
+    });
+  }
+  function startShow() {
+    clearInterval(timer); timer = 0;
+    var seen = {};
+    slides = (cur ? cur.arts : []).filter(function (a) { var k = srcOf(a); if (!k || seen[k]) return false; seen[k] = 1; return true; });
+    slide = 0;
+    setSlide(0, true);
+    warmNeighbours();
+    if (slides.length > 1) timer = setInterval(function () {
+      if (document.hidden || editing() || reduced.matches) return;
+      setSlide((slide + 1) % slides.length);
+    }, INTERVAL);
+  }
+  if (reduced.addEventListener) reduced.addEventListener("change", queue);
 
   /* ---------- scrolling ---------- */
   var raf = 0;
@@ -210,25 +297,17 @@
     var y = window.scrollY || 0, h = window.innerHeight || 1, max = root.scrollHeight - h;
     var heroT = clamp(y / (h * 0.34));
     root.style.setProperty("--jr-hero", (1 - heroT).toFixed(3));
-    var near = 1, active = cur.arts[0] || null, win = null;
-    for (var i = 1; i < cur.arts.length; i++) {
-      var r = cur.arts[i].el.getBoundingClientRect();
-      if (!r.height) continue;
-      var d = Math.abs(r.top + r.height / 2 - h / 2) / (h * 0.55);
-      if (d < near) { near = d; win = cur.arts[i]; }
-      if (r.top < h * 0.8) active = cur.arts[i];
+    veil.style.opacity = (clamp(y / (h * 0.75)) * 0.84).toFixed(3);
+    if (reduced.matches && slides.length > 1) {
+      /* reduced motion: no timed cycling; the picture follows how far you have read */
+      var k = Math.min(slides.length - 1, Math.floor((max > 0 ? clamp(y / max) : 0) * slides.length));
+      if (k !== slide) setSlide(k);
     }
-    near = clamp(near);
-    var base = clamp(y / (h * 0.75)) * 0.84;
-    veil.style.opacity = (base * (0.1 + 0.9 * near)).toFixed(3);
     topfade.style.opacity = clamp((y - h * 0.35) / (h * 0.3)).toFixed(2);
-    progBar.style.width = (max > 0 ? clamp(y / max) * 100 : 0).toFixed(2) + "%";
-    showArt(active);
-    var c = "", o = 0;
-    if (heroT < 1 && cur.arts[0]) { c = cur.arts[0].cap; o = 1 - heroT; }
-    else if (win && near < 0.6) { c = win.cap; o = 1 - near / 0.6; }
-    if (cap.textContent !== c && c) cap.textContent = c;
-    cap.style.opacity = c ? o.toFixed(2) : "0";
+    /* caption: small over the art. Desktop keeps it in the left margin while reading; phone only on the opening. */
+    var c = slides[slide] ? slides[slide].cap : "", o = phoneMQ.matches ? 1 - heroT : 1;
+    if (c && cap.textContent !== c) cap.textContent = c;
+    cap.style.opacity = c ? (o * 0.9).toFixed(2) : "0";
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
 
@@ -306,7 +385,7 @@
     if (now === wasEditing) return;
     wasEditing = now;
     if (now) {
-      dd.open = false;
+      dd.open = false; clearInterval(timer); timer = 0;
       var hd = cur && cur.head;
       if (hd && hd.isConnected) requestAnimationFrame(function () { hd.scrollIntoView({ block: "start" }); });
     } else {
@@ -315,7 +394,7 @@
       cur = bySlug[keep] || chapters[0];
       render();
       requestAnimationFrame(function () {
-        var t = cur.head.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0) - 70;
+        var t = !cur.head ? 0 : cur.head.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0) - 70;
         window.scrollTo(0, Math.max(0, t));
         queue();
       });

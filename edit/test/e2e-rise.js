@@ -14,8 +14,8 @@ const results = [];
 function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); console.log((ok ? "PASS " : "FAIL ") + name + (detail ? "  — " + detail : "")); }
 const VPS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 let BASE;
-async function ctxFor(browser, vp, who, mock) {
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: "reduce", isMobile: vp.width < 500, hasTouch: vp.width < 500 });
+async function ctxFor(browser, vp, who, mock, rm) {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: rm || "no-preference", isMobile: vp.width < 500, hasTouch: vp.width < 500 });
   if (mock) {
     await ctx.route("https://api.github.com/**", (r) => mock.handle(r));
     await ctx.route((u) => u.href.startsWith(BASE) && /\/edit\/(visibility\.json|secrets\/[^/?]+\.json)$/.test(u.pathname), (r) => {
@@ -67,13 +67,41 @@ async function viewer(browser, vpName) {
   await page.goBack(); await page.waitForTimeout(400);
   s = await state(page);
   check(T("Back → III. XLVII"), /XLVII$/.test(s.shown[0]) && s.hash === "#iii-xlvii", JSON.stringify(s.shown));
-  // window: scroll the second picture to the middle; art switches to it
-  await page.evaluate(() => { const f = [...document.querySelectorAll("main.read > figure")].find((x) => /throne/.test(x.innerHTML)); const r = f.getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - innerHeight / 2); });
-  await page.waitForTimeout(500);
+  // slideshow: XLVII has two pictures; the background starts on the first and crossfades to the second after ~5s, then back
   s = await state(page);
-  check(T("a later picture becomes a full-screen window: art crossfades to it"), /throne-of-the-dragonlord/.test(s.art), s.art);
+  check(T("XLVII opens on its first art"), /thalancord\.webp/.test(s.art), s.art);
+  const flow = await page.evaluate(() => {
+    const kids = [...document.querySelectorAll("main.read > *")].filter((n) => getComputedStyle(n).display !== "none");
+    const bad = kids.filter((n) => n.tagName === "FIGURE" || n.querySelector("img") || n.classList.contains("ee-caption"));
+    const ps = kids.filter((n) => n.tagName === "P" && n.textContent.trim());
+    const gaps = []; for (let i = 1; i < ps.length; i++) gaps.push(Math.round(ps[i].getBoundingClientRect().top - ps[i - 1].getBoundingClientRect().bottom));
+    return { bad: bad.length, maxGap: Math.max.apply(null, gaps), n: ps.length };
+  });
+  check(T("no pictures or caption lines left in the text flow; paragraph gaps even"), flow.bad === 0 && flow.maxGap < 40, JSON.stringify(flow));
+  await page.waitForTimeout(5600);
+  s = await state(page);
+  check(T("after 5s the background crossfades to the next art (throne)"), /throne-of-the-dragonlord/.test(s.art), s.art);
+  const op = await page.evaluate(() => [...document.querySelectorAll(".jr-art")].filter((i) => i.classList.contains("on")).length);
+  check(T("exactly one background layer on after the fade"), op === 1, "on " + op);
+  await page.waitForTimeout(5300);
+  s = await state(page);
+  check(T("then cycles back to the first art"), /thalancord\.webp/.test(s.art), s.art);
+  await page.evaluate(() => scrollTo(0, 600)); await page.waitForTimeout(5400);
+  s = await state(page);
+  check(T("keeps cycling while reading (scrolled into the text)"), /throne-of-the-dragonlord/.test(s.art), s.art + " y" + s.y);
+  const cp = await page.evaluate(() => ({ t: document.querySelector(".jr-cap").textContent, o: getComputedStyle(document.querySelector(".jr-cap")).opacity }));
+  check(T("caption of the showing art is small over the background (desktop: kept while reading; phone: opening only)"), /Throne/.test(cp.t) && (vpName === "phone" ? Number(cp.o) < 0.95 : Number(cp.o) > 0.5), JSON.stringify(cp));
   const foot = await page.evaluate(() => [...document.querySelectorAll(".jr-foot a")].map((a) => a.textContent + "=" + a.getAttribute("href")));
   check(T("end-of-chapter prev/next links"), foot.length === 2 && /XLVI=#iii-xlvi$/.test(foot[0]) && /XLVIII.*#iii-xlviii$/.test(foot[1]), foot.join(" | "));
+  await page.goto(BASE + "journal/#iii-xxx", { waitUntil: "load" }); await page.waitForTimeout(500);
+  const a0 = (await state(page)).art; await page.waitForTimeout(5700);
+  check(T("a one-picture chapter (XXX) just shows it, no cycling"), (await state(page)).art === a0 && !!a0, a0);
+  check(T("no gold progress line"), (await page.evaluate(() => document.querySelectorAll(".jr-progress").length)) === 0);
+  // chapter switch: the new art is on well before the 5s slideshow fade would be
+  await page.goto(BASE + "journal/#iii-xlvii", { waitUntil: "load" }); await page.waitForTimeout(600);
+  await page.click(".jr-nav .jr-next"); await page.waitForTimeout(450);
+  const fade = await page.evaluate(() => ({ fast: document.querySelector(".jr-stage").classList.contains("jr-fast"), on: (document.querySelector(".jr-art.on") || {}).src || "", op: getComputedStyle(document.querySelector(".jr-art.on")).opacity, dur: getComputedStyle(document.querySelector(".jr-art")).transitionDuration }));
+  check(T("changing chapter fades the new art in quickly (0.3s)"), fade.fast && /nathalor/.test(fade.on) && Number(fade.op) > 0.95 && fade.dur === "0.3s", JSON.stringify(fade));
   // XLII: pictures are <p><img></p> + .ee-caption lines
   await page.goto(BASE + "journal/#iii-xlii", { waitUntil: "load" }); await page.waitForTimeout(600);
   s = await state(page);
@@ -87,6 +115,14 @@ async function viewer(browser, vpName) {
   check(T("auto-links present in the chapter text"), links > 0, "links " + links);
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
+  // reduced motion: no timed cycling; the art follows reading progress
+  const rc = await ctxFor(browser, VPS[vpName], null, null, "reduce");
+  const rp = await rc.newPage(); await rp.goto(BASE + "journal/#iii-xlvii", { waitUntil: "load" }); await rp.waitForTimeout(500);
+  const r0 = (await state(rp)).art; await rp.waitForTimeout(5700);
+  check(T("reduced motion: no timed cycling"), (await state(rp)).art === r0 && /thalancord\.webp/.test(r0), r0);
+  await rp.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await rp.waitForTimeout(500);
+  check(T("reduced motion: reading to the end shows the later art"), /throne-of-the-dragonlord/.test((await state(rp)).art), (await state(rp)).art);
+  await rc.close();
 }
 async function privateJournals(browser) {
   for (const [who, want] of [["jack", ["Galand's Journal"]], ["devin", ["The Ghostly Wanderer", "Galand's Journal", "Vaerek's Journal", "Telorin's Journal"]]]) {
@@ -152,10 +188,12 @@ async function editor(browser, vpName) {
   }
   s = await state(page);
   check(T("after save, Rise is back on the same chapter"), s.jr && !s.editing && s.shown.length === 1 && /XLVII$/.test(s.shown[0]) && s.heroVisible, JSON.stringify(s));
-  await page.evaluate(() => { const f = [...document.querySelectorAll("main.read > figure")].find((x) => /Rise test picture/.test(x.innerHTML)); const r = f.getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - innerHeight / 2); });
-  await page.waitForTimeout(600);
+  const arts = [];
+  for (let i = 0; i < 3; i++) { arts.push(((await state(page)).art || "").split("/").pop()); await page.waitForTimeout(5300); }
   s = await state(page);
-  check(T("the inserted picture shows as a window (art crossfades to it)"), /thalancords-arrival/.test(s.art), s.art);
+  const inFlow = await page.evaluate(() => [...document.querySelectorAll("main.read > figure")].filter((f) => getComputedStyle(f).display !== "none").length);
+  check(T("after save the inserted picture is out of the text flow and joins the slideshow"), inFlow === 0, "visible figures " + inFlow);
+  check(T("the new picture is one of the slides (seen cycling: " + arts.join(", ") + ")"), arts.some((a) => /thalancords-arrival/.test(a)) && arts.some((a) => /thalancord\.webp/.test(a)));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
 }
