@@ -145,13 +145,19 @@
   cue.type = "button";
   hero.appendChild(kicker); hero.appendChild(title); hero.appendChild(sub); hero.appendChild(cue);
   var cap = el("div", "jr-ui jr-cap"); cap.setAttribute("aria-hidden", "true");
+  /* jr7: the small background control that pops up beside the caption (hover, or a tap on touch): previous / next / pick */
+  var capUI = el("div", "jr-ui jr-capctl jr-capoff"); capUI.setAttribute("role", "group"); capUI.setAttribute("aria-label", "Background art");
+  var cPrev = el("button", "jr-cb", ARROW_L), cDots = el("span", "jr-cdots"), cNext = el("button", "jr-cb", ARROW_R);
+  cPrev.type = "button"; cNext.type = "button";
+  cPrev.setAttribute("aria-label", "Previous background"); cNext.setAttribute("aria-label", "Next background");
+  capUI.appendChild(cPrev); capUI.appendChild(cDots); capUI.appendChild(cNext);
   var foot = el("nav", "jr-ui jr-foot"); foot.setAttribute("aria-label", "Chapter navigation");
   var body = document.body;
   body.insertBefore(stage, body.firstChild);
   var mast = document.querySelector(".mast");
   /* fixed pieces + the opening, right before the column (aside.toc and #section-bar are hidden while Rise is on) */
   [topfade, nav, hero].forEach(function (n) { main.parentNode.insertBefore(n, main); });
-  body.appendChild(cap);
+  body.appendChild(cap); body.appendChild(capUI);
   main.parentNode.insertBefore(foot, main.nextSibling);
 
   function setMast() {
@@ -338,6 +344,7 @@
   var slides = [], slide = 0, timer = 0, INTERVAL = 10000;
   function setSlide(i, fast) {
     slide = i;
+    markDots();
     showArt(slides[i] || null, fast);
     var nx = slides[(i + 1) % slides.length];
     if (nx && slides.length > 1) { var im = new Image(); im.src = srcOf(nx); } /* warm the next picture */
@@ -358,14 +365,70 @@
     clearInterval(timer); timer = 0;
     var seen = {};
     slides = (cur ? cur.arts : []).filter(function (a) { var k = srcOf(a); if (!k || seen[k]) return false; seen[k] = 1; return true; });
-    slide = 0;
+    slide = 0; held = -1;
+    buildDots();
     setSlide(0, true);
     warmNeighbours();
+    arm();
+  }
+  /* the 10s cycle; it waits while the caption control is open and starts a fresh 10s after a step or when the control closes */
+  function arm() {
+    clearInterval(timer); timer = 0;
     if (slides.length > 1) timer = setInterval(function () {
-      if (document.hidden || editing() || reduced.matches) return;
+      if (document.hidden || editing() || reduced.matches || capOpen) return;
       setSlide((slide + 1) % slides.length);
     }, INTERVAL);
   }
+  /* ---------- caption control (jr7) ---------- */
+  var capOpen = false, capTouch = false, capLeaveT = 0, held = -1, heldY = 0;
+  function buildDots() {
+    cDots.textContent = "";
+    var n = slides.length;
+    if (n < 2) return;
+    if (n > 12) { var ct = el("span", "jr-ccount"); ct.setAttribute("aria-live", "polite"); cDots.appendChild(ct); return; }
+    slides.forEach(function (a, i) {
+      var b = el("button", "jr-cd"); b.type = "button";
+      b.setAttribute("aria-label", "Show background " + (i + 1) + " of " + n + (a.cap ? ": " + a.cap : "")); b.title = a.cap || "";
+      b.addEventListener("click", function () { pick(i); });
+      cDots.appendChild(b);
+    });
+  }
+  function markDots() {
+    var ds = cDots.children;
+    if (slides.length > 12 && ds[0]) { ds[0].textContent = (slide + 1) + " / " + slides.length; return; }
+    for (var i = 0; i < ds.length; i++) { var on = i === slide; ds[i].classList.toggle("on", on); if (on) ds[i].setAttribute("aria-current", "true"); else ds[i].removeAttribute("aria-current"); }
+  }
+  function pick(i) {
+    if (slides.length < 2) return;
+    i = (i + slides.length) % slides.length;
+    if (reduced.matches) { held = i; heldY = window.scrollY || 0; }
+    setSlide(i, true); arm();
+  }
+  function setCapOpen(on, touch) {
+    clearTimeout(capLeaveT);
+    if (on && (capUI.classList.contains("jr-capoff") || editing())) return;
+    var was = capOpen;
+    capOpen = !!on; capTouch = !!(on && touch);
+    root.classList.toggle("jr-capfx", capOpen); capUI.classList.toggle("on", capOpen);
+    if (capOpen) { root.classList.add("jr-capfx-t"); capUI.style.setProperty("--jr-caph", cap.offsetHeight + "px"); }
+    else if (was) arm();
+  }
+  function capLeave() {
+    clearTimeout(capLeaveT);
+    capLeaveT = setTimeout(function () { if (!capTouch && !capUI.querySelector(":focus-visible")) setCapOpen(false); }, 280);
+  }
+  cPrev.addEventListener("click", function () { pick(slide - 1); });
+  cNext.addEventListener("click", function () { pick(slide + 1); });
+  [cap, capUI].forEach(function (n) {
+    n.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setCapOpen(true, false); });
+    n.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") capLeave(); });
+  });
+  cap.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") setCapOpen(!capOpen, true); }); /* touch / pen: a tap opens or closes it */
+  capUI.addEventListener("focusin", function () { setCapOpen(true, false); });
+  capUI.addEventListener("focusout", function (e) { if (!e.relatedTarget || !capUI.contains(e.relatedTarget)) capLeave(); });
+  document.addEventListener("pointerdown", function (e) { if (capOpen && !cap.contains(e.target) && !capUI.contains(e.target)) setCapOpen(false); }, true);
+  window.addEventListener("scroll", function () { if (capOpen && capTouch) setCapOpen(false); }, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && capOpen) { setCapOpen(false); var f = capUI.contains(document.activeElement) ? document.activeElement : null; if (f) f.blur(); } });
   if (reduced.addEventListener) reduced.addEventListener("change", queue);
 
   /* ---------- scrolling ---------- */
@@ -379,15 +442,22 @@
     veil.style.opacity = (clamp(y / (h * 0.75)) * 0.72).toFixed(3);
     if (reduced.matches && slides.length > 1) {
       /* reduced motion: no timed cycling; the picture follows how far you have read */
-      var k = Math.min(slides.length - 1, Math.floor((max > 0 ? clamp(y / max) : 0) * slides.length));
+      if (held >= 0 && Math.abs(y - heldY) > 40) held = -1; /* a step you picked stays until you scroll on */
+      var k = held >= 0 ? held : Math.min(slides.length - 1, Math.floor((max > 0 ? clamp(y / max) : 0) * slides.length));
       if (k !== slide) setSlide(k);
     }
     topfade.style.opacity = clamp((y - h * 0.35) / (h * 0.3)).toFixed(2);
     if (TD) syncSec();
-    /* caption: small over the art. Desktop keeps it in the left margin while reading; phone only on the opening. */
-    var c = slides[slide] ? slides[slide].cap : "", o = phoneMQ.matches || RP ? 1 - heroT : 1;
+    /* caption (jr7): stays at full strength while reading, on every page and size; hidden when this background has none.
+       With 2+ backgrounds it takes the pointer (hover / tap) to open the background control. */
+    var c = slides[slide] ? slides[slide].cap : "";
     if (c && cap.textContent !== c) cap.textContent = c;
-    cap.style.opacity = c ? (o * 0.9).toFixed(2) : "0";
+    cap.style.opacity = c ? "0.92" : "0";
+    var live = !!c && slides.length > 1;
+    cap.classList.toggle("jr-cap-live", live);
+    capUI.classList.toggle("jr-capoff", !live);
+    if (!live && capOpen) setCapOpen(false);
+    else if (capOpen) capUI.style.setProperty("--jr-caph", cap.offsetHeight + "px");
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
 
@@ -484,7 +554,7 @@
     if (now === wasEditing) return;
     wasEditing = now;
     if (now) {
-      dd.open = false; clearInterval(timer); timer = 0;
+      dd.open = false; clearInterval(timer); timer = 0; setCapOpen(false);
       var hd = cur && cur.head;
       if (hd && hd.isConnected) requestAnimationFrame(function () { hd.scrollIntoView({ block: "start" }); });
     } else {

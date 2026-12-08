@@ -90,7 +90,7 @@ async function viewer(browser, vpName) {
   s = await state(page);
   check(T("keeps cycling while reading (scrolled into the text)"), /throne-of-the-dragonlord/.test(s.art), s.art + " y" + s.y);
   const cp = await page.evaluate(() => ({ t: document.querySelector(".jr-cap").textContent, o: getComputedStyle(document.querySelector(".jr-cap")).opacity }));
-  check(T("caption of the showing art is small over the background (desktop: kept while reading; phone: opening only)"), /Throne/.test(cp.t) && (vpName === "phone" ? Number(cp.o) < 0.95 : Number(cp.o) > 0.5), JSON.stringify(cp));
+  check(T("caption of the showing art stays at full strength while reading (desktop and phone)"), /Throne/.test(cp.t) && Number(cp.o) > 0.85, JSON.stringify(cp));
   const foot = await page.evaluate(() => [...document.querySelectorAll(".jr-foot a")].map((a) => a.textContent + "=" + a.getAttribute("href")));
   check(T("end-of-chapter prev/next links"), foot.length === 2 && /XLVI=#iii-xlvi$/.test(foot[0]) && /XLVIII.*#iii-xlviii$/.test(foot[1]), foot.join(" | "));
   await page.goto(BASE + "journal/#iii-xxx", { waitUntil: "load" }); await page.waitForTimeout(500);
