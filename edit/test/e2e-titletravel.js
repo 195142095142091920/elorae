@@ -51,7 +51,9 @@ async function poses(browser, vp, o) {
   check(`${tag} start: the copy sits exactly on the hero title, which is hidden; the copy is aria-hidden, no pointer events, one h1`, s.has && onTitle(s) && s.op === 0 && s.aria === "true" && s.pe === "none" && s.h1s === 1 && s.name === s.real && (o.noSda ? !/tt-sda/.test(s.cls) : /tt-sda/.test(s.cls)), JSON.stringify(s));
   const R = s.R;
   const m = await to(p, Math.round(R / 2));
-  check(`${tag} mid-scroll: the title holds its height on screen while it shrinks and glides into the column`, near(m.n.t, s.h.t, 3) && m.n.w < s.n.w - 5 && m.n.w > s.n.w * 0.8 - 5, JSON.stringify({ n: m.n, h: s.h }));
+  check(`${tag} mid-scroll (tt2): the title has moved up with the text (no hold) while it shrinks and glides into the column`, m.y > 0 && s.h.t - m.n.t > m.y * 0.5 - 3 && s.h.t - m.n.t < m.y + 3 && m.n.w < s.n.w - 5 && m.n.w > s.n.w * 0.8 - 5 && m.op === 0, JSON.stringify({ n: m.n, h: s.h, y: m.y }));
+  const f = await to(p, 24);
+  check(`${tag} the first bit of scroll already moves it, in step with the page, and only one title shows`, near(s.h.t - f.n.t, 24, 3) && f.op === 0, JSON.stringify({ moved: s.h.t - f.n.t, op: f.op }));
   const e = await to(p, Math.round(R + 120));
   check(`${tag} settled: it is the panel's heading (first block of the text, no transform)`, settledOk(e) && e.n.w < s.n.w, JSON.stringify(e));
   const e2 = await to(p, Math.round(R + 320));
@@ -63,7 +65,7 @@ async function poses(browser, vp, o) {
     await p.evaluate((y) => scrollTo(0, y), Math.round(y)); await p.waitForTimeout(120);
     const q = await S(p), want = Math.min(1, q.y / R);
     // expected copy left: from the title's left to its own (settled) left
-    const ok = q.y >= R ? flat(q.tf) : near(q.n.t, s.h.t, 3);
+    const mv = s.h.t - q.n.t, ok = q.op === 0 && (q.y >= R ? flat(q.tf) : (mv >= q.y * 0.55 - 3 && mv <= q.y + 3));
     if (!ok) bad.push(Math.round(q.y) + ":" + JSON.stringify(q.n) + ":" + q.tf + ":" + want.toFixed(2));
   }
   check(`${tag} fast jumps up and down: always the right pose, no lag`, bad.length === 0, bad.join(" | "));

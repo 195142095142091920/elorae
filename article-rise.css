@@ -1,4 +1,4 @@
-/* article-rise.css (ar1, Dec 8 2026): the Rise reading view on article pages. The page opens on the full-screen art (the hero is
+/* article-rise.css (ar2, Dec 8 2026): the Rise reading view on article pages. The page opens on the full-screen art (the hero is
    already pinned); as you scroll, the text rises over it with no panel behind it, while the art darkens (a veil drawn by the hero's
    ::before, driven by article-rise.js through --ar-veil) and the title / switcher fade out (--ar-hero). Nothing is added to the page:
    no nodes, no classes on content. Articles with no art (hero.no-art) keep the old solid panel. The Index sidebar is untouched.
@@ -8,8 +8,11 @@ html:not(.ee-editing) body.article > section.art-hero:not(.no-art)::before {
   background: #070707; opacity: var(--ar-veil, 0);
 }
 html:not(.ee-editing) body.article > section.art-hero:not(.no-art)::after { opacity: var(--ar-hero, 1); }
-html:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-title,
 html:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-swap { opacity: var(--ar-hero, 1); }
+/* the title: when title-travel.js has its copy on (html.tt-on) the real title stays hidden and the copy travels with the text, so
+   only one title shows; without it (no JS / reduced motion / editor rebuild) the title fades with the scroll as before */
+html:not(.ee-editing):not(.tt-on) body.article > section.art-hero:not(.no-art) .art-title,
+html:not(.ee-editing).tt-reduce body.article > section.art-hero:not(.no-art) .art-title { opacity: var(--ar-hero, 1); }
 html.ar-past:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-title,
 html.ar-past:not(.ee-editing) body.article > section.art-hero:not(.no-art) .art-swap { visibility: hidden !important; }
 /* the text: no solid panel; readable over the art */

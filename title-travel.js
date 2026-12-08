@@ -1,4 +1,9 @@
-/* tt1 (2026-11-03): on article pages the name + epithet travel from the art into the top of the
+/* tt2 (2026-12-08): the copy now moves WITH the text from the very first bit of scroll. It still starts exactly on the hero
+   title, but instead of holding that screen height while the text catches up (which, next to the article Rise view, showed the
+   hero title and the held copy side by side) it scrolls at the page's speed and only eases (smoothstep, zero speed difference at
+   the start) onto its own place in the text column over L = 4 x the gap. The hero title is hidden whenever the copy is on
+   (article-rise.css no longer overrides that), so there is one title, never two.
+   tt1 (2026-11-03): on article pages the name + epithet travel from the art into the top of the
    rising text panel instead of being covered by it. A copy of the title (aria-hidden, runtime only:
    data-ee-ui, never saved) sits as the panel's first block, at 0.8 of the hero title's type. At
    scroll 0 it is moved / scaled (transform only) exactly onto the hero title, which is made
@@ -15,9 +20,10 @@
   var doc = document, root = doc.documentElement;
   if (!doc.body || !doc.body.classList.contains("article")) return;
   var SCALE = 0.8;
+  var LEAD = 4; // tt2: the distance over which the copy settles into its place = LEAD x the gap between title and place
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var sda = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
-  var hero, title, h1, ep, main, dup, R = 1, dx = 0, dy = 0, k = 1, ticking = false, ro = null;
+  var hero, title, h1, ep, main, dup, R = 1, L = 1, dx = 0, dy = 0, k = 1, ticking = false, ro = null;
   function editing() { return root.classList.contains("ee-editing"); }
   function els() {
     hero = doc.querySelector("body.article > section.art-hero");
@@ -74,8 +80,11 @@
     var heroTop = hero.getBoundingClientRect().top; // pinned (aov1): 0
     var T0 = hr.top - heroTop, D0 = d.top + sy;     // title on screen; copy in the document
     k = 1 / SCALE; dx = hr.left - d.left; dy = T0 - D0; R = Math.max(1, D0 - T0);
+    var maxY = Math.max(0, (doc.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+    L = Math.max(R, Math.min(R * LEAD, maxY)); // never longer than the page can scroll (short articles still settle)
+    // // tt2: the copy travels with the text from the first pixel of scroll and eases onto its own place over L
     var s = dup.style;
-    s.setProperty("--tt-dx", dx + "px"); s.setProperty("--tt-dy", dy + "px"); s.setProperty("--tt-k", String(k)); s.setProperty("--tt-r", R + "px");
+    s.setProperty("--tt-dx", dx + "px"); s.setProperty("--tt-dy", dy + "px"); s.setProperty("--tt-k", String(k)); s.setProperty("--tt-r", L + "px");
     root.style.setProperty("--tt-fade", Math.max(24, hero.getBoundingClientRect().bottom - heroTop - (hr.bottom - heroTop) - 8) + "px");
   }
   // Fallback (no scroll timelines) and reduced motion: transform / opacity only.
@@ -92,7 +101,7 @@
     // scrollable); the inline transform underneath (animations win over it when active) then
     // keeps the copy in the right pose.
     if (sda) { var an = dup.getAnimations ? dup.getAnimations()[0] : null; if (an && an.currentTime != null && an.timeline && an.timeline.currentTime != null) return; }
-    var p = Math.min(1, Math.max(0, y / R)), q = 1 - p;
+    var p = Math.min(1, Math.max(0, y / L)), q = 1 - p * p * (3 - 2 * p);
     dup.style.transform = p >= 1 ? "none" : "translate(" + (dx * q) + "px," + (dy * q) + "px) scale(" + (1 + (k - 1) * q) + ")";
   }
   function onScroll() { if (!ticking && dup) { ticking = true; requestAnimationFrame(frame); } }
@@ -117,5 +126,5 @@
   if (reduce.addEventListener) reduce.addEventListener("change", build);
   function start() { build(); if (ro && dup) watch(); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start); else start();
-  window.EloraeTitleTravel = { rebuild: build, range: function () { return R; } };
+  window.EloraeTitleTravel = { rebuild: build, range: function () { return L; }, gap: function () { return R; } };
 })();

@@ -5247,7 +5247,7 @@ html.tt-on:not(.tt-reduce):not(.tt-sda) body.article main.art-body > .art-tt { w
      momentarily inactive (page not scrollable yet while gated content loads). */
   html.tt-on.tt-sda body.article main.art-body > .art-tt {
     transform: translate(var(--tt-dx, 0px), var(--tt-dy, 0px)) scale(var(--tt-k, 1));
-    animation: tt-travel linear both;
+    animation: tt-travel ease-in-out both;
     animation-timeline: scroll(root block);
     animation-range: 0px var(--tt-r, 200px);
   }

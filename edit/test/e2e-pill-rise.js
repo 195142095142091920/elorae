@@ -51,8 +51,8 @@ function check(name, ok, detail) { results.push(ok); console.log((ok ? "PASS " :
     /* Articles */
     for (const ap of ["saoirse", "olesh", "vaerek"]) {
       await page.goto(srv.base + "articles/" + ap + "/", { waitUntil: "load" }); await page.waitForTimeout(1200);
-      const a0 = await page.evaluate(() => ({ veil: getComputedStyle(document.querySelector(".art-hero"), "::before").opacity, hero: getComputedStyle(document.querySelector(".art-title")).opacity, rail: !!document.querySelector("aside.art-index") && getComputedStyle(document.querySelector("aside.art-index")).display !== "none" || document.documentElement.classList.contains("cats-rail-pinned") }));
-      check(T(`articles/${ap}: opens on the art (no veil, title shown)`), a0.veil === "0" && a0.hero === "1", JSON.stringify(a0));
+      const a0 = await page.evaluate(() => ({ veil: getComputedStyle(document.querySelector(".art-hero"), "::before").opacity, hero: (document.querySelector(".art-tt") ? getComputedStyle(document.querySelector(".art-tt")).opacity : getComputedStyle(document.querySelector(".art-title")).opacity), rail: !!document.querySelector("aside.art-index") && getComputedStyle(document.querySelector("aside.art-index")).display !== "none" || document.documentElement.classList.contains("cats-rail-pinned") }));
+      check(T(`articles/${ap}: opens on the art (no veil, title shown once: the travelling copy, tt2)`), a0.veil === "0" && a0.hero === "1", JSON.stringify(a0));
       await page.evaluate(() => window.scrollTo(0, innerHeight * 1.2)); await page.waitForTimeout(500);
       const a1 = await page.evaluate(() => { const m = document.querySelector("main.art-body"), cs = getComputedStyle(m); return { veil: getComputedStyle(document.querySelector(".art-hero"), "::before").opacity, hero: getComputedStyle(document.querySelector(".art-title")).opacity, past: document.documentElement.classList.contains("ar-past"), bg: cs.backgroundColor, bi: cs.borderImageSource, sh: cs.textShadow !== "none", scrolled: scrollY }; });
       const maxScroll = ap === "olesh";
