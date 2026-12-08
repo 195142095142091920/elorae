@@ -15,8 +15,8 @@ html:not(.jr-done) body.journal-rise aside.toc { opacity: 0; animation: jr-show 
 html:not(.jr) .jr-ui, html.ee-editing .jr-ui { display: none !important; }
 
 html.jr:not(.ee-editing) body.journal-rise { background: #070707; }
-html.jr:not(.ee-editing) body.journal-rise aside.toc,
-html.jr:not(.ee-editing) body.journal-rise #section-bar,
+html.jr:not(.ee-editing) body.journal-rise:not(.rise-page) aside.toc,
+html.jr:not(.ee-editing) body.journal-rise:not(.rise-page) #section-bar,
 html.jr:not(.ee-editing) body.journal-rise main.read > nav.nt-chapnav { display: none !important; }
 
 /* Art stage (fixed, behind everything) */
@@ -105,3 +105,18 @@ html.jr:not(.ee-editing) body.journal-rise main.read p {
 .jr-sub:empty, .jr-kicker:empty { display: none; }
 .jr-nav.jr-solo .jr-arrow { display: none; }
 .jr-list a.jr-home { margin-top: 2px; text-transform: none; letter-spacing: .04em; }
+
+/* jr3: Codex and Atlas article pages (body.rise-page): the same art stage + slideshow behind the page's own text; no chapter
+   control or foot links; the page's own nav, section row and Contents stay as they are. */
+html.jr:not(.ee-editing) body.rise-page .jr-nav,
+html.jr:not(.ee-editing) body.rise-page .jr-foot { display: none !important; }
+html.jr:not(.ee-editing) body.rise-page main.read { padding-bottom: 96px !important; }
+html.jr:not(.ee-editing).jr-noart body.rise-page .jr-hero { height: 34vh; height: 34svh; padding-bottom: 28px; }
+html.jr:not(.ee-editing).jr-noart body.rise-page .jr-cue { display: none; }
+html.jr:not(.ee-editing).jr-noart body.rise-page main.read { margin-top: 0 !important; padding-top: 24px !important; }
+@media (min-width: 801px) {
+  body.rise-page .jr-stage, body.rise-page .jr-topfade { left: var(--rail-w, 275px); }
+  body.rise-page .jr-cap { left: calc(var(--rail-w, 275px) + 28px); }
+  html.jr:not(.ee-editing) body.rise-page .jr-hero { margin-left: var(--rail-w, 275px); }
+  html.jr:not(.ee-editing) body.rise-page main.read { margin-left: var(--rail-w, 275px) !important; }
+}

@@ -16,6 +16,7 @@
   function done() { root.classList.add("jr-done"); }
   if (!main) { done(); return; }
   var RE = /^\s*Act\s+([IVXLCDM]+)\s*,\s*Chapter\s+([IVXLCDM]+)(?:\s*,\s*(.+?))?\s*$/i;
+  var RP = document.body.classList.contains("rise-page"); /* Codex / Atlas article pages: one entry, no chapters (jr3) */
   var GW = document.body.classList.contains("gw-page"); /* private journals (Galand, Vaerek, Telorin, Ghostly Wanderer) */
   var RV = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
   function roman(s) {
@@ -50,8 +51,11 @@
     var bar = document.getElementById("section-bar");
     return bar && bar.classList.contains("gw-tabs") ? Array.prototype.map.call(bar.querySelectorAll("a[href]"), function (a) { return { href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("active") }; }) : [];
   }
-  function seriesName() { var bar = document.getElementById("section-bar"); return bar && bar.classList.contains("gw-tabs") ? (bar.getAttribute("aria-label") || "") : ""; }
+  function seriesName() {
+    if (RP) { var m = /^\/(codex|atlas)\//.exec(location.pathname); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : ""; }
+    var bar = document.getElementById("section-bar"); return bar && bar.classList.contains("gw-tabs") ? (bar.getAttribute("aria-label") || "") : ""; }
   function pageTitle() {
+    if (RP) return document.title.replace(/\s+-\s+Elorae\s*$/i, "");
     var t = tabs().filter(function (x) { return x.on; })[0];
     if (t) return t.label;
     var st = main.querySelector(":scope > p.ee-al-center strong");
@@ -60,7 +64,7 @@
   function scan() {
     var kids = main.children, list = [], c = null, seen = {};
     for (var i = 0; i < kids.length; i++) {
-      var n = kids[i], m = /^H[12]$/.test(n.tagName) ? RE.exec(n.textContent) : null;
+      var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? RE.exec(n.textContent) : null;
       if (m) {
         var slug = n.id || (m[1] + "-" + m[2]).toLowerCase();
         while (seen[slug]) slug += "-b";
@@ -117,6 +121,11 @@
 
   function setMast() {
     var b = mast ? Math.max(0, Math.round(mast.getBoundingClientRect().bottom)) : 0;
+    if (RP) { /* the Codex / Atlas chrome: nav, the section row, and on phones the Contents row */
+      var sb = document.getElementById("section-bar"), tc = document.querySelector("aside.toc");
+      [sb, phoneMQ.matches ? tc : null].forEach(function (n) { if (n && getComputedStyle(n).display !== "none") b = Math.max(b, Math.round(n.getBoundingClientRect().bottom)); });
+      b = Math.min(b, 260);
+    }
     root.style.setProperty("--jr-mast", b + "px");
   }
 
@@ -130,8 +139,8 @@
   }
   function showArt(a, fast) {
     var src = a ? srcOf(a) : "";
-    stage.classList.toggle("jr-fast", !!fast); /* a new chapter's art fades in quickly; the 5s slideshow keeps the slow fade */
-    stage.classList.toggle("jr-noart", !src);
+    stage.classList.toggle("jr-fast", !!fast); /* a new chapter's art fades in quickly; the 10s slideshow keeps the slow fade */
+    stage.classList.toggle("jr-noart", !src); root.classList.toggle("jr-noart", !src);
     if (src === want) return;
     want = src;
     if (!src) { arts.forEach(function (im) { im.classList.remove("on"); }); return; }
@@ -256,7 +265,7 @@
 
   /* ---------- background slideshow ---------- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)"), phoneMQ = window.matchMedia("(max-width: 800px)");
-  var slides = [], slide = 0, timer = 0, INTERVAL = 5000;
+  var slides = [], slide = 0, timer = 0, INTERVAL = 10000;
   function setSlide(i, fast) {
     slide = i;
     showArt(slides[i] || null, fast);
@@ -297,7 +306,7 @@
     var y = window.scrollY || 0, h = window.innerHeight || 1, max = root.scrollHeight - h;
     var heroT = clamp(y / (h * 0.34));
     root.style.setProperty("--jr-hero", (1 - heroT).toFixed(3));
-    veil.style.opacity = (clamp(y / (h * 0.75)) * 0.84).toFixed(3);
+    veil.style.opacity = (clamp(y / (h * 0.75)) * 0.72).toFixed(3);
     if (reduced.matches && slides.length > 1) {
       /* reduced motion: no timed cycling; the picture follows how far you have read */
       var k = Math.min(slides.length - 1, Math.floor((max > 0 ? clamp(y / max) : 0) * slides.length));
@@ -305,7 +314,7 @@
     }
     topfade.style.opacity = clamp((y - h * 0.35) / (h * 0.3)).toFixed(2);
     /* caption: small over the art. Desktop keeps it in the left margin while reading; phone only on the opening. */
-    var c = slides[slide] ? slides[slide].cap : "", o = phoneMQ.matches ? 1 - heroT : 1;
+    var c = slides[slide] ? slides[slide].cap : "", o = phoneMQ.matches || RP ? 1 - heroT : 1;
     if (c && cap.textContent !== c) cap.textContent = c;
     cap.style.opacity = c ? (o * 0.9).toFixed(2) : "0";
   }
@@ -313,13 +322,21 @@
 
   /* ---------- choosing a chapter ---------- */
   var userMoved = false;
+  /* Codex / Atlas pages keep their own #section anchors: land on the section, not the top */
+  function hashTarget() {
+    if (!RP || !location.hash || location.hash.length < 2) return null;
+    var id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch (e) {}
+    var t = document.getElementById(id);
+    if (t) t.scrollIntoView();
+    return t;
+  }
   function go(slug, how) {
     var ch = bySlug[slug] || chapters[0];
     if (!ch) return;
     cur = ch;
     if (how === "push") { try { history.pushState(null, "", "#" + ch.slug); } catch (e) { location.hash = ch.slug; } }
     render();
-    window.scrollTo(0, 0);
+    if (!hashTarget()) window.scrollTo(0, 0);
     dd.open = false;
   }
   function fromHash() {
@@ -351,6 +368,7 @@
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   });
   function onNav() {
+    if (RP) return;
     if (editing() || !root.classList.contains("jr")) return;
     var s = fromHash();
     if (s && cur && s === cur.slug) return;
@@ -394,6 +412,7 @@
       cur = bySlug[keep] || chapters[0];
       render();
       requestAnimationFrame(function () {
+        if (RP) { queue(); return; }
         var t = !cur.head ? 0 : cur.head.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0) - 70;
         window.scrollTo(0, Math.max(0, t));
         queue();
@@ -407,7 +426,7 @@
     var first = fromHash();
     go(first || chapters[0].slug, "none");
     /* the browser jumps to #iii-xlvii on load; a chapter link opens on its art */
-    var reset = function () { if (!userMoved && fromHash() && !editing()) window.scrollTo(0, 0); setMast(); queue(); };
+    var reset = function () { if (RP) { setMast(); queue(); return; } if (!userMoved && fromHash() && !editing()) window.scrollTo(0, 0); setMast(); queue(); };
     document.addEventListener("DOMContentLoaded", reset);
     window.addEventListener("load", function () { reset(); setTimeout(reset, 60); });
     done();

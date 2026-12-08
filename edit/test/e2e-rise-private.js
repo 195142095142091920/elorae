@@ -65,9 +65,9 @@ async function viewer(browser, vpName) {
     check(T(`${d.p}: no pictures or rules in the text flow, even gaps`), f.bad === 0 && f.maxGap < 100, JSON.stringify(f));
     if (d.slides > 1) {
       const a0 = (await page.evaluate(() => (document.querySelector(".jr-art.on") || {}).src));
-      await page.waitForTimeout(5600);
+      await page.waitForTimeout(10600);
       const a1 = (await page.evaluate(() => (document.querySelector(".jr-art.on") || {}).src));
-      check(T(`${d.p}: slideshow moves to the next art after 5s`), a0 && a1 && a0 !== a1, a0.split("/").pop() + " → " + a1.split("/").pop());
+      check(T(`${d.p}: slideshow moves to the next art after 10s`), a0 && a1 && a0 !== a1, a0.split("/").pop() + " → " + a1.split("/").pop());
     }
   }
   // Ghostly tabs: dropdown switches in place
