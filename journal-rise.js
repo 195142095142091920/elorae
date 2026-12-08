@@ -160,6 +160,13 @@
   body.appendChild(cap); body.appendChild(capUI);
   main.parentNode.insertBefore(foot, main.nextSibling);
 
+  /* Codex / Atlas section pill (jr8): a section heading reached from the pill arrows, the dropdown list or a #section
+     link lands 24px below the pill's bottom edge instead of behind it. Read by --jr-sec-top in journal-rise.css. */
+  var SEC_GAP = 24;
+  function setSecTop() {
+    if (!TD || editing() || getComputedStyle(nav).display === "none") { root.style.removeProperty("--jr-sec-top"); return; }
+    root.style.setProperty("--jr-sec-top", Math.round(nav.getBoundingClientRect().bottom + SEC_GAP) + "px");
+  }
   function setMast() {
     var b = mast ? Math.max(0, Math.round(mast.getBoundingClientRect().bottom)) : 0;
     if (RP) { /* the Codex / Atlas chrome: nav, the section row, and on phones the Contents row */
@@ -168,6 +175,7 @@
       b = Math.min(b, 260);
     }
     root.style.setProperty("--jr-mast", b + "px");
+    setSecTop();
   }
 
   /* ---------- art layers ---------- */
@@ -491,6 +499,7 @@
     if (!chapters.length) { root.classList.remove("jr"); dyn.textContent = ""; done(); return false; }
     buildList();
     root.classList.add("jr");
+    setMast();
     return true;
   }
 

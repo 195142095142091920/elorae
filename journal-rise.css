@@ -160,3 +160,7 @@ html.jr.jr-tdd:not(.ee-editing) .topbar .rail-toggle { display: none !important;
 .jr-nav.jr-tdd .jr-list a { white-space: normal; text-transform: none; letter-spacing: .04em; line-height: 1.35; }
 .jr-nav.jr-tdd .jr-list a.on::before { display: inline-block; }
 @media (max-width: 800px) { .jr-nav.jr-tdd .jr-dd > summary { max-width: calc(100vw - 132px); } }
+
+/* jr8: Codex / Atlas section pill. A section heading reached by the pill arrows, the dropdown list or a #section link
+   lands 24px under the pill (journal-rise.js sets --jr-sec-top = pill bottom + 24px); before, it landed behind the pill. */
+html.jr.jr-tdd:not(.ee-editing) body.rise-page main.read [id] { scroll-margin-top: var(--jr-sec-top, 190px) !important; }
