@@ -14,16 +14,16 @@ function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); con
 const VPS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 let BASE;
 const PAGES = [
-  { p: "codex/lore", title: "Lore", kicker: "Codex", slides: 2 },
-  { p: "codex/calendar", title: "Calendar", kicker: "Codex", slides: 1 },
-  { p: "codex/souls", title: "Souls", kicker: "Codex", slides: 4 },
-  { p: "codex/magics", title: "Magics", kicker: "Codex", slides: 4 },
-  { p: "codex/timeline", title: "Timeline", kicker: "Codex", slides: 0 },
-  { p: "atlas/hesk", title: "Hesk", kicker: "Atlas", slides: 2 },
-  { p: "atlas/cosm", title: "Cosm", kicker: "Atlas", slides: 2 },
-  { p: "atlas/essen-revir", title: "Essen Revir", kicker: "Atlas", slides: 4 },
-  { p: "atlas/far-nybei", title: "Far Nybei", kicker: "Atlas", slides: 3 },
-  { p: "atlas/the-nexus", title: "The Nexus", kicker: "Atlas", slides: 3 }
+  { p: "codex/lore", title: "Lore", kicker: "", slides: 2 },
+  { p: "codex/calendar", title: "Calendar", kicker: "", slides: 1 },
+  { p: "codex/souls", title: "Souls", kicker: "", slides: 4 },
+  { p: "codex/magics", title: "Magics", kicker: "", slides: 4 },
+  { p: "codex/timeline", title: "Timeline", kicker: "", slides: 0 },
+  { p: "atlas/hesk", title: "Hesk", kicker: "", slides: 2 },
+  { p: "atlas/cosm", title: "Cosm", kicker: "", slides: 2 },
+  { p: "atlas/essen-revir", title: "Essen Revir", kicker: "", slides: 4 },
+  { p: "atlas/far-nybei", title: "Far Nybei", kicker: "", slides: 3 },
+  { p: "atlas/the-nexus", title: "The Nexus", kicker: "", slides: 3 }
 ];
 async function mk(browser, vp, who, mock) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: vp.width < 500, hasTouch: vp.width < 500 });

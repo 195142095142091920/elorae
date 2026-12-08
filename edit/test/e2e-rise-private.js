@@ -14,8 +14,8 @@ function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); con
 const VPS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 let BASE;
 const PAGES = [
-  { p: "galands-journal", title: "Chapter XXX", slides: 8, edit: /^The night after the duel/ },
-  { p: "vaereks-journal", title: "Chapter XXV", slides: 3, edit: /^Heldranc’s voice came out of the cold/ },
+  { p: "galands-journal", title: "Dream III", slides: 8, edit: /^The night after the duel/ },
+  { p: "vaereks-journal", title: "Communion", slides: 3, edit: /^Heldranc’s voice came out of the cold/ },
   { p: "telorins-journal", title: "Chapter XLVIII", slides: 2, edit: null },
   { p: "ghostly-wanderer/my-tale", title: "My Tale", slides: 4, edit: null },
   { p: "ghostly-wanderer/the-dark", title: "The Dark", slides: 8, edit: null },
@@ -85,7 +85,7 @@ async function viewer(browser, vpName) {
   await page.goto(BASE + "journal/galands-journal/", { waitUntil: "load" }); await page.waitForTimeout(600);
   await page.click(".jr-nav .jr-prev"); await page.waitForTimeout(500);
   st = await page.evaluate(() => ({ t: document.querySelector(".jr-title").textContent, sub: document.querySelector(".jr-sub").textContent, hash: location.hash, shown: [...document.querySelectorAll("main.read > h1")].filter((h) => getComputedStyle(h).display !== "none").length }));
-  check(T("Galand's: ‹ arrow → Chapter XXIV, Dream II, one chapter shown"), st.t === "Chapter XXIV" && st.sub === "Dream II" && st.shown === 1 && st.hash === "#iii-xxiv-dream-ii", JSON.stringify(st));
+  check(T("Galand's: ‹ arrow → Chapter XXIV, Dream II, one chapter shown"), st.t === "Dream II" && st.sub === "Chapter XXIV" && st.shown === 1 && st.hash === "#iii-xxiv-dream-ii", JSON.stringify(st));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
 }

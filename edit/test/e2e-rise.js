@@ -45,7 +45,7 @@ async function viewer(browser, vpName) {
   const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(BASE + "journal/", { waitUntil: "load" }); await page.waitForTimeout(600);
   let s = await state(page);
-  check(T("Rise is on; opens on the newest chapter (XLIX) only"), s.jr && s.shown.length === 1 && /XLIX/.test(s.shown[0]) && s.title === "Chapter XLIX", JSON.stringify(s.shown));
+  check(T("Rise is on; opens on the newest chapter (XLIX) only"), s.jr && s.shown.length === 1 && /XLIX/.test(s.shown[0]) && s.title === "Nathalor in Darkness", JSON.stringify(s.shown));
   check(T("opening shows the session art (first picture) behind the title"), /nilarem-vomits-the-dark/.test(s.art), s.art);
   check(T("classic rail hidden, no sideways scroll"), !s.railVisible && s.sw <= VPS[vpName].width, "sw " + s.sw);
   const ui = await page.evaluate(() => [...document.querySelectorAll(".jr-ui")].every((n) => n.getAttribute("data-ee-ui") === "1" && !n.closest("main.read")));

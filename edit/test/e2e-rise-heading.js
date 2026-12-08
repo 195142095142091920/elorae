@@ -28,7 +28,7 @@ function check(name, ok, detail) { results.push(ok); console.log((ok ? "PASS " :
       heads: vis.filter((n) => /^H[12]$/.test(n.tagName)).map((n) => n.textContent), text: vis.map((n) => n.textContent).join(" "), prev: (document.querySelector(".jr-prev") || {}).getAttribute && document.querySelector(".jr-prev").getAttribute("href"), next: document.querySelector(".jr-next").getAttribute("href") };
   });
   check("pill label III. XLIX with subtitle", /^III\. XLIX/.test(a.sum) && /Nathalor in Darkness/.test(a.sum), a.sum);
-  check("hero: Act III / Chapter XLIX / subtitle", a.kicker === "Act III" && a.title === "Chapter XLIX" && a.sub === "Nathalor in Darkness", [a.kicker, a.title, a.sub].join("|"));
+  check("hero: Act III / Nathalor in Darkness (large) / Chapter XLIX (small)", a.kicker === "Act III" && a.title === "Nathalor in Darkness" && a.sub === "Chapter XLIX", [a.kicker, a.title, a.sub].join("|"));
   check("only XLIX's heading is shown, with its own text and none of XLVIII", a.heads.length === 1 && /The cavern ceiling broke/.test(a.text) && !/After the feast the Kindred rested/.test(a.text), JSON.stringify(a.heads));
   check("arrows: previous = XLVIII, no newer chapter", a.prev === "#iii-xlviii" && !a.next, a.prev + " " + a.next);
   await page.goto(srv.base + "journal/?x=1#iii-xlviii", { waitUntil: "load" }); await page.waitForTimeout(1200);

@@ -234,8 +234,9 @@
     if (edge.length) css += edge.join(",") + "{display:none}";
     if (empty.length) css += empty.join(",") + "{display:none!important}";
     dyn.textContent = css;
-    if (cur.page) { kicker.textContent = seriesName(); title.textContent = cur.label; sub.textContent = ""; }
-    else { kicker.textContent = "Act " + cur.act; title.textContent = "Chapter " + cur.num; sub.textContent = cur.sub; }
+    if (cur.page) { kicker.textContent = RP ? "" : seriesName(); title.textContent = cur.label; sub.textContent = ""; } // jr6: no "Codex" / "Atlas" kicker above the page name
+    else if (cur.sub) { kicker.textContent = "Act " + cur.act; title.textContent = cur.sub; sub.textContent = "Chapter " + cur.num; } // jr6: a chapter with a given name leads with the name; "Chapter N" is the small line
+    else { kicker.textContent = "Act " + cur.act; title.textContent = "Chapter " + cur.num; sub.textContent = ""; }
     var nb = TD ? { prev: null, next: null } : neighbours(), older = nb.prev, newer = nb.next;
     if (TD) syncSec(true);
     else {
