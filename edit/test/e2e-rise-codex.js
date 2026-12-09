@@ -86,8 +86,8 @@ async function atlasMap(browser, vpName) {
   const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(BASE + "atlas/", { waitUntil: "load" }); await page.waitForTimeout(1200);
   const s = await page.evaluate(() => ({ jr: document.documentElement.classList.contains("jr"), stage: !!document.querySelector(".jr-stage"), cls: document.body.className, map: !!document.querySelector("figure img.atlas-map, img.atlas-map") }));
-  check(`[${vpName}] Atlas map page untouched (no Rise, map present)`, !s.jr && !s.stage && !/rise/.test(s.cls) && s.map, JSON.stringify(s));
-  check(`[${vpName}] Atlas map page: no page errors`, errs.length === 0, errs.join(" | "));
+  check(`[${vpName}] Atlas Overview is a Rise page since jr12 (map present; see e2e-rise-overview.js)`, s.jr && s.stage && /rise-page/.test(s.cls) && s.map, JSON.stringify(s));
+  check(`[${vpName}] Atlas Overview: no page errors`, errs.length === 0, errs.join(" | "));
   await ctx.close();
 }
 async function editor(browser, d) {

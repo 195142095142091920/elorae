@@ -16,7 +16,10 @@
    - jr11 (D, Dec 8 2026): Codex and Atlas region pages (rise-page) are edited in their Rise view too (no classic edit page
      any more): the whole page stays one entry, its pictures are the backgrounds (art button beside the Codex section pill;
      on Atlas, where there is no pill, the art button sits alone in its place), the cycle class goes on the page's first
-     picture, and a Codex section heading being edited shows in the pill as you type. */
+     picture, and a Codex section heading being edited shows in the pill as you type.
+   - jr12 (D, Dec 9 2026): the Atlas Overview (body.atlas-overview, atlas/index.html) is a Rise page too. Its interactive map
+     (figure > img.atlas-map, with atlas-hotspots.js) is the opening background AND stays in the text column: a picture marked
+     keep (artOf) is a background but is not taken out of the flow, and the art panel will not remove it. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -95,7 +98,7 @@
       if (nx && nx.classList.contains("ee-caption")) { capEl = nx; cap = nx.textContent.trim(); }
     } else return null;
     if (!capEl && n.tagName === "FIGURE" && GW) { var h6 = n.nextElementSibling; if (h6 && h6.tagName === "H6") { capEl = h6; cap = cap || h6.textContent.trim(); } } /* Ghostly Wanderer captions are an h6 after the figure */
-    return { el: n, img: im, cap: cap, capEl: capEl };
+    return { el: n, img: im, cap: cap, capEl: capEl, keep: n.tagName === "FIGURE" && im.classList.contains("atlas-map") }; /* jr12: the Overview's interactive map stays in the text */
   }
   /* the Ghostly Wanderer's tabs (section bar links; ghostly-swap.js swaps them in place) */
   function tabs() {
@@ -106,6 +109,7 @@
     if (RP) { var m = /^\/(codex|atlas)\//.exec(location.pathname); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : ""; }
     var bar = document.getElementById("section-bar"); return bar && bar.classList.contains("gw-tabs") ? (bar.getAttribute("aria-label") || "") : ""; }
   function pageTitle() {
+    if (RP && document.body.classList.contains("atlas-overview")) return "Overview"; /* jr12: named like its tab in the Atlas row */
     if (RP) return document.title.replace(/\s+-\s+Elorae\s*$/i, "");
     var t = tabs().filter(function (x) { return x.on; })[0];
     if (t) return t.label;
@@ -241,12 +245,12 @@
       "padding:0 0 16px!important;border-top:0!important;border-bottom:1px solid rgba(243,238,230,.18)!important;text-shadow:0 1px 14px rgba(0,0,0,.9)}";
     /* Every picture (and its caption line) leaves the text flow: the art is the background slideshow. */
     var hide = [];
-    cur.arts.forEach(function (a) { hide.push(P + ":nth-child(" + a.idx + ")"); if (a.capIdx) hide.push(P + ":nth-child(" + a.capIdx + ")"); });
+    cur.arts.forEach(function (a) { if (a.keep) return; hide.push(P + ":nth-child(" + a.idx + ")"); if (a.capIdx) hide.push(P + ":nth-child(" + a.capIdx + ")"); });
     if (hide.length) css += hide.join(",") + "{display:none!important}";
     /* No blank lines at the edges of a paragraph (a trailing/leading <br> where a picture used to sit), no empty paragraphs.
        Done per paragraph by position, so a <br> in the middle of a paragraph is never touched. */
     var kids = main.children, edge = [], empty = [], artAt = {};
-    cur.arts.forEach(function (a) { artAt[a.idx] = 1; if (a.capIdx) artAt[a.capIdx] = 1; });
+    cur.arts.forEach(function (a) { if (a.keep) return; artAt[a.idx] = 1; if (a.capIdx) artAt[a.capIdx] = 1; });
     /* a rule that sat next to a picture (or another rule) would leave a stray divider/gap: hide it */
     for (var q = cur.start; q <= cur.end && q <= kids.length; q++) {
       if (kids[q - 1].tagName !== "HR") continue;
@@ -643,7 +647,7 @@
     var n = list.length;
     ap.querySelector('[data-ap="left"]').disabled = !n || apCur === 0;
     ap.querySelector('[data-ap="right"]').disabled = !n || apCur >= n - 1;
-    ap.querySelector('[data-ap="del"]').disabled = !n;
+    ap.querySelector('[data-ap="del"]').disabled = !n || !!(list[apCur] && list[apCur].keep); /* jr12: the Overview's map is the page's content, not just a background */
   }
   function apRender() {
     if (!editing() || off()) return;
