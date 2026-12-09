@@ -159,7 +159,7 @@ html.jr.jr-tdd:not(.jr-classic) .topbar .rail-toggle { display: none !important;
 .jr-nav.jr-tdd .jr-list { width: max-content; min-width: 200px; max-width: min(92vw, 440px); }
 .jr-nav.jr-tdd .jr-list a { white-space: normal; text-transform: none; letter-spacing: .04em; line-height: 1.35; }
 .jr-nav.jr-tdd .jr-list a.on::before { display: inline-block; }
-@media (max-width: 800px) { .jr-nav .jr-dd > summary { max-width: calc(100vw - 132px); } }
+@media (max-width: 800px) { .jr-nav.jr-tdd .jr-dd > summary { max-width: calc(100vw - 132px); } .jr-nav:not(.jr-tdd) .jr-dd > summary { max-width: calc(100vw - 96px); } } /* jr8: journals: both arrows stay on a phone screen; a longer name ends in "…" */
 
 /* jr8: Codex / Atlas section pill. A section heading reached by the pill arrows, the dropdown list or a #section link
    lands 24px under the pill (journal-rise.js sets --jr-sec-top = pill bottom + 24px); before, it landed behind the pill. */
@@ -220,7 +220,7 @@ html.jr.ee-editing:not(.jr-classic) .jr-cap:focus { box-shadow: 0 1px 0 rgba(230
   .jr-ap-th { width: 80px; height: 52px; }
 }
 @media (max-width: 800px) {
-  html.jr.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 176px); }
+  html.jr.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 140px); }
   html.jr.ee-editing:not(.jr-classic) .jr-nav { gap: 4px; }
 }
 /* the opening's title and "Scroll to read" sit above the edit bar */
