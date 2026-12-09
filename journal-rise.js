@@ -1,4 +1,4 @@
-/* Journal "Rise" (jr1, Dec 8 2026). See journal-rise.css for the look.
+/* Journal "Rise" (jr1, Dec 8 2026; jr9: hero kicker "III - XLIX"). See journal-rise.css for the look.
    - Chapters are the main.read > h1/h2 headings reading "Act <roman>, Chapter <roman>"; each runs
      to the next one. Slug = the heading's id, else "<act>-<chapter>" (iii-xlix), so /journal/#iii-xlix
      and the per-chapter pages (/journal/iii-xlvii/ -> /journal/#iii-xlvii) open that chapter.
@@ -249,8 +249,8 @@
     if (empty.length) css += empty.join(",") + "{display:none!important}";
     dyn.textContent = css;
     if (cur.page) { kicker.textContent = RP ? "" : seriesName(); title.textContent = cur.label; sub.textContent = ""; } // jr6: no "Codex" / "Atlas" kicker above the page name
-    else if (cur.sub) { kicker.textContent = "Act " + cur.act; title.textContent = cur.sub; sub.textContent = "Chapter " + cur.num; } // jr6: a chapter with a given name leads with the name; "Chapter N" is the small line
-    else { kicker.textContent = "Act " + cur.act; title.textContent = "Chapter " + cur.num; sub.textContent = ""; }
+    else if (cur.sub) { kicker.textContent = cur.act + " - " + cur.num; title.textContent = cur.sub; sub.textContent = ""; } // jr9: act and chapter on one line, "III - XLIX"; the given name is the large title
+    else { kicker.textContent = cur.act + " - " + cur.num; title.textContent = "Chapter " + cur.num; sub.textContent = ""; } // jr9: unnamed chapters keep "Chapter N" as the large title
     var nb = TD ? { prev: null, next: null } : neighbours(), older = nb.prev, newer = nb.next;
     if (TD) syncSec(true);
     else {

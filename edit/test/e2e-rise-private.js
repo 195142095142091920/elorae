@@ -84,8 +84,8 @@ async function viewer(browser, vpName) {
   // Galand's: chapter dropdown
   await page.goto(BASE + "journal/galands-journal/", { waitUntil: "load" }); await page.waitForTimeout(600);
   await page.click(".jr-nav .jr-prev"); await page.waitForTimeout(500);
-  st = await page.evaluate(() => ({ t: document.querySelector(".jr-title").textContent, sub: document.querySelector(".jr-sub").textContent, hash: location.hash, shown: [...document.querySelectorAll("main.read > h1")].filter((h) => getComputedStyle(h).display !== "none").length }));
-  check(T("Galand's: ‹ arrow → Chapter XXIV, Dream II, one chapter shown"), st.t === "Dream II" && st.sub === "Chapter XXIV" && st.shown === 1 && st.hash === "#iii-xxiv-dream-ii", JSON.stringify(st));
+  st = await page.evaluate(() => ({ t: document.querySelector(".jr-title").textContent, sub: document.querySelector(".jr-sub").textContent, kicker: document.querySelector(".jr-kicker").textContent, hash: location.hash, shown: [...document.querySelectorAll("main.read > h1")].filter((h) => getComputedStyle(h).display !== "none").length }));
+  check(T("Galand's: ‹ arrow → Chapter XXIV, Dream II, one chapter shown"), st.t === "Dream II" && st.sub === "" && st.kicker === "III - XXIV" && st.shown === 1 && st.hash === "#iii-xxiv-dream-ii", JSON.stringify(st));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
 }
