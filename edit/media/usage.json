@@ -946,6 +946,9 @@
   "/codex/souls/": {
    "t": "Souls",
    "u": {
+    "assets/the-land-is-enveloped-in-raw.png": [
+     "inline"
+    ],
     "assets/the-king-of-pyne-stands-before.jpg": [
      "inline"
     ],
@@ -953,9 +956,6 @@
      "inline"
     ],
     "assets/a-congregation-walks-in-a-basin.jpg": [
-     "inline"
-    ],
-    "assets/the-land-is-enveloped-in-raw.png": [
      "inline"
     ]
    }
