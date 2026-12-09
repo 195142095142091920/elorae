@@ -1938,26 +1938,6 @@
       ],
       "everyone": true
     },
-    "nul": {
-      "path": "assets/nul.webp",
-      "title": "Nul",
-      "tags": [
-        "card"
-      ],
-      "uploadedBy": "devin",
-      "date": "2026-11-03T13:08:16.000Z",
-      "owner": "devin",
-      "allowed": [
-        "devin",
-        "jack",
-        "jon",
-        "julie",
-        "sawyer",
-        "sylum",
-        "jason"
-      ],
-      "everyone": true
-    },
     "vana": {
       "path": "assets/vana.webp",
       "title": "Vana",
@@ -3913,6 +3893,7 @@
     "assets/Ghostly Wanderer - Heldranc's Final Night.png",
     "assets/revenants-within-nathalor.webp",
     "assets/cover-nathalor-besieged-3.webp",
-    "assets/cover-nathalor-besieged-3-2.webp"
+    "assets/cover-nathalor-besieged-3-2.webp",
+    "assets/nul.webp"
   ]
 }
