@@ -1,4 +1,4 @@
-/* Journal "Rise" (jr1, Dec 8 2026; jr9: hero kicker "III - XLIX"). See journal-rise.css for the look.
+/* Journal "Rise" (jr1, Dec 8 2026; jr9: hero kicker "III - XLIX"; jr10: the only journal view, edited in place). See journal-rise.css for the look.
    - Chapters are the main.read > h1/h2 headings reading "Act <roman>, Chapter <roman>"; each runs
      to the next one. Slug = the heading's id, else "<act>-<chapter>" (iii-xlix), so /journal/#iii-xlix
      and the per-chapter pages (/journal/iii-xlvii/ -> /journal/#iii-xlvii) open that chapter.
@@ -7,8 +7,13 @@
      A chapter with no picture opens on a dark backdrop with its title.
    - One chapter is shown at a time by a generated <style id="jr-dyn"> (nth-child ranges). The
      journal text itself is never touched: no classes, ids, wrappers or moved nodes. All built UI
-     lives outside main.read and carries data-ee-ui; CSS turns it all off under html.ee-editing,
-     where the classic continuous Journal is shown for editing. */
+     lives outside main.read and carries data-ee-ui.
+   - jr10 (D, Dec 8 2026): journals have no classic view any more. Edit mode stays in Rise: the text is edited where
+     it is read (chapter heading, paragraphs), the background caption is edited in place, and the chapter's
+     backgrounds (the pictures in its text, in order) are managed from the art button next to the chapter pill:
+     preview, add from the Gallery, reorder, remove, and the cycle interval (a class jr-cycle-N on the chapter
+     heading; none = 10s, 0 = off). Codex / Atlas pages (rise-page) still show their classic page in edit mode
+     (html.jr-classic). */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -60,6 +65,8 @@
     return n;
   }
   function editing() { return root.classList.contains("ee-editing"); }
+  /* Codex / Atlas: edit mode shows the classic page (Rise off). Journals stay in Rise while editing (jr10). */
+  function off() { return RP && editing(); }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; n.setAttribute("data-ee-ui", "1"); return n; }
   var ARROW_L = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>';
@@ -215,8 +222,8 @@
   }
 
   /* ---------- rendering a chapter ---------- */
-  var P = "html.jr:not(.ee-editing) body.journal-rise main.read > ";
-  function render() {
+  var P = "html.jr:not(.jr-classic) body.journal-rise main.read > ";
+  function render(keep) {
     if (!cur) { dyn.textContent = ""; return; }
     var css = P + ":not(:nth-child(n+" + cur.start + "):nth-child(-n+" + cur.end + ")){display:none!important}";
     if (cur.idx) css += P + ":nth-child(" + cur.idx + "){text-align:center!important;font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
@@ -247,14 +254,14 @@
     }
     if (edge.length) css += edge.join(",") + "{display:none}";
     if (empty.length) css += empty.join(",") + "{display:none!important}";
-    dyn.textContent = css;
+    if (dyn.textContent !== css) dyn.textContent = css;
     if (cur.page) { kicker.textContent = RP ? "" : seriesName(); title.textContent = cur.label; sub.textContent = ""; } // jr6: no "Codex" / "Atlas" kicker above the page name
     else if (cur.sub) { kicker.textContent = cur.act + " - " + cur.num; title.textContent = cur.sub; sub.textContent = ""; } // jr9: act and chapter on one line, "III - XLIX"; the given name is the large title
     else { kicker.textContent = cur.act + " - " + cur.num; title.textContent = "Chapter " + cur.num; sub.textContent = ""; } // jr9: unnamed chapters keep "Chapter N" as the large title
     var nb = TD ? { prev: null, next: null } : neighbours(), older = nb.prev, newer = nb.next;
     if (TD) syncSec(true);
     else {
-      sum.textContent = cur.label;
+      setSum(cur.label); /* jr10: in a span, so a long chapter name ends in "…" on a phone instead of running off screen */
       nav.classList.toggle("jr-solo", !older && !newer && !(cur.page && tabs().length > 1) && chapters.length < 2);
       arrow(prevA, older, "Previous"); arrow(nextA, newer, "Next");
     }
@@ -265,8 +272,9 @@
       var on = a.getAttribute("data-jr") === cur.slug;
       a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
-    startShow();
+    startShow(keep);
     update();
+    if (editing()) apRender();
   }
   /* previous = left arrow (the older chapter, or the previous tab); next = right arrow */
   function neighbours() {
@@ -369,10 +377,20 @@
       warm.push(im);
     });
   }
-  function startShow() {
-    clearInterval(timer); timer = 0;
+  var showKey = "";
+  function startShow(keep) {
     var seen = {};
-    slides = (cur ? cur.arts : []).filter(function (a) { var k = srcOf(a); if (!k || seen[k]) return false; seen[k] = 1; return true; });
+    var next = (cur ? cur.arts : []).filter(function (a) { var k = srcOf(a); if (!k || seen[k]) return false; seen[k] = 1; return true; });
+    var key = (cur ? cur.slug : "") + "|" + cycleOf(cur) + "|" + next.map(srcOf).join("\n");
+    if (keep != null) {
+      /* jr10, edit mode: a re-read after typing or an art change keeps the background on screen (and the cycle running) */
+      if (key === showKey) { slides = next; if (slide >= slides.length) slide = 0; buildDots(); markDots(); return; }
+      var ki = next.map(srcOf).indexOf(keep);
+      if (ki >= 0) { showKey = key; slides = next; held = -1; buildDots(); setSlide(ki, true); arm(); return; }
+    }
+    showKey = key;
+    clearInterval(timer); timer = 0;
+    slides = next;
     slide = 0; held = -1;
     buildDots();
     setSlide(0, true);
@@ -382,10 +400,10 @@
   /* the 10s cycle; it waits while the caption control is open and starts a fresh 10s after a step or when the control closes */
   function arm() {
     clearInterval(timer); timer = 0;
-    if (slides.length > 1) timer = setInterval(function () {
-      if (document.hidden || editing() || reduced.matches || capOpen) return;
+    if (slides.length > 1 && cycleOf(cur) > 0) timer = setInterval(function () {
+      if (document.hidden || off() || reduced.matches || capOpen || apOpen) return;
       setSlide((slide + 1) % slides.length);
-    }, INTERVAL);
+    }, cycleOf(cur));
   }
   /* ---------- caption control (jr7) ---------- */
   var capOpen = false, capTouch = false, capLeaveT = 0, held = -1, heldY = 0;
@@ -443,7 +461,8 @@
   var raf = 0;
   function update() {
     raf = 0;
-    if (!cur || editing() || !root.classList.contains("jr")) return;
+    if (!cur || off() || !root.classList.contains("jr")) return;
+    lastY = window.scrollY || 0;
     var y = window.scrollY || 0, h = window.innerHeight || 1, max = root.scrollHeight - h;
     var heroT = clamp(y / (h * 0.34));
     root.style.setProperty("--jr-hero", (1 - heroT).toFixed(3));
@@ -458,10 +477,10 @@
     if (TD) syncSec();
     /* caption (jr7): stays at full strength while reading, on every page and size; hidden when this background has none.
        With 2+ backgrounds it takes the pointer (hover / tap) to open the background control. */
-    var c = slides[slide] ? slides[slide].cap : "";
-    if (c && cap.textContent !== c) cap.textContent = c;
-    cap.style.opacity = c ? "0.92" : "0";
-    var live = !!c && slides.length > 1;
+    var c = slides[slide] ? slides[slide].cap : "", ed = editing();
+    if (document.activeElement !== cap && cap.textContent !== c && (c || ed)) cap.textContent = c; /* jr10: in edit mode an empty caption shows its placeholder */
+    cap.style.opacity = c || (ed && slides.length) ? "0.92" : "0";
+    var live = !ed && !!c && slides.length > 1;
     cap.classList.toggle("jr-cap-live", live);
     capUI.classList.toggle("jr-capoff", !live);
     if (!live && capOpen) setCapOpen(false);
@@ -504,7 +523,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    if (editing() || !root.classList.contains("jr")) return;
+    if (off() || !root.classList.contains("jr")) return;
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (a) {
       var s = a.getAttribute("href").slice(1);
@@ -520,7 +539,7 @@
   });
   function onNav() {
     if (RP) return;
-    if (editing() || !root.classList.contains("jr")) return;
+    if (off() || !root.classList.contains("jr")) return;
     var s = fromHash();
     if (s && cur && s === cur.slug) return;
     go(s || (chapters[0] && chapters[0].slug), "none");
@@ -546,37 +565,354 @@
   function rescan() {
     clearTimeout(rescanT);
     rescanT = setTimeout(function () {
-      if (editing()) return;
+      if (off()) return;
+      if (editing()) { edRescan(); return; }
       var keep = cur && cur.slug;
       if (!start()) return;
       cur = bySlug[keep] || chapters[0];
       render();
     }, 60);
   }
-  new MutationObserver(function () { if (!editing()) rescan(); }).observe(main, { childList: true });
+  /* View mode: a change to the column's own children re-reads it (60ms later). Edit mode (journals): every change is
+     re-read at once (the mutation callback runs before the next paint), so the one-chapter view, the hero title and the
+     backgrounds follow each keystroke, new paragraph and art change without a flash. */
+  new MutationObserver(function (recs) {
+    if (off()) return;
+    if (editing()) { edRescan(); return; }
+    for (var i = 0; i < recs.length; i++) if (recs[i].type === "childList" && recs[i].target === main) { rescan(); return; }
+  }).observe(main, { childList: true, subtree: true, characterData: true });
   window.addEventListener("elorae-content-swapped", rescan);
 
-  /* Edit mode: the classic Journal comes back (CSS); land on the chapter being read. */
+  /* ---------- jr10: editing in the Rise view (journals) ---------- */
+  var DEF_CYCLE = 10, CYCLES = [0, 5, 8, 10, 15, 20, 30, 60];
+  /* the chapter's cycle in ms: class jr-cycle-N on its heading (or, for a page without headings, on one of its pictures); none = 10s; 0 = off */
+  function cycleSec(ch) {
+    if (!ch) return DEF_CYCLE;
+    var hosts = (ch.head ? [ch.head] : []).concat(ch.arts.map(function (a) { return a.el; }));
+    for (var i = 0; i < hosts.length; i++) {
+      var m = /(?:^|\s)jr-cycle-(\d{1,3})(?:\s|$)/.exec(hosts[i].getAttribute("class") || "");
+      if (m) return Math.min(600, Number(m[1]));
+    }
+    return DEF_CYCLE;
+  }
+  function cycleOf(ch) { return cycleSec(ch) * 1000; }
+  function EE() { return window.EloraeEditor || null; }
+  function dirty() { var E = EE(); if (!E) return; if (E.markDirty) E.markDirty(); else if (E.state) E.state.dirty = true; }
+  var ICON_ART = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 4 4 2.5-2.5 3.5 3.5"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
+  var ICON_PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+  /* the art button beside the chapter pill, and its panel (edit mode only; data-ee-ui, outside main.read) */
+  var apBtn = el("button", "jr-ed jr-apbtn", ICON_ART + '<span class="jr-apn"></span>');
+  apBtn.type = "button"; apBtn.setAttribute("aria-haspopup", "dialog"); apBtn.setAttribute("aria-expanded", "false");
+  apBtn.setAttribute("aria-label", "Backgrounds"); apBtn.title = "Backgrounds";
+  nav.appendChild(apBtn);
+  var ap = el("div", "jr-ui jr-ed jr-ap"); ap.setAttribute("role", "dialog"); ap.setAttribute("aria-label", "Backgrounds");
+  ap.innerHTML = '<div class="jr-ap-strip" role="list"></div>' +
+    '<div class="jr-ap-row">' +
+    '<button type="button" class="jr-ap-b" data-ap="left" aria-label="Move earlier in the cycle" title="Move earlier">' + ARROW_L + '</button>' +
+    '<button type="button" class="jr-ap-b" data-ap="right" aria-label="Move later in the cycle" title="Move later">' + ARROW_R + '</button>' +
+    '<button type="button" class="jr-ap-b jr-ap-del" data-ap="del" aria-label="Remove from the backgrounds" title="Remove">' + ICON_X + '</button>' +
+    '<span class="jr-ap-sp"></span>' +
+    '<label class="jr-ap-cyc" title="Cycle"><span>Cycle</span><select aria-label="Cycle interval">' + CYCLES.map(function (n) { return '<option value="' + n + '">' + (n ? n + "s" : "Off") + "</option>"; }).join("") + '</select></label>' +
+    '</div>';
+  body.appendChild(ap);
+  var apStrip = ap.querySelector(".jr-ap-strip"), apSel = ap.querySelector("select");
+  var apOpen = false, apCur = 0, apDrag = -1;
+  function apArts() { return cur ? cur.arts : []; }
+  function thumbSrc(a) {
+    var s = srcOf(a);
+    return window.eloraeImg && /^\//.test(s) && !/^\/cdn-cgi\//.test(s) ? window.eloraeImg(s, 240) : s;
+  }
+  function apSync() {
+    /* the selected thumbnail follows the background on screen */
+    var on = slides[slide] ? srcOf(slides[slide]) : "", list = apArts();
+    for (var i = 0; i < list.length; i++) if (srcOf(list[i]) === on) { apCur = i; break; }
+    if (apCur >= list.length) apCur = Math.max(0, list.length - 1);
+    Array.prototype.forEach.call(apStrip.querySelectorAll(".jr-ap-th"), function (b, k) { var o = k === apCur; b.classList.toggle("on", o); b.setAttribute("aria-current", o ? "true" : "false"); });
+    var n = list.length;
+    ap.querySelector('[data-ap="left"]').disabled = !n || apCur === 0;
+    ap.querySelector('[data-ap="right"]').disabled = !n || apCur >= n - 1;
+    ap.querySelector('[data-ap="del"]').disabled = !n;
+  }
+  function apRender() {
+    if (!editing() || off()) return;
+    var list = apArts(), n = list.length;
+    apBtn.querySelector(".jr-apn").textContent = n ? String(n) : "";
+    apBtn.setAttribute("aria-label", "Backgrounds (" + n + ")");
+    var sig = list.map(function (a) { return srcOf(a); }).join("\u0002") + "|" + (cur && cur.slug);
+    if (apStrip.getAttribute("data-sig") !== sig) {
+      apStrip.setAttribute("data-sig", sig);
+      apStrip.textContent = "";
+      list.forEach(function (a, i) {
+        var b = el("button", "jr-ap-th"); b.type = "button"; b.draggable = true; b.setAttribute("role", "listitem"); b.setAttribute("data-i", String(i));
+        b.setAttribute("aria-label", "Background " + (i + 1) + " of " + n + (a.cap ? ": " + a.cap : "")); b.title = a.cap || "";
+        var im = document.createElement("img"); im.alt = ""; im.draggable = false; im.decoding = "async";
+        im.onerror = function () { im.onerror = null; im.src = a.img.currentSrc || a.img.src; };
+        im.src = thumbSrc(a);
+        var num = document.createElement("span"); num.className = "jr-ap-num"; num.textContent = String(i + 1);
+        b.appendChild(im); b.appendChild(num);
+        apStrip.appendChild(b);
+      });
+      var add = el("button", "jr-ap-th jr-ap-add", ICON_PLUS); add.type = "button"; add.setAttribute("data-ap", "add");
+      add.setAttribute("aria-label", "Add a background from the Gallery"); add.title = "Add from the Gallery";
+      apStrip.appendChild(add);
+    }
+    Array.prototype.forEach.call(apStrip.querySelectorAll(".jr-ap-th[data-i]"), function (b, i) {
+      var c = list[i] ? list[i].cap : ""; b.title = c; b.setAttribute("aria-label", "Background " + (i + 1) + " of " + n + (c ? ": " + c : ""));
+    });
+    var host = cur && (cur.head || (cur.arts[0] && cur.arts[0].el));
+    apSel.value = String(cycleSec(cur)); if (apSel.value === "") { var o = document.createElement("option"); o.value = String(cycleSec(cur)); o.textContent = cycleSec(cur) + "s"; apSel.appendChild(o); apSel.value = o.value; }
+    apSel.disabled = !host;
+    apSync();
+    placeAp();
+  }
+  function placeAp() {
+    if (!apOpen) return;
+    var r = nav.getBoundingClientRect();
+    ap.style.top = Math.round(r.bottom + 10) + "px";
+  }
+  function setAp(on) {
+    apOpen = !!on && editing() && !off();
+    ap.classList.toggle("on", apOpen); apBtn.setAttribute("aria-expanded", apOpen ? "true" : "false");
+    if (apOpen) { dd.open = false; apRender(); } else arm();
+  }
+  apBtn.addEventListener("click", function () { setAp(!apOpen); });
+  document.addEventListener("pointerdown", function (e) {
+    if (!apOpen || ap.contains(e.target) || apBtn.contains(e.target) || (e.target.closest && e.target.closest("#ee-panel"))) return;
+    setAp(false);
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && apOpen) { setAp(false); apBtn.focus(); } });
+  dd.addEventListener("toggle", function () { if (dd.open && apOpen) setAp(false); });
+  /* a picture with what belongs to it: the caption line after a bare picture paragraph, or the Ghostly Wanderer's h6 */
+  function unitOf(a) { return a.capEl ? [a.el, a.capEl] : [a.el]; }
+  function showAt(i) {
+    var a = apArts()[i]; if (!a) return;
+    var k = slides.map(srcOf).indexOf(srcOf(a));
+    if (k >= 0) { held = -1; setSlide(k, true); arm(); }
+    apCur = i; apSync();
+  }
+  /* reorder: the pictures trade places (each slot in the text keeps its spot), so the cycle order is the new order */
+  function apMove(from, to) {
+    var list = apArts().slice(), n = list.length;
+    if (from === to || from < 0 || to < 0 || from >= n || to >= n) return;
+    var keepSrc = srcOf(list[from]);
+    var marks = list.map(function (a) { var c = document.createComment("jr"); a.el.parentNode.insertBefore(c, a.el); return c; });
+    var order = list.slice(); var moved = order.splice(from, 1)[0]; order.splice(to, 0, moved);
+    order.forEach(function (a) { unitOf(a).forEach(function (n) { n.remove(); }); });
+    order.forEach(function (a, k) { var at = marks[k]; unitOf(a).forEach(function (n) { at.parentNode.insertBefore(n, at); }); });
+    marks.forEach(function (c) { c.remove(); });
+    dirty(); edRescan();
+    showAt(apArts().map(srcOf).indexOf(keepSrc));
+  }
+  function apRemove(i) {
+    var a = apArts()[i]; if (!a) return;
+    unitOf(a).forEach(function (n) { n.remove(); });
+    dirty(); edRescan();
+    showAt(Math.min(i, apArts().length - 1));
+  }
+  /* a new background goes in after the selected one (the first one in a chapter without any: right under its heading) */
+  function apInsert(imgHtml) {
+    var list = apArts(), a = list[apCur];
+    var fig = document.createElement("figure"); fig.innerHTML = imgHtml;
+    if (a) { var u = unitOf(a), last = u[u.length - 1]; last.parentNode.insertBefore(fig, last.nextSibling); }
+    else if (cur && cur.head) cur.head.parentNode.insertBefore(fig, cur.head.nextSibling);
+    else main.insertBefore(fig, main.firstChild);
+    dirty(); edRescan();
+    var im = fig.querySelector("img"), at = -1;
+    apArts().forEach(function (x, k) { if (x.el === fig) at = k; });
+    if (at >= 0) showAt(at);
+    return im;
+  }
+  function escAttr(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function apAdd() {
+    var E = EE(); if (!E || !E.openArtPicker) return;
+    var person = (E.state && E.state.profile && E.state.profile.person) || "devin";
+    E.openArtPicker({
+      label: "Add", icon: "plus", person: person, upload: !!(E.canUploadArt && E.canUploadArt()),
+      onPick: function (entry) {
+        var src = E.gallerySrc ? E.gallerySrc(entry) : "/" + entry.path;
+        apInsert('<img src="' + escAttr(src) + '" alt="' + escAttr(entry.title || "") + '">');
+        setAp(true);
+      },
+      onFile: function (file, meta) {
+        if (!E.addPending || !E.pendingImgHtml) return Promise.resolve(false);
+        var nm = (meta && meta.title) || String(file.name || "Art").replace(/\.[^.\/]+$/, "");
+        return E.addPending(file, { title: nm, alt: nm, tags: (meta && meta.tags && meta.tags.length) ? meta.tags : ["journal"], everyone: !meta || meta.everyone !== false })
+          .then(function (pd) { apInsert(E.pendingImgHtml(pd)); setAp(true); return true; });
+      }
+    });
+  }
+  function setCycle(sec) {
+    if (!cur) return;
+    var hosts = (cur.head ? [cur.head] : []).concat(cur.arts.map(function (a) { return a.el; }));
+    hosts.forEach(function (h) {
+      var c = (h.getAttribute("class") || "").split(/\s+/).filter(function (x) { return x && !/^jr-cycle-\d+$/.test(x); });
+      if (c.length) h.setAttribute("class", c.join(" ")); else h.removeAttribute("class");
+    });
+    var host = hosts[0];
+    if (host && sec !== DEF_CYCLE) host.classList.add("jr-cycle-" + sec);
+    dirty(); edRescan(); arm();
+  }
+  ap.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b || !ap.contains(b)) return;
+    var act = b.getAttribute("data-ap");
+    if (act === "add") apAdd();
+    else if (act === "left") apMove(apCur, apCur - 1);
+    else if (act === "right") apMove(apCur, apCur + 1);
+    else if (act === "del") apRemove(apCur);
+    else if (b.classList.contains("jr-ap-th")) showAt(Number(b.getAttribute("data-i")));
+  });
+  apSel.addEventListener("change", function () { setCycle(Number(apSel.value)); });
+  apStrip.addEventListener("dragstart", function (e) {
+    var b = e.target.closest && e.target.closest(".jr-ap-th:not(.jr-ap-add)"); if (!b) return;
+    apDrag = Number(b.getAttribute("data-i")); b.classList.add("jr-drag");
+    try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "jr-art"); } catch (x) {}
+  });
+  apStrip.addEventListener("dragover", function (e) {
+    if (apDrag < 0) return;
+    var b = e.target.closest && e.target.closest(".jr-ap-th:not(.jr-ap-add)"); if (!b) return;
+    e.preventDefault();
+    Array.prototype.forEach.call(apStrip.querySelectorAll(".jr-drop"), function (x) { if (x !== b) x.classList.remove("jr-drop"); });
+    b.classList.add("jr-drop");
+  });
+  apStrip.addEventListener("drop", function (e) {
+    if (apDrag < 0) return;
+    var b = e.target.closest && e.target.closest(".jr-ap-th:not(.jr-ap-add)"); e.preventDefault();
+    var from = apDrag; apDrag = -1;
+    if (b) apMove(from, Number(b.getAttribute("data-i")));
+  });
+  apStrip.addEventListener("dragend", function () { apDrag = -1; Array.prototype.forEach.call(apStrip.querySelectorAll(".jr-drag, .jr-drop"), function (x) { x.classList.remove("jr-drag", "jr-drop"); }); });
+
+  /* the background caption, edited in place: it writes the picture's own caption (figcaption, the caption line after a
+     bare picture paragraph, or the Ghostly Wanderer's h6); an emptied caption is removed when you leave it */
+  function capHost(a, make) {
+    if (!a) return null;
+    if (a.el.tagName === "FIGURE") {
+      var fc = a.el.querySelector("figcaption");
+      if (fc) return fc;
+      if (a.capEl) return a.capEl;
+      if (!make) return null;
+      fc = document.createElement("figcaption"); a.el.appendChild(fc); return fc;
+    }
+    if (a.capEl) return a.capEl;
+    if (!make) return null;
+    var p = document.createElement("p"); p.className = "ee-caption"; a.el.parentNode.insertBefore(p, a.el.nextSibling); return p;
+  }
+  cap.addEventListener("input", function () {
+    if (!editing() || off()) return;
+    var a = slides[slide]; if (!a) return;
+    var t = cap.textContent.replace(/[\r\n]+/g, " ");
+    var h = capHost(a, !!t.trim());
+    if (h && h.textContent !== t) { h.textContent = t; dirty(); }
+  });
+  cap.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); cap.blur(); } });
+  cap.addEventListener("paste", function (e) {
+    if (!editing()) return;
+    e.preventDefault();
+    var t = ((e.clipboardData || window.clipboardData).getData("text/plain") || "").replace(/\s+/g, " ").trim();
+    document.execCommand("insertText", false, t);
+  });
+  cap.addEventListener("blur", function () {
+    if (!editing() || off()) return;
+    var a = slides[slide], h = capHost(a, false);
+    if (h && !h.textContent.trim()) { h.remove(); dirty(); }
+    queue();
+  });
+  /* Select all inside the column picks the chapter on screen, never the hidden ones */
+  document.addEventListener("keydown", function (e) {
+    if (!editing() || off() || !cur) return;
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || String(e.key).toLowerCase() !== "a") return;
+    if (!(e.target === main || (main.contains && main.contains(e.target)))) return;
+    var kids = main.children, a = kids[(cur.idx || cur.start) - 1], b = kids[Math.min(cur.end, kids.length) - 1];
+    if (!a || !b) return;
+    e.preventDefault();
+    try { var r = document.createRange(); r.setStartBefore(a); r.setEndAfter(b); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (x) {}
+  }, true);
+  /* re-read in edit mode: stay on the chapter being edited (by its heading), or move to a chapter just made by typing a heading */
+  var edBusy = false;
+  function edRescan() {
+    if (edBusy || !cur) return;
+    edBusy = true;
+    try {
+      var prevHead = cur.head, prevSlug = cur.slug, keep = slides[slide] ? srcOf(slides[slide]) : "";
+      var heads = chapters.map(function (c) { return c.head; });
+      if (!start()) return;
+      var ch = null;
+      var sel = window.getSelection && window.getSelection(), an = sel && sel.rangeCount ? sel.anchorNode : null;
+      if (an && main.contains(an)) {
+        var top = an; while (top && top.parentNode !== main) top = top.parentNode;
+        var ix = top ? Array.prototype.indexOf.call(main.children, top) + 1 : 0;
+        var inCh = null; chapters.forEach(function (c) { if (ix && ix >= c.start && ix <= c.end && (c.idx || c.start) <= ix) inCh = c; });
+        if (inCh && inCh.head && heads.indexOf(inCh.head) < 0) ch = inCh; /* a heading typed just now */
+      }
+      if (!ch && prevHead) chapters.forEach(function (c) { if (c.head === prevHead) ch = c; });
+      cur = ch || bySlug[prevSlug] || chapters[0];
+      render(keep);
+    } finally { edBusy = false; }
+  }
+  var dockT = 0;
+  function dockSync() {
+    var top = window.innerHeight;
+    ["ee-bar", "ee-stylebar"].forEach(function (id) {
+      var e = document.getElementById(id); if (!e || e.hidden) return;
+      var r = e.getBoundingClientRect();
+      if (r.height > 0 && r.bottom >= window.innerHeight - 40 && getComputedStyle(e).position === "fixed") top = Math.min(top, r.top);
+    });
+    root.style.setProperty("--jr-edock", Math.max(0, Math.round(window.innerHeight - top)) + "px");
+  }
+  var lastY = 0;
+  function enterEdit() {
+    dd.open = false; setCapOpen(false);
+    /* the editor focuses the column (and may put the caret in an empty line of another chapter): stay where you were
+       reading, and never leave the caret in a chapter that is not on screen */
+    if (Math.abs((window.scrollY || 0) - lastY) > 2) window.scrollTo(0, lastY);
+    try {
+      var sl = getSelection(), an = sl && sl.rangeCount ? sl.anchorNode : null;
+      if (an && main.contains(an) && cur) {
+        var top = an; while (top && top.parentNode !== main) top = top.parentNode;
+        var ix = top ? Array.prototype.indexOf.call(main.children, top) + 1 : 0;
+        if (!ix || ix < (cur.idx || cur.start) || ix > cur.end || getComputedStyle(top).display === "none") sl.removeAllRanges();
+      }
+    } catch (x) {}
+    cap.setAttribute("contenteditable", "plaintext-only");
+    if (cap.contentEditable !== "plaintext-only") cap.setAttribute("contenteditable", "true");
+    cap.setAttribute("spellcheck", "true"); cap.setAttribute("aria-label", "Background caption"); cap.removeAttribute("aria-hidden");
+    clearInterval(dockT); dockT = setInterval(dockSync, 400); dockSync();
+    edRescan(); apRender(); queue();
+  }
+  function exitEdit() {
+    setAp(false);
+    cap.removeAttribute("contenteditable"); cap.removeAttribute("spellcheck"); cap.removeAttribute("aria-label"); cap.setAttribute("aria-hidden", "true");
+    clearInterval(dockT); dockT = 0; root.style.removeProperty("--jr-edock");
+  }
+
+  /* Edit mode: journals stay in Rise (jr10). Codex / Atlas: the classic page comes back (html.jr-classic); land on the section being read. */
   var wasEditing = editing();
+  root.classList.toggle("jr-classic", off());
   new MutationObserver(function () {
     var now = editing();
     if (now === wasEditing) return;
     wasEditing = now;
+    root.classList.toggle("jr-classic", off());
+    if (!RP) {
+      if (now) { enterEdit(); return; }
+      exitEdit();
+      var keepJ = cur && cur.slug, keepH = cur && cur.head;
+      if (!start()) return;
+      var chJ = null; if (keepH) chapters.forEach(function (c) { if (c.head === keepH) chJ = c; });
+      cur = chJ || bySlug[keepJ] || chapters[0];
+      render();
+      queue();
+      return;
+    }
     if (now) {
       dd.open = false; clearInterval(timer); timer = 0; setCapOpen(false);
-      var hd = cur && cur.head;
-      if (hd && hd.isConnected) requestAnimationFrame(function () { hd.scrollIntoView({ block: "start" }); });
     } else {
       var keep = cur && cur.slug;
       if (!start()) return;
       cur = bySlug[keep] || chapters[0];
       render();
-      requestAnimationFrame(function () {
-        if (RP) { queue(); return; }
-        var t = !cur.head ? 0 : cur.head.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0) - 70;
-        window.scrollTo(0, Math.max(0, t));
-        queue();
-      });
+      requestAnimationFrame(queue);
     }
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 

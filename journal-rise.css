@@ -4,7 +4,7 @@
    art crossfades to that picture. journal-rise.js builds everything outside main.read (marked
    data-ee-ui) and shows the current chapter with a generated <style id="jr-dyn">; it never adds
    classes, ids or nodes to the journal text, so editor saves stay clean.
-   Every rule is scoped to html.jr:not(.ee-editing): in edit mode the classic continuous Journal
+   Every rule is scoped to html.jr:not(.jr-classic): in edit mode the classic continuous Journal
    (rail, all chapters, inline pictures) comes back for editing. */
 
 /* Boot: keep the classic column from flashing before journal-rise.js runs (shown after 2.5s anyway). */
@@ -12,12 +12,12 @@ html:not(.jr-done) body.journal-rise main.read,
 html:not(.jr-done) body.journal-rise aside.toc { opacity: 0; animation: jr-show 0s 2.5s forwards; }
 @keyframes jr-show { to { opacity: 1; } }
 
-html:not(.jr) .jr-ui, html.ee-editing .jr-ui { display: none !important; }
+html:not(.jr) .jr-ui, html.jr-classic .jr-ui { display: none !important; }
 
-html.jr:not(.ee-editing) body.journal-rise { background: #070707; }
-html.jr:not(.ee-editing) body.journal-rise:not(.rise-page) aside.toc,
-html.jr:not(.ee-editing) body.journal-rise:not(.rise-page) #section-bar,
-html.jr:not(.ee-editing) body.journal-rise main.read > nav.nt-chapnav { display: none !important; }
+html.jr:not(.jr-classic) body.journal-rise { background: #070707; }
+html.jr:not(.jr-classic) body.journal-rise:not(.rise-page) aside.toc,
+html.jr:not(.jr-classic) body.journal-rise:not(.rise-page) #section-bar,
+html.jr:not(.jr-classic) body.journal-rise main.read > nav.nt-chapnav { display: none !important; }
 
 /* Art stage (fixed, behind everything) */
 .jr-stage { position: fixed; left: 0; right: 0; top: var(--jr-mast, 72px); bottom: 0; z-index: 0; overflow: hidden; background: #050505; pointer-events: none; }
@@ -96,16 +96,16 @@ html.jr:not(.ee-editing) body.journal-rise main.read > nav.nt-chapnav { display:
 .jr-cd.on::before { background: #c9a96a; transform: scale(1.3); }
 .jr-ccount { padding: 0 10px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: .14em; white-space: nowrap; }
 /* hovering (or tapping) the caption fades the page text so the art shows; the nav, the title pill and the caption stay */
-html.jr-capfx-t.jr:not(.ee-editing) body.journal-rise main.read, html.jr-capfx-t.jr:not(.ee-editing) .jr-foot, html.jr-capfx-t.jr:not(.ee-editing) .jr-hero { transition: opacity .28s ease; }
-html.jr.jr-capfx:not(.ee-editing) body.journal-rise main.read, html.jr.jr-capfx:not(.ee-editing) .jr-foot { opacity: .08; }
-html.jr.jr-capfx:not(.ee-editing) .jr-hero { opacity: calc(var(--jr-hero, 1) * .08); }
+html.jr-capfx-t.jr:not(.jr-classic) body.journal-rise main.read, html.jr-capfx-t.jr:not(.jr-classic) .jr-foot, html.jr-capfx-t.jr:not(.jr-classic) .jr-hero { transition: opacity .28s ease; }
+html.jr.jr-capfx:not(.jr-classic) body.journal-rise main.read, html.jr.jr-capfx:not(.jr-classic) .jr-foot { opacity: .08; }
+html.jr.jr-capfx:not(.jr-classic) .jr-hero { opacity: calc(var(--jr-hero, 1) * .08); }
 
 /* The chapter text rising over the art */
-html.jr:not(.ee-editing) body.journal-rise main.read {
+html.jr:not(.jr-classic) body.journal-rise main.read {
   --jr-pad: 24px; position: relative; z-index: 2; box-sizing: border-box; width: auto !important; max-width: none !important; margin: -6vh 0 0 !important; padding: min(22vh, 200px) 24px 24px !important; background: transparent; }
-html.jr:not(.ee-editing) body.journal-rise main.read::before { display: none !important; content: none !important; }
-html.jr:not(.ee-editing) body.journal-rise main.read > * { max-width: 680px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-html.jr:not(.ee-editing) body.journal-rise main.read p {
+html.jr:not(.jr-classic) body.journal-rise main.read::before { display: none !important; content: none !important; }
+html.jr:not(.jr-classic) body.journal-rise main.read > * { max-width: 680px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+html.jr:not(.jr-classic) body.journal-rise main.read p {
   font-size: calc(17px * var(--fs,1.5094)); line-height: 1.75; color: #f0e9de; text-shadow: 0 1px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5); }
 .jr-foot { position: relative; z-index: 2; box-sizing: border-box; max-width: 680px; margin: 0 auto; padding: 34px 24px 96px; display: flex; justify-content: space-between; gap: 24px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: calc(11px * var(--fs,1.5094)); letter-spacing: .14em; text-transform: uppercase; }
@@ -120,8 +120,8 @@ html.jr:not(.ee-editing) body.journal-rise main.read p {
   .jr-hero { padding-bottom: 72px; }
   .jr-cap { left: 12px; right: 12px; width: fit-content; max-width: none; margin: 0 auto; text-align: center; bottom: 22px; }
   .jr-capctl { left: 12px; right: 12px; width: max-content; margin: 0 auto; }
-  html.jr:not(.ee-editing) body.journal-rise main.read { --jr-pad: 18px; padding: min(18vh, 150px) 18px 16px !important; }
-  html.jr:not(.ee-editing) body.journal-rise main.read p { font-size: calc(16px * var(--fs,1.5094)); line-height: 1.7; }
+  html.jr:not(.jr-classic) body.journal-rise main.read { --jr-pad: 18px; padding: min(18vh, 150px) 18px 16px !important; }
+  html.jr:not(.jr-classic) body.journal-rise main.read p { font-size: calc(16px * var(--fs,1.5094)); line-height: 1.7; }
   .jr-foot { padding: 28px 18px 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -136,31 +136,93 @@ html.jr:not(.ee-editing) body.journal-rise main.read p {
 
 /* jr3: Codex and Atlas article pages (body.rise-page): the same art stage + slideshow behind the page's own text; no chapter
    control or foot links; the page's own nav, section row and Contents stay as they are. */
-html.jr:not(.ee-editing):not(.jr-tdd) body.rise-page .jr-nav,
-html.jr:not(.ee-editing) body.rise-page .jr-foot { display: none !important; }
-html.jr:not(.ee-editing) body.rise-page main.read { padding-bottom: 96px !important; }
-html.jr:not(.ee-editing).jr-noart body.rise-page .jr-hero { height: 34vh; height: 34svh; padding-bottom: 28px; }
-html.jr:not(.ee-editing).jr-noart body.rise-page .jr-cue { display: none; }
-html.jr:not(.ee-editing).jr-noart body.rise-page main.read { margin-top: 0 !important; padding-top: 24px !important; }
+html.jr:not(.jr-classic):not(.jr-tdd) body.rise-page .jr-nav,
+html.jr:not(.jr-classic) body.rise-page .jr-foot { display: none !important; }
+html.jr:not(.jr-classic) body.rise-page main.read { padding-bottom: 96px !important; }
+html.jr:not(.jr-classic).jr-noart body.rise-page .jr-hero { height: 34vh; height: 34svh; padding-bottom: 28px; }
+html.jr:not(.jr-classic).jr-noart body.rise-page .jr-cue { display: none; }
+html.jr:not(.jr-classic).jr-noart body.rise-page main.read { margin-top: 0 !important; padding-top: 24px !important; }
 @media (min-width: 801px) {
   html:not(.jr-tdd) body.rise-page:has(aside.toc) .jr-stage, html:not(.jr-tdd) body.rise-page:has(aside.toc) .jr-topfade { left: var(--rail-w, 275px); }
   html:not(.jr-tdd) body.rise-page:has(aside.toc) .jr-cap, html:not(.jr-tdd) body.rise-page:has(aside.toc) .jr-capctl { left: calc(var(--rail-w, 275px) + 28px); }
-  html.jr:not(.ee-editing):not(.jr-tdd) body.rise-page:has(aside.toc) .jr-hero { margin-left: var(--rail-w, 275px); }
-  html.jr:not(.ee-editing):not(.jr-tdd) body.rise-page:has(aside.toc) main.read { margin-left: var(--rail-w, 275px) !important; }
+  html.jr:not(.jr-classic):not(.jr-tdd) body.rise-page:has(aside.toc) .jr-hero { margin-left: var(--rail-w, 275px); }
+  html.jr:not(.jr-classic):not(.jr-tdd) body.rise-page:has(aside.toc) main.read { margin-left: var(--rail-w, 275px) !important; }
 }
 
 /* jr5: Codex pages. The left Contents rail (and its phone Contents row and the sidebar glyph) give way to the same
    control as the Journal: ‹ [section ▾] ›, arrows step to the previous / next section; the art and text use the
-   full width, centred. In edit mode (html.ee-editing) the classic page with its rail comes back. */
-html.jr.jr-tdd:not(.ee-editing) body.rise-page aside.toc { display: none !important; }
-html.jr.jr-tdd:not(.ee-editing) .topbar .rail-toggle { display: none !important; }
+   full width, centred. In edit mode (html.jr-classic) the classic page with its rail comes back. */
+html.jr.jr-tdd:not(.jr-classic) body.rise-page aside.toc { display: none !important; }
+html.jr.jr-tdd:not(.jr-classic) .topbar .rail-toggle { display: none !important; }
 .jr-nav.jr-tdd .jr-dd > summary { max-width: min(54vw, 520px); }
-.jr-nav.jr-tdd .jr-sl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.jr-nav .jr-sl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .jr-nav.jr-tdd .jr-list { width: max-content; min-width: 200px; max-width: min(92vw, 440px); }
 .jr-nav.jr-tdd .jr-list a { white-space: normal; text-transform: none; letter-spacing: .04em; line-height: 1.35; }
 .jr-nav.jr-tdd .jr-list a.on::before { display: inline-block; }
-@media (max-width: 800px) { .jr-nav.jr-tdd .jr-dd > summary { max-width: calc(100vw - 132px); } }
+@media (max-width: 800px) { .jr-nav .jr-dd > summary { max-width: calc(100vw - 132px); } }
 
 /* jr8: Codex / Atlas section pill. A section heading reached by the pill arrows, the dropdown list or a #section link
    lands 24px under the pill (journal-rise.js sets --jr-sec-top = pill bottom + 24px); before, it landed behind the pill. */
-html.jr.jr-tdd:not(.ee-editing) body.rise-page main.read [id] { scroll-margin-top: var(--jr-sec-top, 190px) !important; }
+html.jr.jr-tdd:not(.jr-classic) body.rise-page main.read [id] { scroll-margin-top: var(--jr-sec-top, 190px) !important; }
+
+/* jr8 (D, Dec 8 2026): editing a journal in the Rise view. The text is edited where it is read; the editor's dashed
+   page outline is off (the column is the whole width here). The background caption is edited in place (bottom left,
+   a faint "Caption" when empty). The art button beside the chapter pill opens the chapter's backgrounds: thumbnails in
+   cycle order (click = show it, drag or the arrows = reorder, x = remove, + = add from the Gallery) and the cycle. */
+.jr-ed { display: none !important; }
+html.jr.ee-editing:not(.jr-classic) .jr-apbtn { display: grid !important; }
+html.jr.ee-editing:not(.jr-classic) .jr-ap { display: block !important; }
+html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read.ee-page { outline: none !important; min-height: 0; }
+html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read.ee-page > *:focus-within { outline: none; }
+html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read { caret-color: #e6c98d; }
+html.jr.ee-editing:not(.jr-classic) .jr-foot { padding-bottom: calc(96px + var(--jr-edock, 0px)); }
+html.jr.ee-editing:not(.jr-classic) .jr-cap { pointer-events: auto; cursor: text; outline: none; min-width: 5em; bottom: calc(22px + var(--jr-edock, 0px)); }
+html.jr.ee-editing:not(.jr-classic) .jr-cap:empty::after { content: "Caption"; color: rgba(214,207,195,.45); font-style: italic; }
+html.jr.ee-editing:not(.jr-classic) .jr-cap:focus { box-shadow: 0 1px 0 rgba(230,201,141,.7); }
+.jr-apbtn { position: relative; box-sizing: border-box; height: 34px; min-width: 34px; padding: 0 9px; margin-left: 4px; place-items: center; grid-auto-flow: column; gap: 6px; border-radius: 17px; cursor: pointer;
+  color: #d8d1c5; background: rgba(7,7,7,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(243,238,230,.14); font: inherit; letter-spacing: .08em; }
+.jr-apbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.jr-apbtn:hover, .jr-apbtn:focus-visible, .jr-apbtn[aria-expanded="true"] { color: #fff; border-color: rgba(230,201,141,.55); outline: none; }
+.jr-apn:empty { display: none; }
+.jr-ap { position: fixed; z-index: 17; left: 50%; top: calc(var(--jr-mast, 72px) + 60px); transform: translate(-50%, -4px); box-sizing: border-box; width: max-content; max-width: min(92vw, 760px); padding: 12px; border-radius: 12px;
+  background: rgba(10,10,10,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(243,238,230,.14); box-shadow: 0 18px 60px rgba(0,0,0,.7);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #d8d1c5; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .18s, transform .18s, visibility 0s .18s; }
+.jr-ap.on { opacity: 1; pointer-events: auto; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s, transform .18s; }
+.jr-ap-strip { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior: contain; padding: 3px 3px 6px; scrollbar-width: thin; scrollbar-color: rgba(207,198,184,.35) transparent; }
+.jr-ap-th { position: relative; flex: none; box-sizing: border-box; width: 96px; height: 60px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: #050505; border: 1px solid rgba(243,238,230,.16); color: #d8d1c5; }
+.jr-ap-th img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; opacity: .78; transition: opacity .15s; }
+.jr-ap-th:hover img, .jr-ap-th.on img { opacity: 1; }
+.jr-ap-th.on { border-color: #c9a96a; box-shadow: 0 0 0 1px #c9a96a; }
+.jr-ap-th:focus-visible { outline: 1px solid rgba(243,238,230,.6); outline-offset: 2px; }
+.jr-ap-th.jr-drag { opacity: .4; }
+.jr-ap-th.jr-drop { box-shadow: -3px 0 0 0 #e6c98d; }
+.jr-ap-num { position: absolute; left: 5px; bottom: 3px; font-size: 10px; letter-spacing: .1em; color: #f3eee6; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.jr-ap-add { display: grid; place-items: center; background: rgba(243,238,230,.03); border-style: dashed; }
+.jr-ap-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.jr-ap-add:hover, .jr-ap-add:focus-visible { color: #fff; border-color: rgba(230,201,141,.6); }
+.jr-ap-row { display: flex; align-items: center; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(243,238,230,.08); }
+.jr-ap-b { box-sizing: border-box; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: none; border: 0; color: inherit; cursor: pointer; }
+.jr-ap-b svg { width: 8px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.jr-ap-del svg { width: 12px; height: 12px; }
+.jr-ap-b:hover, .jr-ap-b:focus-visible { color: #fff; background: rgba(243,238,230,.1); outline: none; }
+.jr-ap-del:hover, .jr-ap-del:focus-visible { color: #e8a287; }
+.jr-ap-b:disabled { opacity: .28; pointer-events: none; }
+.jr-ap-sp { flex: 1; min-width: 12px; }
+.jr-ap-cyc { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8f8a82; }
+.jr-ap-cyc select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; border-bottom: 1px solid rgba(143,138,130,.35); border-radius: 0; color: #f3eee6;
+  font: 12px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .06em; padding: 4px 14px 4px 2px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #8f8a82 50%), linear-gradient(135deg, #8f8a82 50%, transparent 50%); background-position: right 5px center, right 1px center; background-size: 4px 4px; background-repeat: no-repeat; }
+.jr-ap-cyc select:focus { outline: none; border-bottom-color: rgba(243,238,230,.55); }
+.jr-ap-cyc select option { background: #0b0b0b; color: #f3eee6; }
+.jr-ap-cyc select:disabled { opacity: .4; }
+@media (max-width: 800px) {
+  .jr-ap { max-width: calc(100vw - 16px); padding: 10px; }
+  .jr-ap-th { width: 80px; height: 52px; }
+}
+@media (max-width: 800px) {
+  html.jr.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 176px); }
+  html.jr.ee-editing:not(.jr-classic) .jr-nav { gap: 4px; }
+}
+/* the opening's title and "Scroll to read" sit above the edit bar */
+html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(--jr-edock, 0px)); }
+@media (max-width: 800px) { html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(40px + var(--jr-edock, 0px)); } }

@@ -1,6 +1,6 @@
 /* Private journals under Rise (journal-rise.js): Galand's, Vaerek's, Telorin's and the Ghostly Wanderer tabs.
    Visibility is unchanged (a guest gets the Not found page and none of the Rise files); Devin sees Rise: art out of the
-   text flow with no gaps, background slideshow, dropdown/tab switching, and edit mode (classic view) saves cleanly.
+   text flow with no gaps, background slideshow, dropdown/tab switching, and edit mode (Rise view, jr10) saves cleanly.
    PLAYWRIGHT=<path> CHROME=<chrome> node edit/test/e2e-rise-private.js */
 "use strict";
 const fs = require("fs");
@@ -100,12 +100,12 @@ async function editor(browser, vpName, d) {
   await page.evaluate(() => window.EloraeEditor.tryEnterEdit());
   await page.waitForSelector("#ee-save", { timeout: 15000 }); await page.waitForTimeout(500);
   const s = await page.evaluate(() => ({ editing: document.documentElement.classList.contains("ee-editing"), figs: [...document.querySelectorAll("main.read figure")].filter((f) => getComputedStyle(f).display !== "none").length, total: document.querySelectorAll("main.read figure").length, hero: getComputedStyle(document.querySelector(".jr-hero")).display }));
-  check(T("edit mode shows the classic page: every figure inline, Rise UI hidden"), s.editing && s.figs === s.total && s.hero === "none", JSON.stringify(s));
+  check(T("edit mode stays in Rise: pictures out of the flow, hero on"), s.editing && s.figs === 0 && s.hero !== "none", JSON.stringify(s));
   const path = d.p + "/index.html";
   const orig = fs.readFileSync(ROOT + "/journal/" + path, "utf8");
   await page.evaluate((re) => {
     const rx = new RegExp(re.source, re.flags);
-    const p = [...document.querySelectorAll("main.read > p")].find((x) => x.textContent.trim().length > 60);
+    const p = [...document.querySelectorAll("main.read > p")].find((x) => x.textContent.trim().length > 60 && getComputedStyle(x).display !== "none");
     p.scrollIntoView({ block: "center" }); window.__tgt = p.textContent;
     const r = document.createRange(); r.selectNodeContents(p); r.collapse(false);
     window.EloraeEditor.state.page.el.focus(); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);

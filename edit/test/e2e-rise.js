@@ -1,7 +1,7 @@
 /* Journal "Rise" (journal-rise.js jr1) E2E: one chapter at a time over its art; dropdown, arrows,
    #chapter links and the per-chapter pages; private journals in the dropdown; and the editor:
-   edit mode shows the classic Journal, a paragraph edit + an inserted picture save cleanly
-   (no Rise scaffolding in the source), and Rise comes back after the save.
+   edit mode stays in Rise (jr10: no classic view), a paragraph edit + an inserted picture save cleanly
+   (no Rise scaffolding in the source), and Rise carries on after the save. See e2e-rise-edit.js for the art panel.
    PLAYWRIGHT=<path> CHROME=<chrome> node edit/test/e2e-rise.js */
 "use strict";
 const fs = require("fs");
@@ -146,7 +146,7 @@ async function editor(browser, vpName) {
   await page.waitForFunction(() => window.EloraeEditor && window.EloraeEditor.state && window.EloraeEditor.state.profile, null, { timeout: 15000 });
   await page.waitForTimeout(400);
   let s = await state(page);
-  check(T("Devin sees Rise too (XLVII)"), s.jr && s.shown.length === 1 && /XLVII$/.test(s.shown[0]), JSON.stringify(s.shown));
+  check(T("Devin sees Rise too (XLVII)"), s.jr && s.shown.length === 1 && /XLVII(?!I)/.test(s.shown[0]), JSON.stringify(s.shown));
   // Devin: all four private journals
   await page.click(".jr-dd > summary"); await page.waitForTimeout(200);
   const pj = await page.evaluate(() => [...document.querySelectorAll(".jr-list a.jr-pj")].filter((a) => getComputedStyle(a).display !== "none").map((a) => a.textContent));
@@ -155,9 +155,7 @@ async function editor(browser, vpName) {
   await page.evaluate(() => window.EloraeEditor.tryEnterEdit());
   await page.waitForSelector("#ee-save", { timeout: 15000 }); await page.waitForTimeout(500);
   s = await state(page);
-  check(T("edit mode shows the classic Journal: every chapter, no Rise UI"), s.editing && s.shown.length === 22 && !s.heroVisible, s.shown.length + " heads, hero " + s.heroVisible);
-  const near = await page.evaluate(() => { const h = document.getElementById("iii-xlvii").getBoundingClientRect(); return Math.round(h.top); });
-  check(T("edit mode lands on the chapter being read (XLVII heading on screen)"), near > -50 && near < 900, "top " + near);
+  check(T("edit mode stays in Rise: the same one chapter, hero on, rail hidden"), s.editing && s.jr && s.shown.length === 1 && /XLVII(?!I)/.test(s.shown[0]) && s.heroVisible && !s.railVisible, s.shown.length + " heads, hero " + s.heroVisible);
   // type into a paragraph of XLVII, and insert a picture after it (as the Gallery would)
   await page.evaluate(() => {
     const p = [...document.querySelectorAll("main.read > p")].find((x) => /^In the chambers they bathed in the central pool/.test(x.textContent));
@@ -187,7 +185,7 @@ async function editor(browser, vpName) {
     check(T("twin journal.html saved identically"), twin === saved, twin == null ? "twin not written" : (twin === saved ? "" : "differs"));
   }
   s = await state(page);
-  check(T("after save, Rise is back on the same chapter"), s.jr && !s.editing && s.shown.length === 1 && /XLVII$/.test(s.shown[0]) && s.heroVisible, JSON.stringify(s));
+  check(T("after save, Rise is back on the same chapter"), s.jr && !s.editing && s.shown.length === 1 && /XLVII(?!I)/.test(s.shown[0]) && s.heroVisible, JSON.stringify(s));
   const arts = [];
   for (let i = 0; i < 3; i++) { arts.push(((await state(page)).art || "").split("/").pop()); await page.waitForTimeout(10300); }
   s = await state(page);

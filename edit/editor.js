@@ -3607,6 +3607,10 @@
     function orphans(upto) {
       for (var j = last + 1; j < upto; j++) if (!P0.mapped.has(kids[j])) out += gap(j) + T.slice(kids[j].start, kids[j].end);
     }
+    /* jr10: elements kept verbatim = the longest run of live children still in source order (LIS), so a
+       moved block (a reordered picture) is the only thing re-written; before, the first-come pass kept the
+       moved block and re-wrote every block it had jumped over. Same result as before when nothing moved. */
+    var keep = keepSet(liveEl, index);
     Array.prototype.forEach.call(liveEl.childNodes, function (ch) {
       if (ch.nodeType === 3) {
         if (/\S/.test(ch.nodeValue)) out += esc(ch.nodeValue).replace(/&#39;/g, "'").replace(/&quot;/g, '"');
@@ -3614,7 +3618,7 @@
       }
       if (ch.nodeType !== 1 || P0.injected.has(ch)) return;
       var sn = P0.map.get(ch), idx = sn ? index.get(sn) : undefined;
-      if (idx != null && idx > last) {
+      if (idx != null && idx > last && keep.has(ch)) {
         orphans(idx);
         out += gap(idx) + emitElement(ch, sn);
         last = idx;
@@ -3622,11 +3626,33 @@
       }
       if (!sn && (ch.matches(PAGE_LOCK_SEL) || ch.matches(INJECTED_SEL))) return;
       var tag = ch.tagName.toLowerCase();
+      /* jr10: a block that only moved (a reordered picture) is written from its own source, byte for byte; only what
+         changed inside it is re-written (emitElement), never runtime classes picked up on the page */
+      if (idx != null) { out += (NEW_BLOCK[tag] && tag !== "dt" && tag !== "dd" ? "\n" : "") + emitElement(ch, sn); return; }
       out += (NEW_BLOCK[tag] && tag !== "dt" && tag !== "dd" ? "\n" : "") + emitNew(ch); // Dossier rows stay on the dl's line, like the site's
     });
     orphans(kids.length);
     out += T.slice(kids.length ? kids[kids.length - 1].end : s.openEnd, s.closeStart);
     return out;
+  }
+  /* Live element children mapped to this source node's children, longest strictly increasing run of source index. */
+  function keepSet(liveEl, index) {
+    var P0 = pageSrc(), seq = [];
+    Array.prototype.forEach.call(liveEl.children, function (ch) {
+      if (P0.injected.has(ch)) return;
+      var sn = P0.map.get(ch), idx = sn ? index.get(sn) : undefined;
+      if (idx != null) seq.push({ n: ch, i: idx });
+    });
+    var tails = [], prev = new Array(seq.length);
+    seq.forEach(function (x, k) {
+      var lo = 0, hi = tails.length;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (seq[tails[mid]].i < x.i) lo = mid + 1; else hi = mid; }
+      prev[k] = lo > 0 ? tails[lo - 1] : -1;
+      tails[lo] = k;
+    });
+    var set = new Set();
+    for (var k = tails.length ? tails[tails.length - 1] : -1; k >= 0; k = prev[k]) set.add(seq[k].n);
+    return set;
   }
   function serializePageMain() {
     return emitChildren(state.page.el, pageSrc().node);
@@ -4513,5 +4539,5 @@
     });
   }
 
-  window.EloraeEditor = { openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
+  window.EloraeEditor = { gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
 })();
