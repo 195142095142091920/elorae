@@ -139,12 +139,12 @@ const reloadSpy = () => { window.__eeReloads = 0; const E = window.EloraeEdit; i
       await enterEdit(page, "articles/aghor/");
       await page.waitForSelector("#ee-save", { timeout: 15000 });
       await page.evaluate(reloadSpy);
-      await page.click("#ee-arts-btn"); await page.waitForSelector("#ee-arts .ee-art-item");
-      await page.click("#ee-arts-add");
+      await page.click(".jr-apbtn"); await page.waitForSelector(".jr-ap.on .jr-ap-th");
+      await page.click(".jr-ap.on .jr-ap-add");
       const upSel = (await page.waitForSelector("#ee-pick-file, #ee-galm-file", { state: "attached", timeout: 10000 }).then((h) => h.evaluate((x) => "#" + x.id)));
       await page.setInputFiles(upSel, UP);
       if (upSel === "#ee-galm-file") await page.click("#ee-galm-upload");
-      await page.waitForFunction(() => document.querySelectorAll("#ee-arts .ee-art-item").length === 2, null, { timeout: 20000 });
+      await page.waitForFunction(() => document.querySelectorAll(".jr-ap.on .jr-ap-th").length === 2, null, { timeout: 20000 });
       n = mock.log.length;
       await page.click("#ee-save");
       await page.waitForFunction(() => /Saved|failed|refused/i.test(((document.getElementById("ee-bar") || {}).textContent || "") + ((document.getElementById("ee-toast") || {}).textContent || "")), null, { timeout: 30000 }).catch(() => {});
