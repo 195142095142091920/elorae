@@ -95,3 +95,18 @@ body.article .art-body .cx-links h4 { text-align: left; margin-bottom: 8px; }
   .cx-links a { display: inline-block; margin-right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .cx-row { scroll-behavior: auto; } .cx-pic, .cx-row > figure.cx-plate { transition: none; } }
+
+/* cx6: edit mode (html.cx-edit) keeps the Art column beside the lore text; the text keeps its reading column (an empty column
+   of the same width on the right keeps it centred), nothing else is hidden or moved. Phone: the compact row above the lore. */
+@media (min-width: 801px) {
+  html.cx-edit body.art-codex { --cx-we: min(1000px, calc(100vw - 48px)); }
+  html.cx-edit body.art-codex #lore { width: var(--cx-we); margin-left: calc((100% - var(--cx-we)) / 2); box-sizing: border-box;
+    display: grid; grid-template-columns: 96px minmax(0, 1fr) 96px; column-gap: 36px; align-items: start; }
+  html.cx-edit body.art-codex #lore > * { grid-column: 2; }
+  html.cx-edit body.art-codex #lore > .cx-plates { grid-column: 1; grid-row: 2 / span 200; position: sticky; top: 96px; align-self: start; margin: 0; }
+}
+@media (max-width: 800px) {
+  html.cx-edit body.art-codex #lore { display: flex; flex-direction: column; }
+  html.cx-edit body.art-codex #lore > .cx-plates { order: -1; }
+}
+html.cx-edit body.art-codex .cx-plates { user-select: none; }

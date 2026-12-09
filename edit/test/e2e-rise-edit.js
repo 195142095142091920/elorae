@@ -2,7 +2,7 @@
    Text is edited where it is read (paragraph + chapter heading, hero title follows), the background caption is
    edited in place, and the art button beside the chapter pill manages the chapter's backgrounds: reorder, add from
    the Gallery, remove, cycle interval. The save writes clean source (twins equal, nothing else touched), the
-   reloaded page shows the result. Codex keeps its classic edit page.
+   reloaded page shows the result. Codex is edited in Rise too since jr11 (see e2e-rise-edit2.js).
    PLAYWRIGHT=<path> CHROME=<chrome> [SHOTS=dir] node edit/test/e2e-rise-edit.js */
 "use strict";
 const fs = require("fs");
@@ -211,7 +211,7 @@ async function codex(browser) {
   await page.goto(BASE + "codex/lore/", { waitUntil: "load" });
   await enter(page);
   const s = await st(page);
-  check(T("Codex edit still shows its classic page (rail back, Rise off, no art button)"), s.editing && s.classic && s.rail && !s.hero && !s.apbtn, JSON.stringify({ c: s.classic, r: s.rail, h: s.hero, b: s.apbtn }));
+  check(T("Codex edit stays in the Rise view (jr11: no classic page, rail stays hidden, art button)"), s.editing && !s.classic && !s.rail && s.hero && s.apbtn, JSON.stringify({ c: s.classic, r: s.rail, h: s.hero, b: s.apbtn }));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
 }

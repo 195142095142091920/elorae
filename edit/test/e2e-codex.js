@@ -98,7 +98,7 @@ const view = () => ({
     await enterEdit(page, "articles/vaerek/");
     await page.waitForSelector("#ee-save", { timeout: 15000 }); await page.waitForTimeout(300);
     v = await page.evaluate(view);
-    check("edit mode: generated copies gone, classic sections back (Description, Related)", !v.on && !v.gen && v.desc > 0 && v.rel > 0, JSON.stringify(v));
+    check("edit mode: Particulars copy gone, real sections back (Description, Related); the Art column stays (cx6, runtime only)", !v.on && !v.side && v.plates === v.swaps && v.plates > 0 && v.desc > 0 && v.rel > 0 && (await page.evaluate(() => [...document.querySelectorAll(".cx-gen")].every((n) => n.getAttribute("data-ee-ui") === "1"))), JSON.stringify(v));
     let n = mock.log.length;
     await page.evaluate(() => { const p = document.querySelector("main.art-body #lore p.art-life"); p.textContent = p.textContent + " Zcx"; p.dispatchEvent(new Event("input", { bubbles: true })); });
     await page.click("#ee-save");
@@ -112,12 +112,12 @@ const view = () => ({
     const UP = path.join(OUT, "Vaerek, Zq Plate.png");
     fs.writeFileSync(UP, Buffer.from("89504e470d0a1a0a0000000d4948445200000002000000020802000000fdd49a730000001649444154789c63f8cfc0f09f81e1ff7f0606860c0c0c00271a04fd7c3d3f720000000049454e44ae426082", "hex"));
     if (!(await page.$("#ee-save"))) { await page.evaluate(() => window.EloraeEditor.tryEnterEdit()); await page.waitForSelector("#ee-save", { timeout: 15000 }); }
-    await page.click("#ee-arts-btn"); await page.waitForSelector("#ee-arts .ee-art-item");
-    const before = await page.$$eval("#ee-arts .ee-art-item", (x) => x.length);
-    await page.click("#ee-arts-add"); await page.waitForSelector("#ee-galm-file", { state: "attached", timeout: 10000 });
+    await page.click(".jr-apbtn"); await page.waitForSelector(".jr-ap.on .jr-ap-th[data-i]"); /* ar4: the Rise art panel */
+    const before = await page.$$eval(".jr-ap .jr-ap-th[data-i]", (x) => x.length);
+    await page.click(".jr-ap.on .jr-ap-add"); await page.waitForSelector("#ee-galm-file", { state: "attached", timeout: 10000 });
     await page.setInputFiles("#ee-galm-file", UP);
     if (await page.$("#ee-galm-upload")) await page.click("#ee-galm-upload");
-    await page.waitForFunction((b) => document.querySelectorAll("#ee-arts .ee-art-item").length === b + 1, before, { timeout: 20000 });
+    await page.waitForFunction((b) => document.querySelectorAll(".jr-ap .jr-ap-th[data-i]").length === b + 1 && document.querySelectorAll(".cx-plates .cx-plate").length === b + 1, before, { timeout: 20000 });
     n = mock.log.length;
     await page.click("#ee-save");
     await page.waitForTimeout(2500);

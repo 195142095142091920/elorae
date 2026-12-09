@@ -12,8 +12,11 @@
      it is read (chapter heading, paragraphs), the background caption is edited in place, and the chapter's
      backgrounds (the pictures in its text, in order) are managed from the art button next to the chapter pill:
      preview, add from the Gallery, reorder, remove, and the cycle interval (a class jr-cycle-N on the chapter
-     heading; none = 10s, 0 = off). Codex / Atlas pages (rise-page) still show their classic page in edit mode
-     (html.jr-classic). */
+     heading; none = 10s, 0 = off).
+   - jr11 (D, Dec 8 2026): Codex and Atlas region pages (rise-page) are edited in their Rise view too (no classic edit page
+     any more): the whole page stays one entry, its pictures are the backgrounds (art button beside the Codex section pill;
+     on Atlas, where there is no pill, the art button sits alone in its place), the cycle class goes on the page's first
+     picture, and a Codex section heading being edited shows in the pill as you type. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -43,6 +46,8 @@
   /* Codex pages (jr5): the left Contents rail becomes the same control as the Journal's chapter pill, with its arrows
      stepping through the page's sections. secs = the rail's entries that point at a heading in the page. */
   var TD = false, secs = [], secCur = -2, tocJump = "";
+  var headAt = new WeakMap(); /* jr11: a Codex section heading's words when edit mode started */
+  function hText(h) { return h.textContent.replace(/\s+/g, " ").trim(); }
   function tocName() {
     var h = document.querySelector("aside.toc .toc-list > h3");
     return (h && h.textContent.trim()) || document.title.replace(/\s+-\s+Elorae\s*$/i, "");
@@ -54,7 +59,11 @@
     Array.prototype.forEach.call(t.querySelectorAll(".toc-list a[href^='#']"), function (a) {
       var id = a.getAttribute("href").slice(1); try { id = decodeURIComponent(id); } catch (e) {}
       var h = document.getElementById(id);
-      if (h && main.contains(h)) secs.push({ id: id, label: a.textContent.replace(/\s+/g, " ").trim(), el: h, href: "#" + a.getAttribute("href").slice(1) });
+      if (!h || !main.contains(h)) return;
+      var label = a.textContent.replace(/\s+/g, " ").trim();
+      /* jr11: in edit mode a section heading that has been typed in shows its new words in the pill */
+      if (editing() && headAt.has(h) && headAt.get(h) !== hText(h)) label = hText(h);
+      secs.push({ id: id, label: label, el: h, href: "#" + a.getAttribute("href").slice(1) });
     });
     TD = secs.length > 0;
   }
@@ -65,8 +74,8 @@
     return n;
   }
   function editing() { return root.classList.contains("ee-editing"); }
-  /* Codex / Atlas: edit mode shows the classic page (Rise off). Journals stay in Rise while editing (jr10). */
-  function off() { return RP && editing(); }
+  /* jr11: no page type leaves the Rise view in edit mode any more (Codex / Atlas used to show their classic page) */
+  function off() { return false; }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; n.setAttribute("data-ee-ui", "1"); return n; }
   var ARROW_L = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>';
@@ -171,7 +180,7 @@
      link lands 24px below the pill's bottom edge instead of behind it. Read by --jr-sec-top in journal-rise.css. */
   var SEC_GAP = 24;
   function setSecTop() {
-    if (!TD || editing() || getComputedStyle(nav).display === "none") { root.style.removeProperty("--jr-sec-top"); return; }
+    if (!TD || getComputedStyle(nav).display === "none") { root.style.removeProperty("--jr-sec-top"); return; }
     root.style.setProperty("--jr-sec-top", Math.round(nav.getBoundingClientRect().bottom + SEC_GAP) + "px");
   }
   function setMast() {
@@ -179,6 +188,8 @@
     if (RP) { /* the Codex / Atlas chrome: nav, the section row, and on phones the Contents row */
       var sb = document.getElementById("section-bar"), tc = document.querySelector("aside.toc");
       [sb, phoneMQ.matches ? tc : null].forEach(function (n) { if (n && getComputedStyle(n).display !== "none") b = Math.max(b, Math.round(n.getBoundingClientRect().bottom)); });
+      /* jr11, edit mode: on a phone the Atlas region row wraps past its own box; the art button goes under its last line */
+      if (editing() && sb && getComputedStyle(sb).display !== "none") Array.prototype.forEach.call(sb.querySelectorAll("a"), function (x) { var q = x.getBoundingClientRect(); if (q.height) b = Math.max(b, Math.round(q.bottom)); });
       b = Math.min(b, 260);
     }
     root.style.setProperty("--jr-mast", b + "px");
@@ -553,7 +564,7 @@
   /* Codex: a pick from the list or an arrow is the section to show even where the page ends before it can reach the line */
   ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (t) { window.addEventListener(t, function () { tocJump = ""; }, { passive: true }); });
   document.addEventListener("click", function (e) {
-    if (!TD || editing()) return;
+    if (!TD) return;
     var a = e.target.closest && e.target.closest(".jr-nav a[href^='#']");
     if (!a) return;
     tocJump = a.getAttribute("href").slice(1); dd.open = false; queue();
@@ -706,8 +717,10 @@
   }
   function apRemove(i) {
     var a = apArts()[i]; if (!a) return;
+    var cyc = cycleSec(cur);
     unitOf(a).forEach(function (n) { n.remove(); });
     dirty(); edRescan();
+    if (cur && cycleSec(cur) !== cyc && (cur.head || cur.arts.length)) setCycle(cyc); /* jr11: the cycle setting stays when the picture holding it goes */
     showAt(Math.min(i, apArts().length - 1));
   }
   /* a new background goes in after the selected one (the first one in a chapter without any: right under its heading) */
@@ -716,7 +729,11 @@
     var fig = document.createElement("figure"); fig.innerHTML = imgHtml;
     if (a) { var u = unitOf(a), last = u[u.length - 1]; last.parentNode.insertBefore(fig, last.nextSibling); }
     else if (cur && cur.head) cur.head.parentNode.insertBefore(fig, cur.head.nextSibling);
-    else main.insertBefore(fig, main.firstChild);
+    else {
+      /* jr11, a Codex / Atlas page without pictures: under the section heading being read (or the page's first heading) */
+      var hd = TD && secs[secCur] ? secs[secCur].el : main.firstElementChild && /^H[1-6]$/.test(main.firstElementChild.tagName) ? main.firstElementChild : null;
+      if (hd && hd.parentNode === main) main.insertBefore(fig, hd.nextSibling); else main.insertBefore(fig, main.firstChild);
+    }
     dirty(); edRescan();
     var im = fig.querySelector("img"), at = -1;
     apArts().forEach(function (x, k) { if (x.el === fig) at = k; });
@@ -878,15 +895,19 @@
     if (cap.contentEditable !== "plaintext-only") cap.setAttribute("contenteditable", "true");
     cap.setAttribute("spellcheck", "true"); cap.setAttribute("aria-label", "Background caption"); cap.removeAttribute("aria-hidden");
     clearInterval(dockT); dockT = setInterval(dockSync, 400); dockSync();
+    headAt = new WeakMap(); secs.forEach(function (x) { headAt.set(x.el, hText(x.el)); });
+    setMast();
     edRescan(); apRender(); queue();
   }
   function exitEdit() {
     setAp(false);
     cap.removeAttribute("contenteditable"); cap.removeAttribute("spellcheck"); cap.removeAttribute("aria-label"); cap.setAttribute("aria-hidden", "true");
     clearInterval(dockT); dockT = 0; root.style.removeProperty("--jr-edock");
+    headAt = new WeakMap();
+    setMast();
   }
 
-  /* Edit mode: journals stay in Rise (jr10). Codex / Atlas: the classic page comes back (html.jr-classic); land on the section being read. */
+  /* Edit mode: every Rise page stays in Rise (jr10 journals, jr11 Codex / Atlas). */
   var wasEditing = editing();
   root.classList.toggle("jr-classic", off());
   new MutationObserver(function () {
@@ -894,26 +915,14 @@
     if (now === wasEditing) return;
     wasEditing = now;
     root.classList.toggle("jr-classic", off());
-    if (!RP) {
-      if (now) { enterEdit(); return; }
-      exitEdit();
-      var keepJ = cur && cur.slug, keepH = cur && cur.head;
-      if (!start()) return;
-      var chJ = null; if (keepH) chapters.forEach(function (c) { if (c.head === keepH) chJ = c; });
-      cur = chJ || bySlug[keepJ] || chapters[0];
-      render();
-      queue();
-      return;
-    }
-    if (now) {
-      dd.open = false; clearInterval(timer); timer = 0; setCapOpen(false);
-    } else {
-      var keep = cur && cur.slug;
-      if (!start()) return;
-      cur = bySlug[keep] || chapters[0];
-      render();
-      requestAnimationFrame(queue);
-    }
+    if (now) { enterEdit(); return; }
+    exitEdit();
+    var keepJ = cur && cur.slug, keepH = cur && cur.head;
+    if (!start()) return;
+    var chJ = null; if (keepH) chapters.forEach(function (c) { if (c.head === keepH) chJ = c; });
+    cur = chJ || bySlug[keepJ] || chapters[0];
+    render();
+    queue();
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 
   setMast();

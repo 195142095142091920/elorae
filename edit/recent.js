@@ -95,7 +95,7 @@
   function artSwapInit() {
     if (!document.querySelector(".art-swap-thumbs button")) { if (window.EloraeArtSwap) window.EloraeArtSwap.init(); return; }
     if (window.EloraeArtSwap) { window.EloraeArtSwap.init(); return; }
-    var v = (window.EloraeMedia && window.EloraeMedia.ART_SWAP_V) || "art10";
+    var v = (window.EloraeMedia && window.EloraeMedia.ART_SWAP_V) || "art11";
     var sc = document.createElement("script"); sc.src = "/art-swap.js?v=" + v; document.body.appendChild(sc);
   }
   function swapImages() {

@@ -55,11 +55,11 @@ async function run(browser, vpName, [key, path]) {
   else { await page.touchscreen.tap(cx, cy); await page.waitForTimeout(500); h = await info(); check(T("tapping the caption again closes it"), !h.fx && h.main > 0.95); await page.touchscreen.tap(cx, cy); await page.waitForTimeout(400);
     await page.touchscreen.tap(vp.width / 2, 120); await page.waitForTimeout(500); h = await info(); check(T("tapping elsewhere closes it"), !h.fx && !h.ctl.on);
     await page.touchscreen.tap(cx, cy); await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 1200)); await page.waitForTimeout(500); h = await info(); check(T("scrolling closes it"), !h.fx && !h.ctl.on); }
-  /* jr10: Codex / Atlas edit mode hides the Rise UI (classic page); journals stay in Rise, where the caption is edited in
-     place and the background control is off (the art panel replaces it) */
+  /* jr10/jr11: every Rise page stays in Rise in edit mode: the caption is edited in place and the background control is
+     off (the art panel replaces it) */
   const ed = await page.evaluate(async () => { document.documentElement.classList.add("ee-editing"); await new Promise((r) => setTimeout(r, 120)); const u = document.querySelector(".jr-capctl"), c = document.querySelector(".jr-cap"); const r = [getComputedStyle(u).display, getComputedStyle(c).display, u.getAttribute("data-ee-ui"), document.body.classList.contains("rise-page"), u.classList.contains("on"), getComputedStyle(u).pointerEvents]; document.documentElement.classList.remove("ee-editing"); await new Promise((r) => setTimeout(r, 120)); return r; });
-  if (ed[3]) check(T("edit mode hides the caption UI; marked data-ee-ui"), ed[0] === "none" && ed[1] === "none" && ed[2] === "1", ed.join(","));
-  else check(T("edit mode: caption stays (edited in place), background control off; data-ee-ui"), ed[0] === "none" && ed[1] !== "none" && ed[2] === "1" && !ed[4], ed.join(","));
+  /* jr11: Codex / Atlas are edited in Rise too, so every page type expects the same */
+  check(T("edit mode: caption stays (edited in place), background control off; data-ee-ui"), ed[0] === "none" && ed[1] !== "none" && ed[2] === "1" && !ed[4], ed.join(","));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
 }

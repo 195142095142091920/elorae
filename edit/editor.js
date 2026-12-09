@@ -2150,16 +2150,19 @@
      uploads. Players: their own pages, gallery pictures only (uploads go to assets/, Devin's). */
   function artsAllowed() { return !!(Media && Media.heroParts && heroSection() && titlesAllowed() && state.base && state.base.text); }
   function canUploadArt() { return !!(Media && P.canEdit(state.profile, Media.ASSET_DIR + "/x.webp") && P.canEdit(state.profile, Media.CATALOG)); }
-  function artSig(list, main) { return JSON.stringify([main, list.map(function (a) { return [a.src, a.alt, a.pending ? a.pending.key : ""]; })]); }
+  function artSig(list, main, cycle) { return JSON.stringify([main, list.map(function (a) { return [a.src, a.alt, a.pending ? a.pending.key : ""]; }), cycle == null ? null : cycle]); }
+  /* ar4 (D, Dec 8 2026): the hero's cycle interval is a class jr-cycle-N on section.art-hero (none = 10s, 0 = off), as on the journals */
+  function cycleOfCls(openRaw) { var c = (/\sclass\s*=\s*"([^"]*)"/i.exec(openRaw || "") || [])[1] || "", m = /(?:^|\s)jr-cycle-(\d{1,3})(?:\s|$)/.exec(c); return m ? Math.min(600, Number(m[1])) : 10; }
   function setupArts() {
     state.arts = null;
     if (!artsAllowed()) return;
     var parts = Media.heroParts(state.base.text);
     if (!parts) return;
     var list = parts.arts.map(function (a) { return { src: a.src, alt: a.alt, pos: a.pos, raw: a.raw, src0: a.src, alt0: a.alt, pending: null }; });
-    state.arts = { list: list, main: parts.main, shown: parts.main, sig0: artSig(list, parts.main), main0Key: list[parts.main] ? imgKey(list[parts.main].src) : null, open: false };
+    var cyc = cycleOfCls(parts.openRaw);
+    state.arts = { list: list, main: parts.main, shown: parts.main, cycle: cyc, sig0: artSig(list, parts.main, cyc), main0Key: list[parts.main] ? imgKey(list[parts.main].src) : null, open: false };
   }
-  function artsDirty() { var A = state.arts; return !!A && artSig(A.list, A.main) !== A.sig0; }
+  function artsDirty() { var A = state.arts; return !!A && artSig(A.list, A.main, A.cycle) !== A.sig0; }
   function artUrl(a) { return a.pending ? a.pending.url : a.src; }
   function closeArts() {
     var b = $("ee-arts"); if (b) b.remove();
@@ -2220,7 +2223,9 @@
     renderArts();
     state.dirty = state.dirty || artsDirty();
     if (msg) editBar(msg);
+    artsNotify();
   }
+  function artsNotify() { try { window.dispatchEvent(new CustomEvent("ee-arts-change")); } catch (x) {} }
   function previewArt(i) {
     var A = state.arts, a = A && A.list[i];
     if (!a) return;
@@ -2243,9 +2248,9 @@
     A.main = i; A.shown = i;
     artsChanged("Main art set");
   }
-  function artsRemove(i) {
+  function artsRemove(i, quiet) {
     var A = state.arts; if (!A || A.list.length < 2 || !A.list[i]) return;
-    if (!window.confirm("Remove \u201c" + (A.list[i].alt || "this art") + "\u201d from this page's arts? (The picture stays in the gallery.)")) return;
+    if (!quiet && !window.confirm("Remove \u201c" + (A.list[i].alt || "this art") + "\u201d from this page's arts? (The picture stays in the gallery.)")) return;
     var mainIt = A.list[A.main], shownIt = A.list[A.shown];
     A.list.splice(i, 1);
     A.main = A.list.indexOf(mainIt); if (A.main < 0) A.main = Math.min(i, A.list.length - 1);
@@ -2257,7 +2262,7 @@
     A.list.push(item);
     if (!A.list[A.main] || A.list.length === 1) A.main = 0;
     A.shown = A.list.length - 1;
-    A.open = true;
+    if (!state.artsQuiet) A.open = true; /* ar4: an add from the Rise art panel keeps the old strip closed */
     artsChanged("Added \u201c" + (item.alt || "art") + "\u201d");
   }
   function artsReplaceMain(item) {
@@ -3988,7 +3993,7 @@
     if (state.arts) state.arts.outMain = null;
     if (artsOn) {
       var A = state.arts, parts = Media.heroParts(base);
-      var set = { main: A.main, arts: A.list.map(function (a) {
+      var set = { main: A.main, cycle: A.cycle, arts: A.list.map(function (a) {
         return { src: a.src, alt: a.alt, pos: a.pos, raw: a.raw, changed: !!a.raw && a.src !== a.src0, altChanged: a.alt !== a.alt0 };
       }) };
       var hh = Media.heroArtsHtml(parts, set);
@@ -4539,5 +4544,25 @@
     });
   }
 
-  window.EloraeEditor = { gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
+  /* ar4: the article Rise art panel (article-rise.js) drives the hero art set through this; same rules as the Art strip */
+  var heroArts = {
+    ready: function () { return !!(state.editing && state.arts); },
+    list: function () { return state.arts ? state.arts.list.map(function (a) { return { src: a.src, alt: a.alt || "", url: artUrl(a), pending: !!a.pending }; }) : []; },
+    main: function () { return state.arts ? state.arts.main : -1; },
+    shown: function () { return state.arts ? state.arts.shown : -1; },
+    cycle: function () { return state.arts ? state.arts.cycle : 10; },
+    show: function (i) { var A = state.arts; if (!A || !A.list[i]) return; A.shown = i; previewArt(i); renderArts(); artsNotify(); },
+    move: function (i, j) { artsMove(i, j); },
+    remove: function (i) { artsRemove(i, true); },
+    setMain: function (i) { var A = state.arts; if (A && A.list[i] && i !== A.main) artsSetMain(i); },
+    add: function () { state.artsQuiet = true; artsAddDialog(); },
+    setAlt: function (i, alt) {
+      var A = state.arts, a = A && A.list[i]; if (!a) return;
+      a.alt = String(alt || "").replace(/\s+/g, " ").trim();
+      if (A.shown === i) { var h = heroImg(); if (h) h.setAttribute("alt", a.alt); if (state.hero) state.hero.alt = a.alt; }
+      state.dirty = state.dirty || artsDirty();
+    },
+    setCycle: function (n) { var A = state.arts; if (!A) return; A.cycle = Number(n); state.dirty = state.dirty || artsDirty(); artsNotify(); }
+  };
+  window.EloraeEditor = { heroArts: heroArts, gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
 })();

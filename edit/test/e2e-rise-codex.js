@@ -101,7 +101,7 @@ async function editor(browser, d) {
   await page.evaluate(() => window.EloraeEditor.tryEnterEdit());
   await page.waitForSelector("#ee-save", { timeout: 15000 }); await page.waitForTimeout(500);
   const s = await page.evaluate(() => ({ editing: document.documentElement.classList.contains("ee-editing"), figs: [...document.querySelectorAll("main.read figure")].filter((f) => getComputedStyle(f).display !== "none").length, total: document.querySelectorAll("main.read figure").length, hero: getComputedStyle(document.querySelector(".jr-hero")).display, stage: getComputedStyle(document.querySelector(".jr-stage")).display }));
-  check(T("edit mode shows the classic page: every figure inline, Rise UI hidden"), s.editing && s.figs === s.total && s.hero === "none" && s.stage === "none", JSON.stringify(s));
+  check(T("edit mode stays in the Rise view (jr11): figures out of the flow, Rise hero + stage shown"), s.editing && s.figs === 0 && s.hero !== "none" && s.stage !== "none", JSON.stringify(s));
   const orig = fs.readFileSync(ROOT + "/" + d.p + "/index.html", "utf8");
   await page.evaluate(() => {
     const p = [...document.querySelectorAll("main.read > p")].find((x) => x.textContent.trim().length > 60);

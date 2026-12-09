@@ -5,7 +5,11 @@
    View only: everything added here is a generated copy (.cx-gen) — the page source is never
    moved or changed. The originals are only hidden by CSS while html.cx-on is set; the moment
    edit mode starts (html.ee-editing) the copies are removed and the classic layout is back,
-   so the editor edits and saves the real sections exactly as before. Rebuilt on leaving edit. */
+   so the editor edits and saves the real sections exactly as before. Rebuilt on leaving edit.
+   cx6 (D, Dec 8 2026: edit in the Rise view): in edit mode the Art column stays (html.cx-edit), built from the art being
+   edited (EloraeEditor.heroArts: the art panel's adds, moves and removals show at once; tap = show it in the hero). It is
+   runtime only (data-ee-ui, not editable, never saved); the Particulars box is not built while editing, so the facts, quote
+   and Related list are edited where they are written. */
 (function () {
   "use strict";
   var body = document.body, root = document.documentElement;
@@ -49,19 +53,25 @@
     }, 350);
   }
 
-  function buildPlates(lore) {
-    var list = arts(); if (!list.length) return;
+  function buildPlates(lore, edit) {
+    var list = edit ? edit.list : arts(); if (!list.length) return;
     // cx3: a slim column inside the lore grid (left of the text on desktop; a compact row on phones).
     var sec = el("aside", "cx-plates cx-gen"); sec.setAttribute("aria-label", "Art");
+    if (edit) { sec.setAttribute("data-ee-ui", "1"); sec.setAttribute("contenteditable", "false"); }
     sec.appendChild(el("h3", null, "Art"));
     row = el("div", "cx-row"); row.tabIndex = 0;
-    var cur = (hero() || {}).getAttribute ? hero().getAttribute("src") : "";
+    var cur = edit ? (list[edit.shown] || {}).src : (hero() || {}).getAttribute ? hero().getAttribute("src") : "";
     list.forEach(function (a, i) {
       var f = el("figure", "cx-plate" + (a.src === cur ? " on" : "")); f.setAttribute("data-src", a.src);
       var pic = el("span", "cx-pic"); pic.style.backgroundImage = cssUrl(a.src); pic.setAttribute("role", "img"); pic.setAttribute("aria-label", caption(a.src, a.label));
       var cap = el("figcaption"); cap.appendChild(el("span", "cx-cap", caption(a.src, a.label))); cap.appendChild(el("span", "cx-no", "Art " + (ROM[i] || i + 1)));
       f.appendChild(pic); f.appendChild(cap);
-      f.addEventListener("click", function () { if (row.__moved) return; mark(a.src); fadeTo(a); f.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); });
+      f.addEventListener("click", function () {
+        if (row.__moved) return;
+        mark(a.src);
+        if (edit) { var H = heroArts(); if (H) H.show(i); return; }
+        fadeTo(a); f.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      });
       row.appendChild(f);
     });
     if (list.length === 1) sec.classList.add("cx-one");
@@ -116,11 +126,21 @@
 
   function teardown() {
     Array.prototype.forEach.call(document.querySelectorAll(".cx-gen"), function (n) { n.remove(); });
-    row = null; root.classList.remove("cx-on");
+    row = null; root.classList.remove("cx-on", "cx-edit");
+  }
+  function heroArts() { var E = window.EloraeEditor; return E && E.heroArts && E.heroArts.ready() ? E.heroArts : null; }
+  /* cx6: edit mode keeps the Art column, from the art set being edited */
+  function buildEdit() {
+    teardown();
+    var H = heroArts(), lore = document.getElementById("lore");
+    if (!editing() || !H || !lore) return;
+    var list = H.list().map(function (a) { return { src: a.url || a.src, label: a.alt, btn: null }; });
+    buildPlates(lore, { list: list, shown: H.shown() });
+    root.classList.add("cx-edit");
   }
   function build() {
     teardown();
-    if (editing()) return;
+    if (editing()) { var tries = 0; (function wait() { if (!editing()) return; if (heroArts()) { buildEdit(); return; } if (++tries < 40) setTimeout(wait, 50); })(); return; }
     var lore = document.getElementById("lore");
     if (!lore || !document.querySelector("main.art-body")) return;
     buildSide(lore); buildPlates(lore);
@@ -132,8 +152,9 @@
   var was = editing();
   new MutationObserver(function () {
     var now = editing(); if (now === was) return; was = now;
-    if (now) teardown(); else setTimeout(build, 60);
+    if (now) { teardown(); build(); } else { teardown(); setTimeout(build, 60); }
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("ee-arts-change", function () { if (editing()) buildEdit(); });
   // Runtime additions to Related (related-articles.js) and hero arrows/keys keep the copies in step.
   var rel = document.getElementById("related");
   if (rel) { var t = 0; new MutationObserver(function () { if (editing()) return; clearTimeout(t); t = setTimeout(build, 120); }).observe(rel, { childList: true, subtree: true }); }

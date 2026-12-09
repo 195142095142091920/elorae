@@ -240,7 +240,7 @@
      <div class="art-swap" role="group" aria-label="Arts"><div class="art-swap-thumbs"><button …
      data-src data-alt>thumb</button>…</div><div class="art-swap-nav">‹ ›</div></div></section>,
      plus <script src="/art-swap.js?v=…"></script> after </main>. One art = a plain hero. */
-  var ART_SWAP_V = "art10";
+  var ART_SWAP_V = "art11";
   var SWAP_NAV = '<div class="art-swap-nav"><button type="button" class="art-prev" aria-label="Previous art"><svg viewBox="0 0 8 14" aria-hidden="true"><polyline points="7,1 1,7 7,13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button><button type="button" class="art-next" aria-label="Next art"><svg viewBox="0 0 8 14" aria-hidden="true"><polyline points="1,1 7,7 1,13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button></div>';
   function decAttr(s) {
     return String(s == null ? "" : s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -325,6 +325,12 @@
     var cls0 = (/\sclass\s*=\s*"([^"]*)"/i.exec(parts.openRaw) || [])[1] || "";
     var hasSw = /(^|\s)has-swap(\s|$)/.test(cls0), noArt = /(^|\s)no-art(\s|$)/.test(cls0);
     var open = (hasSw === multi && !(noArt && m)) ? parts.openRaw : setClass(parts.openRaw, multi ? ["has-swap"] : [], m ? ["has-swap", "no-art"] : ["has-swap"]);
+    if (set.cycle != null) {
+      /* ar4: the cycle interval as class jr-cycle-N on the hero (none = 10s); the tag is only touched when it changes */
+      var cls1 = (/\sclass\s*=\s*"([^"]*)"/i.exec(open) || [])[1] || "", want = Number(set.cycle) === 10 ? "" : "jr-cycle-" + Number(set.cycle);
+      var had = (/(?:^|\s)(jr-cycle-\d+)(?:\s|$)/.exec(cls1) || [])[1] || "";
+      if (had !== want) open = setClass(open, want ? [want] : [], had ? [had] : []);
+    }
     var img = "";
     if (m) {
       var src = rootSrc(m.src).replace(/"/g, "%22");

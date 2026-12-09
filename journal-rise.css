@@ -136,8 +136,11 @@ html.jr:not(.jr-classic) body.journal-rise main.read p {
 
 /* jr3: Codex and Atlas article pages (body.rise-page): the same art stage + slideshow behind the page's own text; no chapter
    control or foot links; the page's own nav, section row and Contents stay as they are. */
-html.jr:not(.jr-classic):not(.jr-tdd) body.rise-page .jr-nav,
+html.jr:not(.jr-classic):not(.jr-tdd):not(.ee-editing) body.rise-page .jr-nav,
 html.jr:not(.jr-classic) body.rise-page .jr-foot { display: none !important; }
+/* jr11: editing an Atlas region page (no section pill): the art button stands alone where the pill would be */
+html.jr.ee-editing:not(.jr-tdd) body.rise-page .jr-nav > :not(.jr-apbtn) { display: none !important; }
+html.jr.ee-editing:not(.jr-tdd) body.rise-page .jr-apbtn { margin-left: 0; }
 html.jr:not(.jr-classic) body.rise-page main.read { padding-bottom: 96px !important; }
 html.jr:not(.jr-classic).jr-noart body.rise-page .jr-hero { height: 34vh; height: 34svh; padding-bottom: 28px; }
 html.jr:not(.jr-classic).jr-noart body.rise-page .jr-cue { display: none; }
@@ -151,7 +154,7 @@ html.jr:not(.jr-classic).jr-noart body.rise-page main.read { margin-top: 0 !impo
 
 /* jr5: Codex pages. The left Contents rail (and its phone Contents row and the sidebar glyph) give way to the same
    control as the Journal: ‹ [section ▾] ›, arrows step to the previous / next section; the art and text use the
-   full width, centred. In edit mode (html.jr-classic) the classic page with its rail comes back. */
+   full width, centred. jr11: edit mode keeps this view (the pill follows a section heading being typed in). */
 html.jr.jr-tdd:not(.jr-classic) body.rise-page aside.toc { display: none !important; }
 html.jr.jr-tdd:not(.jr-classic) .topbar .rail-toggle { display: none !important; }
 .jr-nav.jr-tdd .jr-dd > summary { max-width: min(54vw, 520px); }

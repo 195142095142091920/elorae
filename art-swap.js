@@ -1,4 +1,4 @@
-/* Article hero art carousel: arrows cycle the hero art; hovering reveals thumbnails.
+/* Article hero art carousel: arrows cycle the hero art; hovering reveals thumbnails. art11: interval from class jr-cycle-N.
    art9: any number of arts (the thumbnail row wraps when long), re-runnable
    (window.EloraeArtSwap.init() after the hero is rebuilt in place, e.g. by edit mode), and
    paused while the page is being edited. */
@@ -22,10 +22,17 @@
     hero.style.objectPosition = b.getAttribute("data-pos") || "";
     btns.forEach(function (o, n) { o.classList.toggle("on", n === cur); o.setAttribute("aria-pressed", n === cur ? "true" : "false"); });
   }
+  /* art11 (D, Dec 8 2026): the interval is set in edit mode (the art panel's Cycle) as class jr-cycle-N on the hero:
+     N seconds, 0 = off; none = 10s */
+  function interval() {
+    var box = document.querySelector("section.art-hero"), m = box && /(?:^|\s)jr-cycle-(\d{1,3})(?:\s|$)/.exec(box.className || "");
+    return m ? Math.min(600, Number(m[1])) * 1000 : AUTO_MS;
+  }
   function schedule() {
     clearTimeout(autoT); autoT = 0;
     if (btns.length < 2) return;
-    autoT = setTimeout(tick, AUTO_MS);
+    var ms = interval();
+    if (ms > 0) autoT = setTimeout(tick, ms);
   }
   function tick() {
     autoT = 0;
