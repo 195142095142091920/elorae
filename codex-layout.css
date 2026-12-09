@@ -75,7 +75,7 @@ body.article .art-body .cx-plate figcaption { display: block; padding: 6px 2px 1
 html.cx-on body.art-codex #lore > p.art-life:first-of-type::first-letter {
   float: left; font-size: 4.1em; line-height: .8; padding: .08em .12em 0 0; color: #cdb48a;
 }
-.cx-side { border: 1px solid rgba(243,238,230,.12); padding: 26px 24px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif; box-sizing: border-box; }
+.cx-side { border: 1px solid rgba(243,238,230,.12); background: rgba(6,6,6,.82); padding: 26px 24px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif; box-sizing: border-box; }
 body.article .art-body .cx-side h3, body.article .art-body .cx-links h4 { margin: 0 0 14px; font: 500 10.5px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #b7b0a4; text-align: center; }
 body.article .art-body .cx-links h4 { text-align: left; margin-bottom: 8px; }
 .cx-facts { list-style: none; margin: 0; padding: 0; }
