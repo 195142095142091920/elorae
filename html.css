@@ -5383,3 +5383,11 @@ body:not(.login-devin) #ee-edit,body:not(.login-devin) #ee-gallery,body:not(.log
   .mast .topbar .filters a + a::before,
   .mast .topbar .filters .seek-glyph::before { padding: 0 5px; }
 }
+
+/* ar1 (LIC-32 follow-up): phone tidy (<=800px only). On Atlas pages the region row Overview / Cosm / Essen Revir / Far Nybei /
+   Hesk / The Nexus wrapped onto a second line that sat over the art and text. It is now one line with slightly smaller text
+   and tighter spacing, all 6 links kept. Codex's section row already fits on one line and is not touched. */
+@media (max-width: 800px) {
+  #section-bar:has(> a[href^="/atlas/"]) { flex-wrap: nowrap; padding: 0 2px; gap: 0; }
+  #section-bar:has(> a[href^="/atlas/"]) > a { flex: 0 0 auto; white-space: nowrap; font-size: calc(1.3vw + 5.4px); letter-spacing: 0.03em; padding: 0 3px; }
+}
