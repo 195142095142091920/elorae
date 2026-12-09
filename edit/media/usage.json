@@ -896,13 +896,13 @@
   "/atlas/the-nexus/": {
    "t": "The Nexus",
    "u": {
-    "assets/spirits-are-released-from-ancient-imprisonment.jpg": [
-     "inline"
-    ],
     "assets/deepfolk-and-a-zozog-rider-overlook.jpg": [
      "inline"
     ],
     "assets/deep-below-the-silent-city-sits.jpg": [
+     "inline"
+    ],
+    "assets/spirits-are-released-from-ancient-imprisonment.jpg": [
      "inline"
     ]
    }
