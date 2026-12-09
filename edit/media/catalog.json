@@ -3887,6 +3887,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "cadarinost-falls-to-eig": {
+      "path": "assets/cadarinost-falls-to-eig.webp",
+      "title": "Cadarinost Falls to Eig",
+      "tags": [
+        "Cadarinost Falls to Eig"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-09T02:22:52.703Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
