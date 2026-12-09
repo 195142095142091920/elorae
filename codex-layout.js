@@ -52,14 +52,14 @@
   function buildPlates(lore) {
     var list = arts(); if (!list.length) return;
     // cx3: a slim column inside the lore grid (left of the text on desktop; a compact row on phones).
-    var sec = el("aside", "cx-plates cx-gen"); sec.setAttribute("aria-label", "Plates");
-    sec.appendChild(el("h3", null, "Plates"));
+    var sec = el("aside", "cx-plates cx-gen"); sec.setAttribute("aria-label", "Art");
+    sec.appendChild(el("h3", null, "Art"));
     row = el("div", "cx-row"); row.tabIndex = 0;
     var cur = (hero() || {}).getAttribute ? hero().getAttribute("src") : "";
     list.forEach(function (a, i) {
       var f = el("figure", "cx-plate" + (a.src === cur ? " on" : "")); f.setAttribute("data-src", a.src);
       var pic = el("span", "cx-pic"); pic.style.backgroundImage = cssUrl(a.src); pic.setAttribute("role", "img"); pic.setAttribute("aria-label", caption(a.src, a.label));
-      var cap = el("figcaption"); cap.appendChild(el("span", "cx-cap", caption(a.src, a.label))); cap.appendChild(el("span", "cx-no", "Plate " + (ROM[i] || i + 1)));
+      var cap = el("figcaption"); cap.appendChild(el("span", "cx-cap", caption(a.src, a.label))); cap.appendChild(el("span", "cx-no", "Art " + (ROM[i] || i + 1)));
       f.appendChild(pic); f.appendChild(cap);
       f.addEventListener("click", function () { if (row.__moved) return; mark(a.src); fadeTo(a); f.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); });
       row.appendChild(f);
