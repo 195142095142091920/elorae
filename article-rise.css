@@ -20,3 +20,18 @@ html:not(.ee-editing) body.article > section.art-hero:not(.no-art) ~ main.art-bo
   border-image: none; background: transparent;
   text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5);
 }
+
+/* ar3: an article's symbol picture sits beside its description (a figure whose picture is .art-symbol): picture left, text right on
+   desktop, stacked and centred on phones. Plain markup: <figure><img class="art-symbol"><figcaption>…</figcaption></figure>. */
+body.article .art-body figure:has(> img.art-symbol) { display: flex; align-items: center; gap: 2.2em; }
+body.article .art-body figure > img.art-symbol { width: 230px; max-width: 38%; flex: none; }
+body.article .art-body figure:has(> img.art-symbol) figcaption {
+  text-align: left; margin: 0; font: inherit; font-size: .88em; line-height: 1.7; color: #cfc6b8;
+}
+body.article .art-body .art-life + .art-quote { margin-top: 1.8em; }
+body.article .art-body ul.art-list { margin: 1.1em 0 0; padding-left: 1.3em; }
+body.article .art-body ul.art-list li + li { margin-top: .9em; }
+@media (max-width: 800px) {
+  body.article .art-body figure:has(> img.art-symbol) { flex-direction: column; gap: 1.2em; }
+  body.article .art-body figure > img.art-symbol { width: 200px; max-width: 70%; }
+}

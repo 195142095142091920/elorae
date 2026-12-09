@@ -42,8 +42,19 @@
   "/articles/arleth/": {
    "t": "Arleth",
    "u": {
+    "assets/arleth-banner.webp": [
+     "hero",
+     "art"
+    ],
     "assets/arleth.webp": [
+     "art",
      "hero"
+    ],
+    "assets/arleth-wreath.webp": [
+     "inline"
+    ],
+    "assets/arleth-depiction.webp": [
+     "inline"
     ]
    }
   },

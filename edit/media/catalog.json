@@ -3827,6 +3827,66 @@
         "jason"
       ],
       "everyone": true
+    },
+    "arleth-banner": {
+      "path": "assets/arleth-banner.webp",
+      "title": "Arleth banner",
+      "tags": [
+        "article"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-09T00:40:00.000Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
+    },
+    "arleth-wreath": {
+      "path": "assets/arleth-wreath.webp",
+      "title": "Wreath of Arleth",
+      "tags": [
+        "article"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-09T00:40:00.000Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
+    },
+    "arleth-depiction": {
+      "path": "assets/arleth-depiction.webp",
+      "title": "Arleth in humanoid form",
+      "tags": [
+        "article"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-09T00:40:00.000Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
