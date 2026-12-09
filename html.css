@@ -5366,3 +5366,20 @@ html body .art-index .toc-group a.toc-name { padding-left: calc(8px + .9em) !imp
 
 /* do1: Edit + Gallery are Devin-only */
 body:not(.login-devin) #ee-edit,body:not(.login-devin) #ee-gallery,body:not(.login-devin) #ee-dash{display:none!important}
+
+/* mt1: phone tidy (<=800px only). The section row (Atlas Codex Index Journal Play + search) filled the screen edge to edge
+   on 375-390px phones and squeezed the search glyph to ~8px; it now keeps a margin on both sides and the glyph keeps its size. */
+@media (max-width: 400px) {
+  .mast .topbar .filters a { font-size: calc((10px) * var(--fs,1.5094)); letter-spacing: 0.04em; }
+  .mast .topbar .filters a + a::before,
+  .mast .topbar .filters .seek-glyph::before { padding: 0 7px; }
+}
+@media (max-width: 800px) {
+  .mast .topbar .filters .seek-glyph { flex: 0 0 auto; }
+  .mast .topbar .filters .seek-glyph svg { flex: none; }
+}
+@media (max-width: 340px) {
+  .mast .topbar .filters a { font-size: calc((9px) * var(--fs,1.5094)); letter-spacing: 0.02em; }
+  .mast .topbar .filters a + a::before,
+  .mast .topbar .filters .seek-glyph::before { padding: 0 5px; }
+}

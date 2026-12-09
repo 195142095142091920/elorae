@@ -97,3 +97,9 @@ html.ee-editing body.article main.art-body { caret-color: #e6c98d; }
 }
 /* ar4: the hero stays pinned behind the text while editing too (the editor used to let it scroll away) */
 html.ee-editing body.article > section.art-hero:not(.no-art) { position: sticky !important; top: 0; }
+
+/* mt1: phone tidy (<=800px only). The title copy that travels into the text is laid out wider than a phone screen, which
+   made the whole article page ~80px wider than the screen (header nav shifted off-center, page zoomed out). Clip it sideways. */
+@media (max-width: 800px) {
+  body.article main.art-body { overflow-x: clip; }
+}

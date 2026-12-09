@@ -229,3 +229,12 @@ html.jr.ee-editing:not(.jr-classic) .jr-cap:focus { box-shadow: 0 1px 0 rgba(230
 /* the opening's title and "Scroll to read" sit above the edit bar */
 html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(--jr-edock, 0px)); }
 @media (max-width: 800px) { html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(40px + var(--jr-edock, 0px)); } }
+
+/* mt1: phone tidy (<=800px only). The caption sat over the scrolling text with only a soft radial shadow, so lines of the
+   text ran through it. A dark fade now sits behind it (under the caption, over the text): same caption, same place. */
+@media (max-width: 800px) {
+  .jr-cap::before { display: none; }
+  html.jr::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 112px; z-index: 13; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(to top, #060606 0%, #060606 56%, rgba(6,6,6,0) 100%); }
+  html.jr:has(.jr-cap[style*="0.92"])::after { opacity: 1; }
+}
