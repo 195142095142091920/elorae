@@ -3886,6 +3886,46 @@
         "jason"
       ],
       "everyone": true
+    },
+    "darcdressil-opens-the-breach": {
+      "path": "assets/darcdressil-opens-the-breach.webp",
+      "title": "Darcdressil Opens the Breach",
+      "tags": [
+        "Darcdressil Opens the Breach"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-10T15:10:52.791Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
+    },
+    "manos-return": {
+      "path": "assets/manos-return.webp",
+      "title": "Mano's Return",
+      "tags": [
+        "Mano's Return"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-10T15:10:52.792Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
