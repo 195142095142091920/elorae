@@ -891,7 +891,7 @@ html.ee-page-editing .ee-page figure img { cursor: pointer; }
 #ee-panel .ee-ne-l .ee-field { display: block; margin-top: 2px; text-transform: none; letter-spacing: .04em; }
 @media (max-width: 800px) {
   html.ee-has-newentry .jr-nav:not(.jr-tdd) .jr-dd > summary { max-width: calc(100vw - 140px); }
-  html.jr.ee-has-newentry.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 184px); }
+  html.jr.ee-has-newentry.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 202px); }
 }
 /* ne1: while editing the Journal, an empty paragraph (<p><br></p>, as in a new entry) shows as a line to type in; the Rise view trims a chapter's leading <br>. */
 html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read > p > br:only-child { display: inline !important; }
