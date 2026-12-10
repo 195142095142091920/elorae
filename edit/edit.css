@@ -879,3 +879,19 @@ html.ee-page-editing .ee-page figure img { cursor: pointer; }
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: calc((12px) * var(--ee-px, 1.2075)); letter-spacing: .04em; line-height: 1.4; }
 /* The save/success toast floats right over the style bar for ~3.5s; it must not swallow a press meant for a bar control. */
 #ee-toast { pointer-events: none; }
+
+/* ne1: New entry (Devin, Journal): the button beside the chapter pill (same look as the Rise art button) and the dialog's fields. */
+.ee-newbtn { position: relative; box-sizing: border-box; height: 34px; min-width: 34px; padding: 0 8px; margin-left: 4px; display: grid; place-items: center; border-radius: 17px; cursor: pointer; flex: none;
+  color: #d8d1c5; background: rgba(7,7,7,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(243,238,230,.14); font: inherit; }
+.ee-newbtn svg { width: 17px; height: 17px; }
+.ee-newbtn:hover, .ee-newbtn:focus-visible { color: #fff; border-color: rgba(230,201,141,.55); outline: none; }
+#ee-panel .ee-ne-row { display: flex; gap: 18px; }
+#ee-panel .ee-ne-row .ee-ne-l { flex: 1 1 0; min-width: 0; }
+#ee-panel .ee-ne-l { display: block; margin: 0 0 14px; font-size: calc((10px) * var(--fs,1.5094)); letter-spacing: .24em; text-transform: uppercase; color: #8f8a82; }
+#ee-panel .ee-ne-l .ee-field { display: block; margin-top: 2px; text-transform: none; letter-spacing: .04em; }
+@media (max-width: 800px) {
+  html.ee-has-newentry .jr-nav:not(.jr-tdd) .jr-dd > summary { max-width: calc(100vw - 140px); }
+  html.jr.ee-has-newentry.ee-editing:not(.jr-classic) .jr-nav .jr-dd > summary { max-width: calc(100vw - 184px); }
+}
+/* ne1: while editing the Journal, an empty paragraph (<p><br></p>, as in a new entry) shows as a line to type in; the Rise view trims a chapter's leading <br>. */
+html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read > p > br:only-child { display: inline !important; }
