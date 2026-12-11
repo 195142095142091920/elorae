@@ -382,7 +382,7 @@
         mainEl.classList.add("ee-editable", "ee-page");
         Array.prototype.forEach.call(mainEl.querySelectorAll(PAGE_LOCK_SEL), function (n, i) {
           var sn = PS.map.get(n);
-          PS.lockHTML[i] = sn ? PS.text.slice(sn.start, sn.end) : cleanRuntime(n.cloneNode(true), "raw").outerHTML;
+          PS.lockHTML[i] = sn ? PS.text.slice(sn.start, sn.end) : cleanRuntime(inertClone(n), "raw").outerHTML;
           n.setAttribute("contenteditable", "false");
           n.classList.add("ee-locked");
           n.setAttribute("data-ee-lock", String(i));
@@ -2499,14 +2499,16 @@
     (prep.used || []).forEach(function (u) {
       if (u.hero) { state.hero.src = u.rel; return; }
       if (u.art) { back.push([null, u.art, u.art.pending]); u.art.src = u.rel; u.art.pending = null; return; }
-      back.push([u.img, u.img.getAttribute("src"), u.img.getAttribute("data-ee-pending")]);
-      u.img.setAttribute("src", u.rel);
+      back.push([u.img, u.img.getAttribute("data-eimg-orig"), u.img.getAttribute("data-ee-pending")]);
+      /* jr13: the live <img> keeps showing its preview; the saved copy takes the real path from data-eimg-orig */
+      u.img.setAttribute("data-eimg-orig", u.rel);
       u.img.removeAttribute("data-ee-pending");
     });
     return function () {
       back.forEach(function (b) {
         if (!b[0]) { b[1].pending = b[2]; b[1].src = null; return; }
-        b[0].setAttribute("src", b[1]); b[0].setAttribute("data-ee-pending", b[2]);
+        if (b[1] == null) b[0].removeAttribute("data-eimg-orig"); else b[0].setAttribute("data-eimg-orig", b[1]);
+        b[0].setAttribute("data-ee-pending", b[2]);
       });
     };
   }
@@ -3334,8 +3336,13 @@
   /* ---------------- Full-page serialize ---------------- */
   var PAGE_BLOCK = { p: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, section: 1, header: 1, blockquote: 1, ul: 1, ol: 1, li: 1, dl: 1, dt: 1, dd: 1, figure: 1, figcaption: 1, hr: 1, div: 1, br: 1, img: 1 };
   var PAGE_INLINE = { a: 1, em: 1, strong: 1, i: 1, b: 1, u: 1, s: 1, sub: 1, sup: 1, small: 1, span: 1, code: 1, cite: 1, q: 1, abbr: 1 };
+  /* jr13: detached copies for saving are built in an inert document: an <img> made in the page's own document starts
+     loading its src even when detached, and asking for a just-uploaded /assets/ file before the deploy is live gets a
+     404 that Cloudflare and the browser keep for hours (broken pictures after the deploy). */
+  var INERT = document.implementation.createHTMLDocument("");
+  function inertClone(n) { return INERT.importNode(n, true); }
   function sanitizePageHtml(root) {
-    var out = document.createElement("div");
+    var out = INERT.createElement("div");
     function copyAttrs(from, to, tag) {
       var c = from.getAttribute("class");
       if (c && /^[\w\- ]+$/.test(c)) to.setAttribute("class", c);
@@ -3360,25 +3367,25 @@
     }
     function walk(src, dst) {
       Array.prototype.forEach.call(src.childNodes, function (ch) {
-        if (ch.nodeType === 3) { dst.appendChild(document.createTextNode(ch.nodeValue)); return; }
+        if (ch.nodeType === 3) { dst.appendChild(INERT.createTextNode(ch.nodeValue)); return; }
         if (ch.nodeType !== 1) return;
         var tag = ch.tagName.toLowerCase();
         if (ch.getAttribute && ch.getAttribute("data-ee-lock-ph") != null) {
-          var ph = document.createElement("div");
+          var ph = INERT.createElement("div");
           ph.setAttribute("data-ee-lock-ph", ch.getAttribute("data-ee-lock-ph"));
           dst.appendChild(ph);
           return;
         }
         if (DROP[tag]) return;
-        if (tag === "br") { dst.appendChild(document.createElement("br")); return; }
+        if (tag === "br") { dst.appendChild(INERT.createElement("br")); return; }
         if (tag === "img") {
-          var im = document.createElement("img");
+          var im = INERT.createElement("img");
           if (!copyAttrs(ch, im, "img")) return;
           dst.appendChild(im);
           return;
         }
         if (PAGE_INLINE[tag]) {
-          var n = document.createElement(tag);
+          var n = INERT.createElement(tag);
           copyAttrs(ch, n, tag);
           walk(ch, n);
           dst.appendChild(n);
@@ -3386,7 +3393,7 @@
         }
         if (tag === "figcaption" && !norm(ch.textContent)) return; // ic1: empty captions are never saved
         if (PAGE_BLOCK[tag]) {
-          var b = document.createElement(tag === "div" ? "p" : tag);
+          var b = INERT.createElement(tag === "div" ? "p" : tag);
           if (tag !== "div") copyAttrs(ch, b, tag);
           else {
             var dc = ch.getAttribute("class");
@@ -3469,6 +3476,7 @@
       if (n.tagName === "IMG") {
         var k = imgKey(n.getAttribute("data-eimg-orig") || n.getAttribute("src"));
         if (mode === "canon") { n.setAttribute("src", k); n.removeAttribute("srcset"); n.removeAttribute("sizes"); }
+        else if (/^blob:/i.test(n.getAttribute("src") || "") && !n.getAttribute("data-ee-pending") && n.getAttribute("data-eimg-orig")) { n.setAttribute("src", n.getAttribute("data-eimg-orig")); n.removeAttribute("srcset"); n.removeAttribute("sizes"); }
         else if (n.getAttribute("data-ee-raw") && n.getAttribute("data-eimg-orig")) { n.setAttribute("src", n.getAttribute("data-eimg-orig")); n.removeAttribute("srcset"); n.removeAttribute("sizes"); }
         else {
           var sa = pageSrc().imgs[k];
@@ -3493,8 +3501,8 @@
   }
   function canonOf(n) {
     if (n.matches(PAGE_LOCK_SEL)) return { all: "LOCK", inner: "LOCK", cls: "" };
-    var c = cleanRuntime(n.cloneNode(true), "canon");
-    var w = document.createElement("div"); w.appendChild(c);
+    var c = cleanRuntime(inertClone(n), "canon");
+    var w = INERT.createElement("div"); w.appendChild(c);
     return {
       all: sanitizePageHtml(w).replace(/\s+/g, " "),
       inner: sanitizePageHtml(c).replace(/\s+/g, " "),
@@ -3567,8 +3575,8 @@
     return html.replace(/<div[^>]*data-ee-lock-ph="(\d+)"[^>]*>\s*<\/div>/gi, function (_, i) { return P0.lockHTML[Number(i)] || ""; });
   }
   function emitNew(n) {
-    var w = document.createElement("div");
-    w.appendChild(cleanRuntime(n.cloneNode(true), "emit"));
+    var w = INERT.createElement("div");
+    w.appendChild(cleanRuntime(inertClone(n), "emit"));
     // A block split by Enter starts with Chrome's &nbsp; (kept visible while editing); drop it.
     return fillLocks(sanitizePageHtml(w)).replace(/^(<(?:p|li|h[1-6])\b[^>]*>)(?:&nbsp;)+/, "$1").replace(/(?:&nbsp;)+(<\/(?:p|li|h[1-6])>)$/, "$1");
   }
@@ -3584,7 +3592,7 @@
     });
   }
   function emitInnerOf(n, rawInner) {
-    var c = cleanRuntime(n.cloneNode(true), "emit");
+    var c = cleanRuntime(inertClone(n), "emit");
     flattenBlocks(c);
     var html = fillLocks(sanitizePageHtml(c));
     if (!/&nbsp;|&#160;|&#xa0;/i.test(rawInner)) html = html.replace(/&nbsp;/g, " ");

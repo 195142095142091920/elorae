@@ -205,8 +205,17 @@
   var front = 0, want = null;
   function srcOf(a) {
     var im = a.img, s = im.getAttribute("data-eimg-orig") || im.getAttribute("src") || "";
+    /* jr13: a picture just uploaded (blob:) is shown from that copy until the page reloads; asking for its /assets/ path
+       before the deploy is live gets a 404 that Cloudflare and the browser keep for hours (broken thumbnails, black background) */
+    if (/^blob:/i.test(im.getAttribute("src") || "")) return im.getAttribute("src");
     if (im.getAttribute("data-ee-raw") || im.getAttribute("data-eimg-fell")) return im.currentSrc || im.src;
     return window.eloraeImg ? window.eloraeImg.orig(s) : s;
+  }
+  /* jr13: the original /assets/ file with a one-off query, so a 404 cached while a deploy was pending can't stick */
+  function bust(src) {
+    var o = window.eloraeImg ? window.eloraeImg.orig(src || "") : src || "";
+    if (!/^\/assets\/[^?#]+$/.test(o) && !/^https?:\/\/(www\.)?elorae\.world\/assets\/[^?#]+$/.test(o)) return "";
+    return o + "?r=" + Date.now().toString(36);
   }
   function showArt(a, fast) {
     var src = a ? srcOf(a) : "";
@@ -225,11 +234,15 @@
     }
     next.onload = show;
     next.onerror = function () {
-      /* resized or /assets/ copy not live yet: use what the page itself shows */
+      /* resized or /assets/ copy not live yet: use what the page itself shows, then once past a cached 404 (jr13) */
       var alt = a.img.currentSrc || a.img.src;
-      next.onerror = null;
-      if (alt && next.src !== alt) { next.removeAttribute("srcset"); next.removeAttribute("sizes"); next.src = alt; } else show();
+      next.removeAttribute("srcset"); next.removeAttribute("sizes");
+      if (alt && next.src !== alt && !next.getAttribute("data-jr-alt")) { next.setAttribute("data-jr-alt", "1"); next.src = alt; return; }
+      var fresh = bust(src);
+      if (fresh && !next.getAttribute("data-jr-bust")) { next.setAttribute("data-jr-bust", "1"); next.src = fresh; return; }
+      next.onerror = null; show();
     };
+    next.removeAttribute("data-jr-alt"); next.removeAttribute("data-jr-bust");
     next.setAttribute("data-jr-src", src);
     if (window.eloraeImg && /^\/|^https?:\/\/(www\.)?elorae\.world\//.test(src)) window.eloraeImg.set(next, src, BG);
     else { next.removeAttribute("srcset"); next.removeAttribute("sizes"); next.src = src; }
@@ -416,7 +429,7 @@
   function arm() {
     clearInterval(timer); timer = 0;
     if (slides.length > 1 && cycleOf(cur) > 0) timer = setInterval(function () {
-      if (document.hidden || off() || reduced.matches || capOpen || apOpen) return;
+      if (document.hidden || off() || reduced.matches || capOpen || apOpen || capEl) return;
       setSlide((slide + 1) % slides.length);
     }, cycleOf(cur));
   }
@@ -623,6 +636,7 @@
   nav.appendChild(apBtn);
   var ap = el("div", "jr-ui jr-ed jr-ap"); ap.setAttribute("role", "dialog"); ap.setAttribute("aria-label", "Backgrounds");
   ap.innerHTML = '<div class="jr-ap-strip" role="list"></div>' +
+    '<input type="text" class="jr-ap-cap" maxlength="400" spellcheck="true" autocomplete="off" aria-label="Caption" placeholder="Caption">' +
     '<div class="jr-ap-row">' +
     '<button type="button" class="jr-ap-b" data-ap="left" aria-label="Move earlier in the cycle" title="Move earlier">' + ARROW_L + '</button>' +
     '<button type="button" class="jr-ap-b" data-ap="right" aria-label="Move later in the cycle" title="Move later">' + ARROW_R + '</button>' +
@@ -631,7 +645,7 @@
     '<label class="jr-ap-cyc" title="Cycle"><span>Cycle</span><select aria-label="Cycle interval">' + CYCLES.map(function (n) { return '<option value="' + n + '">' + (n ? n + "s" : "Off") + "</option>"; }).join("") + '</select></label>' +
     '</div>';
   body.appendChild(ap);
-  var apStrip = ap.querySelector(".jr-ap-strip"), apSel = ap.querySelector("select");
+  var apStrip = ap.querySelector(".jr-ap-strip"), apSel = ap.querySelector("select"), apCap = ap.querySelector(".jr-ap-cap");
   var apOpen = false, apCur = 0, apDrag = -1;
   function apArts() { return cur ? cur.arts : []; }
   function thumbSrc(a) {
@@ -648,6 +662,8 @@
     ap.querySelector('[data-ap="left"]').disabled = !n || apCur === 0;
     ap.querySelector('[data-ap="right"]').disabled = !n || apCur >= n - 1;
     ap.querySelector('[data-ap="del"]').disabled = !n || !!(list[apCur] && list[apCur].keep); /* jr12: the Overview's map is the page's content, not just a background */
+    apCap.disabled = !n;
+    if (document.activeElement !== apCap) apCap.value = list[apCur] ? list[apCur].cap || "" : "";
   }
   function apRender() {
     if (!editing() || off()) return;
@@ -662,7 +678,8 @@
         var b = el("button", "jr-ap-th"); b.type = "button"; b.draggable = true; b.setAttribute("role", "listitem"); b.setAttribute("data-i", String(i));
         b.setAttribute("aria-label", "Background " + (i + 1) + " of " + n + (a.cap ? ": " + a.cap : "")); b.title = a.cap || "";
         var im = document.createElement("img"); im.alt = ""; im.draggable = false; im.decoding = "async";
-        im.onerror = function () { im.onerror = null; im.src = a.img.currentSrc || a.img.src; };
+        var tries = [a.img.currentSrc || a.img.src, bust(srcOf(a))];
+        im.onerror = function () { var t; while (tries.length && (!(t = tries.shift()) || t === im.src)); if (t && t !== im.src) im.src = t; else im.onerror = null; };
         im.src = thumbSrc(a);
         var num = document.createElement("span"); num.className = "jr-ap-num"; num.textContent = String(i + 1);
         b.appendChild(im); b.appendChild(num);
@@ -819,12 +836,34 @@
     if (!make) return null;
     var p = document.createElement("p"); p.className = "ee-caption"; a.el.parentNode.insertBefore(p, a.el.nextSibling); return p;
   }
-  cap.addEventListener("input", function () {
-    if (!editing() || off()) return;
-    var a = slides[slide]; if (!a) return;
-    var t = cap.textContent.replace(/[\r\n]+/g, " ");
+  /* jr13: a caption being typed belongs to the picture it started on (found again by its element after a re-read);
+     before, the 10s cycle could step on mid-word and the rest of the typing landed in the next picture's caption */
+  var capEl = null;
+  function capArt() {
+    if (!capEl) return null;
+    var list = apArts();
+    for (var i = 0; i < list.length; i++) if (list[i].el === capEl) return list[i];
+    return null;
+  }
+  function capBegin(a) { capEl = a ? a.el : null; }
+  function capWrite(t) {
+    var a = capArt(); if (!a) return;
+    t = t.replace(/[\r\n]+/g, " ");
     var h = capHost(a, !!t.trim());
     if (h && h.textContent !== t) { h.textContent = t; dirty(); }
+    if (slides[slide] && slides[slide].el === a.el && document.activeElement !== cap) { cap.textContent = t; queue(); }
+  }
+  function capEnd() {
+    var a = capArt(), h = capHost(a, false);
+    capEl = null;
+    if (h && !h.textContent.trim()) { h.remove(); dirty(); }
+    queue(); arm();
+  }
+  cap.addEventListener("focus", function () { if (editing() && !off()) capBegin(slides[slide]); });
+  cap.addEventListener("input", function () {
+    if (!editing() || off()) return;
+    if (!capEl) capBegin(slides[slide]);
+    capWrite(cap.textContent);
   });
   cap.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); cap.blur(); } });
   cap.addEventListener("paste", function (e) {
@@ -834,11 +873,20 @@
     document.execCommand("insertText", false, t);
   });
   cap.addEventListener("blur", function () {
-    if (!editing() || off()) return;
-    var a = slides[slide], h = capHost(a, false);
-    if (h && !h.textContent.trim()) { h.remove(); dirty(); }
-    queue();
+    if (!editing() || off()) { capEl = null; return; }
+    capEnd();
   });
+  /* the caption field in the backgrounds panel: the selected picture's caption, shown live behind the panel */
+  apCap.addEventListener("focus", function () {
+    if (!editing() || off()) return;
+    var a = apArts()[apCur]; if (!a) return;
+    var k = slides.map(srcOf).indexOf(srcOf(a));
+    if (k >= 0 && k !== slide) { held = -1; setSlide(k, true); }
+    capBegin(a);
+  });
+  apCap.addEventListener("input", function () { if (editing() && !off()) { if (!capEl) capBegin(apArts()[apCur]); capWrite(apCap.value); } });
+  apCap.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apCap.blur(); } else if (e.key === "Escape") { e.stopPropagation(); apCap.blur(); } });
+  apCap.addEventListener("blur", function () { if (editing() && !off()) { capEnd(); apSync(); } else capEl = null; });
   /* Select all inside the column picks the chapter on screen, never the hidden ones */
   document.addEventListener("keydown", function (e) {
     if (!editing() || off() || !cur) return;

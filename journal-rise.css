@@ -203,6 +203,10 @@ html.jr.ee-editing:not(.jr-classic) .jr-cap:focus { box-shadow: 0 1px 0 rgba(230
 .jr-ap-add { display: grid; place-items: center; background: rgba(243,238,230,.03); border-style: dashed; }
 .jr-ap-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .jr-ap-add:hover, .jr-ap-add:focus-visible { color: #fff; border-color: rgba(230,201,141,.6); }
+.jr-ap-cap { display: block; box-sizing: border-box; width: 100%; min-width: min(300px, calc(92vw - 24px)); margin: 6px 0 0; padding: 7px 3px; background: none; border: 0; border-bottom: 1px solid rgba(243,238,230,.16); border-radius: 0; color: #f3eee6; font: inherit; font-size: 14px; line-height: 1.4; outline: none; }
+.jr-ap-cap::placeholder { color: rgba(216,209,197,.45); }
+.jr-ap-cap:focus { border-bottom-color: rgba(230,201,141,.6); }
+.jr-ap-cap:disabled { display: none; }
 .jr-ap-row { display: flex; align-items: center; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(243,238,230,.08); }
 .jr-ap-b { box-sizing: border-box; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: none; border: 0; color: inherit; cursor: pointer; }
 .jr-ap-b svg { width: 8px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -238,3 +242,4 @@ html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(-
     background: linear-gradient(to top, #060606 0%, #060606 56%, rgba(6,6,6,0) 100%); }
   html.jr:has(.jr-cap[style*="0.92"])::after { opacity: 1; }
 }
+@media (max-width: 800px) { .jr-ap-cap { font-size: 16px; } }
