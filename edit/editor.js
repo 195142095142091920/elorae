@@ -2069,6 +2069,10 @@
       if (isEditorChrome(im)) return;
       if (im.getAttribute("data-ee-pending")) return;
       var src = String(im.getAttribute("src") || "").trim();
+      /* sw1: a picture uploaded by an earlier save in this visit shows from memory (blob:) until the
+         deploy is live; its real /assets/ path is in data-eimg-orig. safeSrc refuses blob:, so it used
+         to count as broken and a second Save offered to remove it (the picture dropped). */
+      if (/^blob:/i.test(src) && isLocalAssetSrc(im.getAttribute("data-eimg-orig") || "")) return;
       if (!src || safeSrc(src) == null) { dead.push(im); return; }
       if (/^(blob:|data:)/i.test(src)) return;
       if (im.complete && im.naturalWidth === 0 && !isLocalAssetSrc(im.getAttribute("data-eimg-orig") || src)) dead.push(im);

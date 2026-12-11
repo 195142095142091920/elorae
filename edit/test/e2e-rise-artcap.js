@@ -62,7 +62,7 @@ async function run(browser, vpName) {
   const T = (s) => `[${vpName}] ${s}`;
   const mock = mkMock(), net = { asked: [], deployed: false };
   const ctx = await ctxFor(browser, VPS[vpName], mock, net);
-  const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); if (process.env.DBG) page.on("console", (m) => { if (/^IH /.test(m.text())) console.log(net.step, m.text().replace(/http:\/\/127[^ ]*\/edit\//g, "")); }); page.on("dialog", (d) => d.accept().catch(() => {}));
+  const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(e.message)); if (process.env.DBG) page.on("console", (m) => { if (/^IH /.test(m.text())) console.log(net.step, m.text().replace(/http:\/\/127[^ ]*\/edit\//g, "")); }); page.on("dialog", (d) => { net.dialogs = (net.dialogs || []).concat(d.message()); d.accept().catch(() => {}); });
   await page.goto(BASE + "journal/", { waitUntil: "domcontentloaded" }); await page.waitForTimeout(800);
   const orig = String(mock.file("journal/index.html"));
   await enter(page);
@@ -121,6 +121,8 @@ async function run(browser, vpName) {
   const saved2 = String(mock.file("journal/index.html")), seg2 = breach(saved2);
   if (process.env.DBG) console.log("LOG", JSON.stringify(mock.log.filter((e) => e.method !== "GET").map((e) => e.method + " " + e.path.replace(/^.*\/repos\/[^/]+\/[^/]+/, "") + " " + JSON.stringify(e.committed || "").slice(0, 200))));
   check(T("second save before deploy: twins equal, no blob:, caption saved"), saved2 === String(mock.file("journal.html")) && !/blob:/.test(saved2) && seg2.indexOf("winter of Nathalor. Snow falls.</figcaption>") > 0, seg2.slice(0, 300));
+  check(T("second save before deploy asks nothing (no 'failed to load' prompt)"), !(net.dialogs || []).length, (net.dialogs || []).join(" | "));
+  check(T("second save before deploy keeps the picture uploaded in the first save (both twins)"), new RegExp('src="/assets/' + NEW + '\\.webp"').test(seg2) && seg2.indexOf("<figcaption>A new picture.</figcaption>") > 0 && new RegExp('src="/assets/' + NEW + '\\.webp"').test(breach(String(mock.file("journal.html")))), seg2.slice(0, 900));
   check(T("no page errors"), errs.length === 0, errs.join(" | "));
   await ctx.close();
   /* later visit after the deploy, plain URL still a cached 404: the picture heals with a fresh request */

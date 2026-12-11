@@ -164,10 +164,10 @@ async function codex(browser) {
   await page.keyboard.type(" Codex edit test.");
   await page.click(".jr-apbtn"); await page.waitForTimeout(300);
   let th = await thumbs(page);
-  check(T("panel lists the 4 pictures"), th.length === 4 && /king-of-pyne/.test(th[0]) && /shadow-knight/.test(th[1]), th.join(","));
-  await page.dragAndDrop('.jr-ap-th[data-i="1"]', '.jr-ap-th[data-i="0"]'); await page.waitForTimeout(400);
+  check(T("panel lists the 4 pictures in page order"), th.length === 4 && /enveloped-in-raw/.test(th[0]) && /king-of-pyne/.test(th[1]) && /shadow-knight/.test(th[2]), th.join(","));
+  await page.dragAndDrop('.jr-ap-th[data-i="2"]', '.jr-ap-th[data-i="0"]'); await page.waitForTimeout(400);
   const th2 = await thumbs(page);
-  check(T("drag: shadow knight before the king"), /shadow-knight/.test(th2[0]) && /king-of-pyne/.test(th2[1]) && th2.length === 4, th2.join(","));
+  check(T("drag: shadow knight to the front"), /shadow-knight/.test(th2[0]) && /enveloped-in-raw/.test(th2[1]) && /king-of-pyne/.test(th2[2]) && th2.length === 4, th2.join(","));
   await page.click('.jr-ap-th[data-i="3"]'); await page.waitForTimeout(200);
   const gone = th2[3];
   await page.click('.jr-ap [data-ap="del"]'); await page.waitForTimeout(300);

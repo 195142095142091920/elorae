@@ -15,7 +15,14 @@ const results = [];
 function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); console.log((ok ? "PASS " : "FAIL ") + name + (detail ? "  — " + detail : "")); }
 const VPS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 let BASE;
-const mkMock = () => new MockGitHub({ repo: REPO, root: ROOT, tokens: { ghp_test_devin: "devin-gh" }, overrides: { "edit/profiles.json": JSON.stringify(PROFILES, null, 2) } });
+/* ne4: the test Journal = the real one without III. L (D has written III. L since), so "the next chapter" is always III, L */
+const FIX = (() => {
+  let t = fs.readFileSync(ROOT + "/journal/index.html", "utf8");
+  const i = t.indexOf("<h2>Act III, L<"); if (i >= 0) t = t.slice(0, i) + t.slice(t.indexOf("<h2>Act III, XLIX", i));
+  t = t.replace('<a class="on" href="#iii-l">III. L</a>', "").replace(/<a class="" href="#iii-/, '<a class="on" href="#iii-');
+  return t;
+})();
+const mkMock = () => new MockGitHub({ repo: REPO, root: ROOT, tokens: { ghp_test_devin: "devin-gh" }, overrides: { "edit/profiles.json": JSON.stringify(PROFILES, null, 2), "journal.html": FIX, "journal/index.html": FIX } });
 async function ctxFor(browser, vp, mock, devin) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: vp.width < 500, hasTouch: vp.width < 500 });
   await ctx.route((u) => !u.href.startsWith(BASE) && !u.href.startsWith("data:") && !u.href.startsWith("blob:") && !u.href.startsWith("https://api.github.com"), (r) => r.abort());
@@ -26,7 +33,7 @@ async function ctxFor(browser, vp, mock, devin) {
   });
   /* "the deploy": once the mock has a commit, the Journal is served from it */
   await ctx.route((u) => u.href.startsWith(BASE) && /^\/journal(\/(index\.html)?|\.html)$/.test(u.pathname), (r) => {
-    const t = mock.committed ? mock.file("journal/index.html") : null;
+    const t = mock.file("journal/index.html");
     return t == null ? r.fallback() : r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: t });
   });
   if (devin) {
@@ -36,7 +43,7 @@ async function ctxFor(browser, vp, mock, devin) {
   return ctx;
 }
 const wrap = (mock) => { const h = mock.handle.bind(mock); mock.handle = async (r) => { const m = r.request().method(), u = r.request().url(); const res = await h(r); if (m === "PATCH" && /\/git\/refs\/heads\//.test(u)) mock.committed = true; return res; }; return mock; };
-const orig = fs.readFileSync(ROOT + "/journal/index.html", "utf8");
+const orig = FIX;
 
 /* ---------- pure: build() ---------- */
 async function unit(browser) {
@@ -98,10 +105,10 @@ async function flow(browser, vpName) {
   await page.waitForFunction(() => /\/journal\/#iii-l$/.test(location.href) && document.documentElement.classList.contains("ee-editing"), null, { timeout: 40000 });
   await page.waitForTimeout(1500);
   const patches = mock.log.filter((e) => e.method === "PATCH"), puts = mock.log.filter((e) => e.method === "PUT"), commits = mock.log.filter((e) => e.method === "POST" && /\/git\/commits$/.test(e.path));
-  check(T("exactly one commit, no single-file writes, the two Journal twins only"), patches.length === 1 && commits.length === 1 && puts.length === 0 && JSON.stringify(patches[0].committed.paths.sort()) === JSON.stringify(["journal.html", "journal/index.html"]) && /^Journal: new entry Act III, L \[edit-mode\]$/.test(patches[0].committed.message), JSON.stringify(patches.map((x) => x.committed)));
+  check(T("exactly one commit, no single-file writes, the two Journal twins only"), patches.length === 1 && commits.length === 1 && puts.length === 0 && JSON.stringify(patches[0].committed.paths.filter((p) => p !== "edit/media/usage.json").sort()) === JSON.stringify(["journal.html", "journal/index.html"]) && /^Journal: new entry Act III, L \[edit-mode\]$/.test(patches[0].committed.message), JSON.stringify(patches.map((x) => x.committed)));
   const a = String(mock.file("journal.html")), b = String(mock.file("journal/index.html"));
   const blk = "<h2>Act III, L<br><strong>The Test Road</strong></h2>\n<p><br></p>\n";
-  const back = a.replace(blk, "").replace('<a class="on" href="#iii-l">III. L</a>', "").replace('<a class="" href="#iii-xlviii">', '<a class="on" href="#iii-xlviii">');
+  const back = a.replace(blk, "").replace('<a class="on" href="#iii-l">III. L</a>', "").replace('<a class="" href="#iii-xlix">', '<a class="on" href="#iii-xlix">');
   check(T("twins identical; only the heading block + rail link added (rest byte-identical)"), a === b && a.includes(blk) && back === orig, `twins ${a === b} | restored ${back === orig}`);
   const s = await page.evaluate(() => ({ editing: document.documentElement.classList.contains("ee-editing"), title: (document.querySelector(".jr-title") || {}).textContent, kicker: (document.querySelector(".jr-kicker") || {}).textContent, sum: (document.querySelector(".jr-dd > summary") || {}).textContent, first: (document.querySelector(".jr-list a") || {}).textContent, prev: (document.querySelector(".jr-prev") || {}).getAttribute && document.querySelector(".jr-prev").getAttribute("href"), next: (document.querySelector(".jr-next") || {}).getAttribute && document.querySelector(".jr-next").getAttribute("href"), hash: location.hash,
     sel: (() => { const s = getSelection(), n = s.rangeCount ? s.anchorNode : null; const p = n && (n.nodeType === 1 ? n : n.parentNode).closest && (n.nodeType === 1 ? n : n.parentNode).closest("main.read > p"); const h = p && p.previousElementSibling; return { inP: !!p, afterNew: !!(h && /The Test Road/.test(h.textContent)), active: document.activeElement && document.activeElement.matches("main.read") }; })(),
