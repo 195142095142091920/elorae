@@ -9,7 +9,10 @@
    cx6 (D, Dec 8 2026: edit in the Rise view): in edit mode the Art column stays (html.cx-edit), built from the art being
    edited (EloraeEditor.heroArts: the art panel's adds, moves and removals show at once; tap = show it in the hero). It is
    runtime only (data-ee-ui, not editable, never saved); the Particulars box is not built while editing, so the facts, quote
-   and Related list are edited where they are written. */
+   and Related list are edited where they are written.
+   cx7 (D, Dec 11 2026: every Index article uses this layout): pages without a Lore section use their Dossier section as the
+   host (root class cx-dos); a Description that is not the same words as the hero epithet stays visible (root class cx-desc),
+   so no text is hidden. Pages with a Lore section (Vaerek) build exactly as before. */
 (function () {
   "use strict";
   var body = document.body, root = document.documentElement;
@@ -36,6 +39,19 @@
     var h = el("h2", "cx-orn"); var s = el("span", null, text);
     h.appendChild(el("i")); h.appendChild(s); h.appendChild(el("i"));
     return h;
+  }
+  // cx7: the section the layout is built in: Lore, else the Dossier (pages with no Lore yet).
+  function hostSec() {
+    var l = document.getElementById("lore"); if (l) return l;
+    var d = document.getElementById("dossier"); if (d && d.closest("main.art-body")) { root.classList.add("cx-dos"); return d; }
+    return null;
+  }
+  function norm(t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function descCheck() {
+    var d = document.getElementById("description"); if (!d) return;
+    var t = ""; Array.prototype.forEach.call(d.children, function (n) { if (!n.matches("h2")) t += " " + n.textContent; });
+    var e = document.querySelector(".art-hero .art-epithet, .art-title .art-epithet");
+    if (norm(t) && norm(t) !== norm(e && e.textContent)) root.classList.add("cx-desc");
   }
   function cssUrl(u) { return 'url("' + String(u).replace(/["\\]/g, "\\$&") + '")'; }
 
@@ -126,13 +142,13 @@
 
   function teardown() {
     Array.prototype.forEach.call(document.querySelectorAll(".cx-gen"), function (n) { n.remove(); });
-    row = null; root.classList.remove("cx-on", "cx-edit");
+    row = null; root.classList.remove("cx-on", "cx-edit", "cx-dos", "cx-desc");
   }
   function heroArts() { var E = window.EloraeEditor; return E && E.heroArts && E.heroArts.ready() ? E.heroArts : null; }
   /* cx6: edit mode keeps the Art column, from the art set being edited */
   function buildEdit() {
     teardown();
-    var H = heroArts(), lore = document.getElementById("lore");
+    var H = heroArts(), lore = hostSec();
     if (!editing() || !H || !lore) return;
     var list = H.list().map(function (a) { return { src: a.url || a.src, label: a.alt, btn: null }; });
     buildPlates(lore, { list: list, shown: H.shown() });
@@ -141,8 +157,9 @@
   function build() {
     teardown();
     if (editing()) { var tries = 0; (function wait() { if (!editing()) return; if (heroArts()) { buildEdit(); return; } if (++tries < 40) setTimeout(wait, 50); })(); return; }
-    var lore = document.getElementById("lore");
+    var lore = hostSec();
     if (!lore || !document.querySelector("main.art-body")) return;
+    descCheck();
     buildSide(lore); buildPlates(lore);
     root.classList.add("cx-on");
   }

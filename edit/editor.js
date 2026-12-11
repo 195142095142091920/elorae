@@ -3715,6 +3715,10 @@
         "<script src=\"/title-travel.js?v=tt2\" defer></script>\n" +
         "<script src=\"/edit/edit.js?v=fs125\" defer></script>\n" +
         "</body>\n</html>\n";
+      // cx7: same page as a new Index card's article (Vaerek's Codex layout, from the template article); this bare page is the last fallback.
+      var IO = window.EloraeIndexOrg;
+      return (IO && IO.newArticle ? IO.newArticle(title, "", "", null).catch(function () { return null; }) : Promise.resolve(null)).then(function (tplHtml) {
+      if (tplHtml) body = tplHtml;
       var files = [
         { path: path, text: body },
         { path: pretty, text: body }
@@ -3762,6 +3766,7 @@
           });
         }
         return tick();
+      });
       });
     }).catch(function (e) {
       editBar(e.message || "Could not create article.", "ee-bad-bar");

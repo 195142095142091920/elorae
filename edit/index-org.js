@@ -762,6 +762,8 @@
      their versions), with this card's name, an empty hero ("no-art", gets the card's art when you
      add some) and an empty Lore section. Both copies (articles/<slug>/index.html for the pretty
      URL and articles/<slug>.html) are written, like every other article. */
+  /* cx7 (D, Dec 11 2026): every Index article uses the Vaerek Rathkin "Codex" layout (body.art-codex + codex-layout.css/js);
+     the template article carries it, and the fallback below writes it too. */
   var TEMPLATE_ARTICLE = "articles/aghor/index.html";
   function articleFromTemplate(tpl, name, catId, secId, artTpl) {
     var title = esc(name), T = tpl;
@@ -780,11 +782,12 @@
       .replace(/\n?<meta\s+(?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/gi, "")
       .replace(/(<title>[^<]*<\/title>)/i, '$1\n<meta name="description" content="' + title + '">');
     T = headTxt + T.slice(headEnd);
-    T = T.replace(/(<a class="art-back" href=")[^"]*(")/, "$1/index/ancients/#" + esc(catId) + "$2");
+    T = T.replace(/(<a class="art-back" href=")[^"]*(")/, "$1/index/ancients/" + (catId ? "#" + esc(catId) : "") + "$2");
     // Category rail: highlight this card's category.
     T = T.replace(/(<nav class="art-index-panel"[\s\S]*?<\/nav>)/, function (nav) {
       nav = nav.replace(/<a class="on" href=/g, '<a class="" href=').replace(/class="toc-name on"/g, 'class="toc-name"').replace(/class="toc-cat open"/g, 'class="toc-cat"').replace(/ aria-expanded="true"/g, ' aria-expanded="false"');
       var railId = String(secId || catId);
+      if (!railId) return nav;
       return nav.replace(new RegExp('<a class="" href="/index/ancients/#' + railId.replace(/[^\w-]/g, "") + '"'), '<a class="on" href="/index/ancients/#' + esc(railId) + '"');
     });
     return T;
@@ -795,8 +798,8 @@
     return '<!doctype html>\n<html lang="en">\n<head>\n<script src="/session-gate.js?v=jason-ghost"><\/script>\n<script src="/back-scroll.js?v=bs1"><\/script>\n\n<meta charset="utf-8">\n' +
       '<script src="/img.js?v=img-resize"><\/script>\n<script src="/cats-rail-boot.js?v=art74"><\/script>\n' +
       '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>' + title + ' - Elorae</title>\n' +
-      '<meta name="description" content="' + title + '">\n<link rel="stylesheet" href="/styles.css?v=fs125">\n<link rel="stylesheet" href="/html.css?v=tn1">\n<link rel="stylesheet" href="/article-rise.css?v=ar4">\n<script src="/article-rise.js?v=ar2"><\/script>\n' +
-      '<script src="/rail-toggle.js?v=ra1"><\/script>\n<script src="/skip-link.js?v=fs125"><\/script>\n<link rel="icon" href="/favicon.svg">\n</head>\n<body class="article">\n' +
+      '<meta name="description" content="' + title + '">\n<link rel="stylesheet" href="/styles.css?v=ts1">\n<link rel="stylesheet" href="/html.css?v=ar1">\n<link rel="stylesheet" href="/article-rise.css?v=mt1">\n<script src="/article-rise.js?v=ar2"><\/script>\n<link rel="stylesheet" href="/codex-layout.css?v=cx7">\n' +
+      '<script src="/rail-toggle.js?v=ra1"><\/script>\n<script src="/skip-link.js?v=fs125"><\/script>\n<link rel="icon" href="/favicon.svg">\n</head>\n<body class="article art-codex">\n' +
       '<div class="mast"><header class="topbar"><span class="mark"></span><form action="/search/"><input id="seek" name="q" type="search" placeholder="Search" aria-label="Search"></form><nav class="filters"><a class="" href="/atlas/">Atlas</a><a class="" href="/codex/lore/">Codex</a><a class="active" href="/index/ancients/">Index</a><a class="" href="/journal/">Journal</a><a class="" href="https://play.elorae.world/" target="_blank" rel="noreferrer noopener">Play</a></nav></header></div>\n' +
       '<a class="art-back" href="/index/ancients/#' + esc(catId) + '">Index</a>\n' +
       '<section class="art-hero no-art"><div class="art-title"><h1>' + title + '</h1><p class="art-epithet"></p></div></section>\n' +
@@ -804,7 +807,7 @@
       '<script src="/search.js?v=fs125"><\/script><script src="/login.js?v=vt1"><\/script><script src="/player-mark.js?v=nt2"><\/script>\n' +
       '<canvas id="friend-glow"></canvas>\n<script src="/glow.js?v=jason-ghost"><\/script>\n<script src="/art-index.js?v=rd1"><\/script>\n<script src="/rail-sections.js?v=vt1"><\/script>\n' +
       '<script src="/article-siblings.js?v=fs125"><\/script>\n<script src="/related-articles.js?v=editor-batch2"><\/script>\n' +
-      '<script src="/peek.js?v=vt1" defer><\/script>\n<script src="/art-fit.js?v=afd2" defer><\/script>\n<script src="/title-travel.js?v=tt2" defer><\/script>\n<script src="/edit/edit.js?v=' + EDIT_V + '" defer><\/script>\n</body>\n</html>\n';
+      '<script src="/peek.js?v=vt1" defer><\/script>\n<script src="/art-fit.js?v=afd2" defer><\/script>\n<script src="/title-travel.js?v=tt2" defer><\/script>\n<script src="/codex-layout.js?v=cx7" defer><\/script>\n<script src="/autolink.js?v=al1" defer><\/script>\n<script src="/edit/edit.js?v=' + EDIT_V + '" defer><\/script>\n</body>\n</html>\n';
   }
   var EDIT_V = (function () { var s = document.querySelector('script[src*="edit/edit.js"]'); var m = s && /[?&]v=([\w-]+)/.exec(s.getAttribute("src")); return m ? m[1] : "pf1"; })();
   function newArticle(name, catId, secId, artTpl) {
@@ -1255,6 +1258,7 @@
     setProfile: setProfile,
     active: function () { return state.active; },
     addSubsection: addSubsection,
+    newArticle: newArticle,
     visApplied: visApplied,
     paintVis: paintVis,
     get lastPlan() { return state.lastPlan || null; }
