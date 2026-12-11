@@ -3926,6 +3926,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "entet-thalane": {
+      "path": "assets/entet-thalane.webp",
+      "title": "Entet Thalane",
+      "tags": [
+        "card"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-11T22:24:09.499Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [

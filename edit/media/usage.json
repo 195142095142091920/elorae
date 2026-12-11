@@ -216,6 +216,14 @@
     ]
    }
   },
+  "/articles/entet-thalane/": {
+   "t": "Entet Thalane",
+   "u": {
+    "assets/entet-thalane.webp": [
+     "hero"
+    ]
+   }
+  },
   "/articles/erenar/": {
    "t": "Erenar",
    "u": {
@@ -1170,6 +1178,9 @@
      "card"
     ],
     "assets/Yuo Nanaga.png": [
+     "card"
+    ],
+    "assets/entet-thalane.webp": [
      "card"
     ],
     "assets/the-glaurfeldt.webp": [
