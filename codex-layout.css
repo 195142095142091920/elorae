@@ -99,6 +99,8 @@ body.article .art-body .cx-links h4 { text-align: left; margin-bottom: 8px; }
 .cx-links { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(243,238,230,.12); }
 .cx-links a { display: block; font-size: 15px; line-height: 1.5; color: #b7b0a4; padding: 2px 0; text-decoration: none; }
 .cx-links a:hover { color: #f3eee6; }
+/* cx8: a side box with only Related links (no Particulars or quote) starts without a divider. */
+.cx-side > .cx-links:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Phone: plates row first, then the side box above the lore text. */
 @media (max-width: 800px) {
