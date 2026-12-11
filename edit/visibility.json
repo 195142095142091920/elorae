@@ -388,6 +388,19 @@
         "devin",
         "jon"
       ]
+    },
+    "entet-thalane": {
+      "title": "Entet Thalane",
+      "owner": "devin",
+      "path": "articles/entet-thalane.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
