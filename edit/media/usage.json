@@ -1099,7 +1099,13 @@
     "assets/zimn.webp": [
      "card"
     ],
+    "assets/Bel Harath.png": [
+     "card"
+    ],
     "assets/Haethlin.png": [
+     "card"
+    ],
+    "assets/Ito Gangara.png": [
      "card"
     ],
     "assets/Mano.png": [
@@ -1180,7 +1186,37 @@
     "assets/Yuo Nanaga.png": [
      "card"
     ],
+    "assets/Darmstadt.png": [
+     "card"
+    ],
+    "assets/Elraim.jpg": [
+     "card"
+    ],
     "assets/entet-thalane.webp": [
+     "card"
+    ],
+    "assets/Imani Valash.png": [
+     "card"
+    ],
+    "assets/Rathalon.png": [
+     "card"
+    ],
+    "assets/Sen Teloch Ini.png": [
+     "card"
+    ],
+    "assets/darcdressil.webp": [
+     "card"
+    ],
+    "assets/Haethlin in the Dream .png": [
+     "card"
+    ],
+    "assets/the-six-kings.webp": [
+     "card"
+    ],
+    "assets/Vallorca.png": [
+     "card"
+    ],
+    "assets/Yena.png": [
      "card"
     ],
     "assets/the-glaurfeldt.webp": [
@@ -1204,6 +1240,9 @@
     "assets/the-starry-kingdom-2.webp": [
      "card"
     ],
+    "assets/Ghostly Wanderer - Vorn's Congregation.png": [
+     "card"
+    ],
     "assets/Cadarinost Falls.png": [
      "card"
     ],
@@ -1220,45 +1259,6 @@
      "card"
     ],
     "assets/yudais-flame.webp": [
-     "card"
-    ],
-    "assets/Ghostly Wanderer - Vorn's Congregation.png": [
-     "card"
-    ],
-    "assets/Bel Harath.png": [
-     "card"
-    ],
-    "assets/darcdressil.webp": [
-     "card"
-    ],
-    "assets/Darmstadt.png": [
-     "card"
-    ],
-    "assets/Elraim.jpg": [
-     "card"
-    ],
-    "assets/Haethlin in the Dream .png": [
-     "card"
-    ],
-    "assets/Imani Valash.png": [
-     "card"
-    ],
-    "assets/Ito Gangara.png": [
-     "card"
-    ],
-    "assets/Rathalon.png": [
-     "card"
-    ],
-    "assets/Sen Teloch Ini.png": [
-     "card"
-    ],
-    "assets/the-six-kings.webp": [
-     "card"
-    ],
-    "assets/Vallorca.png": [
-     "card"
-    ],
-    "assets/Yena.png": [
      "card"
     ]
    }
