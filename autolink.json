@@ -100,6 +100,9 @@
    "o": "devin",
    "a": "/assets/Elraim.jpg"
   },
+  "entet-thalane": {
+   "n": "Entet Thalane"
+  },
   "erenar": {
    "n": "Erenar",
    "a": "/assets/erenar.webp"
@@ -421,6 +424,8 @@
   "Darcdressil": "darcdressil",
   "Darmstadt": "darmstadt",
   "Elraim": "elraim",
+  "Entet": "entet-thalane",
+  "Entet Thalane": "entet-thalane",
   "Erenar": "erenar",
   "Eshrag": "eshrag",
   "Etyana": "etyana",
@@ -499,6 +504,7 @@
   "Telorin Nelis": "telorin",
   "Tess": "ara-tess",
   "Thalancord's Arrival": "thalancord-s-arrival",
+  "Thalane": "entet-thalane",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Empire of Raim": "the-empire-of-raim",
   "The Glaurfeldt": "the-glaurfeldt",
