@@ -329,6 +329,10 @@
    "n": "Etyana",
    "a": "/assets/etyana.webp"
   },
+  "evresh": {
+   "n": "Evresh",
+   "o": "devin"
+  },
   "fala": {
    "n": "Fala",
    "o": "devin"
@@ -897,6 +901,10 @@
    "n": "Salty Sands",
    "o": "devin"
   },
+  "salyo": {
+   "n": "Salyo",
+   "o": "devin"
+  },
   "samafi": {
    "n": "Samafi",
    "o": "devin"
@@ -929,6 +937,10 @@
    "n": "Saystone Road",
    "o": "devin"
   },
+  "sceeia": {
+   "n": "Sceeia",
+   "o": "devin"
+  },
   "scourgeslayers": {
    "n": "Scourgeslayers",
    "o": "devin"
@@ -941,6 +953,10 @@
    "n": "Sen Teloch Ini",
    "o": "devin",
    "a": "/assets/Sen Teloch Ini.png"
+  },
+  "serana": {
+   "n": "Serana",
+   "o": "devin"
   },
   "shiok": {
    "n": "Shiok",
@@ -1055,6 +1071,10 @@
    "o": "devin",
    "a": "/assets/Ghostly Wanderer - Vorn's Congregation.png"
   },
+  "the-boon-of-the-crimson-moon": {
+   "n": "The Boon of the Crimson Moon",
+   "o": "devin"
+  },
   "the-broken-black-gem": {
    "n": "The Broken Black Gem",
    "o": "devin"
@@ -1083,6 +1103,10 @@
    "n": "The Fading",
    "o": "devin"
   },
+  "the-forest-folk": {
+   "n": "The Forest Folk",
+   "o": "devin"
+  },
   "the-giant-scorpions": {
    "n": "The Giant Scorpions",
    "o": "devin"
@@ -1099,6 +1123,10 @@
    "n": "The Guardian Scarab",
    "o": "devin"
   },
+  "the-guardian-treant": {
+   "n": "The Guardian Treant",
+   "o": "devin"
+  },
   "the-heart-and-hearth": {
    "n": "The Heart and Hearth",
    "o": "devin"
@@ -1111,12 +1139,32 @@
    "n": "The K'bas Forest",
    "a": "/assets/filibeth-in-the-kbas.webp"
   },
+  "the-knights-of-mano": {
+   "n": "The Knights of Mano",
+   "o": "devin"
+  },
   "the-librarium": {
    "n": "The Librarium",
    "o": "devin"
   },
+  "the-living-vines": {
+   "n": "The Living Vines",
+   "o": "devin"
+  },
   "the-mendakes": {
    "n": "The Mendakes",
+   "o": "devin"
+  },
+  "the-mistwood": {
+   "n": "The Mistwood",
+   "o": "devin"
+  },
+  "the-mistwood-spiders": {
+   "n": "The Mistwood Spiders",
+   "o": "devin"
+  },
+  "the-old-mother": {
+   "n": "The Old Mother",
    "o": "devin"
   },
   "the-scarab-swarm": {
@@ -1127,10 +1175,22 @@
    "n": "The Shifting Sands",
    "o": "devin"
   },
+  "the-shrine-of-the-stars": {
+   "n": "The Shrine of the Stars",
+   "o": "devin"
+  },
   "the-six-kings": {
    "n": "The Six Kings",
    "o": "devin",
    "a": "/assets/the-six-kings.webp"
+  },
+  "the-standing-stones": {
+   "n": "The Standing Stones",
+   "o": "devin"
+  },
+  "the-starfolk": {
+   "n": "The Starfolk",
+   "o": "devin"
   },
   "the-starry-kingdom": {
    "n": "The Starry Kingdom",
@@ -1138,6 +1198,14 @@
   },
   "the-thinking-pools": {
    "n": "The Thinking Pools",
+   "o": "devin"
+  },
+  "the-verdant-shamans": {
+   "n": "The Verdant Shamans",
+   "o": "devin"
+  },
+  "the-wreath-brooch-of-arleth": {
+   "n": "The Wreath Brooch of Arleth",
    "o": "devin"
   },
   "tumasa": {
@@ -1375,6 +1443,7 @@
   "Erenar": "erenar",
   "Eshrag": "eshrag",
   "Etyana": "etyana",
+  "Evresh": "evresh",
   "Expanse": "gangaran-expanse",
   "Fala": "fala",
   "Falan Empire": "falan-empire",
@@ -1565,6 +1634,7 @@
   "Salaseth": "salaseth",
   "Salhinurash": "salhinurash",
   "Salty Sands": "salty-sands",
+  "Salyo": "salyo",
   "Samafi": "samafi",
   "Samara": "samara",
   "Sanctum": "sanctum-ward",
@@ -1577,10 +1647,12 @@
   "Sareen": "sar-sareen",
   "Saystone": "saystone-road",
   "Saystone Road": "saystone-road",
+  "Sceeia": "sceeia",
   "Scorria": "silar-scorria",
   "Scourgeslayers": "scourgeslayers",
   "Second Age": "second-age",
   "Sen Teloch Ini": "sen-teloch-ini",
+  "Serana": "serana",
   "Shiok": "shiok",
   "Shune": "shune",
   "Shune's Basin": "shune-s-basin",
@@ -1616,6 +1688,7 @@
   "The Adarans": "the-adarans",
   "The Ashen Houses": "the-ashen-houses",
   "The Beckoning Bell": "the-beckoning-bell",
+  "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The Dimensional Portals": "the-dimensional-portals",
@@ -1623,20 +1696,32 @@
   "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
+  "The Forest Folk": "the-forest-folk",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
   "The Golden Apples": "the-golden-apples",
   "The Guardian Scarab": "the-guardian-scarab",
+  "The Guardian Treant": "the-guardian-treant",
   "The Heart and Hearth": "the-heart-and-hearth",
   "The House of Luck": "the-house-of-luck",
   "The K'bas Forest": "the-k-bas-forest",
+  "The Knights of Mano": "the-knights-of-mano",
   "The Librarium": "the-librarium",
+  "The Living Vines": "the-living-vines",
   "The Mendakes": "the-mendakes",
+  "The Mistwood": "the-mistwood",
+  "The Mistwood Spiders": "the-mistwood-spiders",
+  "The Old Mother": "the-old-mother",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Shifting Sands": "the-shifting-sands",
+  "The Shrine of the Stars": "the-shrine-of-the-stars",
   "The Six Kings": "the-six-kings",
+  "The Standing Stones": "the-standing-stones",
+  "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
   "The Thinking Pools": "the-thinking-pools",
+  "The Verdant Shamans": "the-verdant-shamans",
+  "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
   "Tomes": "candlelight-tomes",
   "Tumasa": "tumasa",
   "Tumunz": "tumunz",
