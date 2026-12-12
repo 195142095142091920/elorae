@@ -46,9 +46,17 @@
    "n": "Alaric Morn",
    "a": "/assets/alaric-morn-2.webp"
   },
+  "alcazar": {
+   "n": "Alcazar",
+   "o": "devin"
+  },
   "amora": {
    "n": "Amora",
    "a": "/assets/amora-2.webp"
+  },
+  "anahita": {
+   "n": "Anahita",
+   "o": "devin"
   },
   "anoram-s-trust": {
    "n": "Anoram’s Trust",
@@ -106,6 +114,10 @@
    "n": "Avori",
    "o": "devin"
   },
+  "azrat": {
+   "n": "Azrat",
+   "o": "devin"
+  },
   "baiji": {
    "n": "Baiji En",
    "a": "/assets/Baiji.png"
@@ -128,6 +140,10 @@
   },
   "banarri": {
    "n": "Banarri",
+   "o": "devin"
+  },
+  "baram": {
+   "n": "Baram",
    "o": "devin"
   },
   "bel-harath": {
@@ -212,6 +228,10 @@
    "n": "Cursed of Olesh",
    "o": "devin",
    "a": "/assets/Cursed of Olesh.png"
+  },
+  "cyrus": {
+   "n": "Cyrus",
+   "o": "devin"
   },
   "daeloth": {
    "n": "Daeloth",
@@ -422,6 +442,10 @@
    "n": "Hanto Han",
    "a": "/assets/Hanto Han.png"
   },
+  "harith": {
+   "n": "Harith",
+   "o": "devin"
+  },
   "harrison": {
    "n": "Harrison",
    "o": "devin"
@@ -504,6 +528,10 @@
    "n": "Jakor",
    "o": "devin"
   },
+  "jalal": {
+   "n": "Jalal",
+   "o": "devin"
+  },
   "jiatra": {
    "n": "Jiatra",
    "o": "devin"
@@ -514,6 +542,14 @@
   },
   "kalle-golos": {
    "n": "Kalle Golos",
+   "o": "devin"
+  },
+  "kasim": {
+   "n": "Kasim",
+   "o": "devin"
+  },
+  "khazari": {
+   "n": "Khazari",
    "o": "devin"
   },
   "kindred": {
@@ -679,6 +715,10 @@
   "nul": {
    "n": "Nul",
    "a": "/assets/Ghostly Wanderer - Nul.jpg"
+  },
+  "nura": {
+   "n": "Nura",
+   "o": "devin"
   },
   "nyralshirad": {
    "n": "Nyralshirad",
@@ -938,6 +978,10 @@
    "n": "Tameth",
    "o": "devin"
   },
+  "tariq": {
+   "n": "Tariq",
+   "o": "devin"
+  },
   "tarn": {
    "n": "Tarn",
    "o": "devin"
@@ -1102,6 +1146,10 @@
    "n": "Yuo Nanaga",
    "a": "/assets/Yuo Nanaga.png"
   },
+  "zalafir": {
+   "n": "Zalafir",
+   "o": "devin"
+  },
   "zimn": {
    "n": "Zimn",
    "a": "/assets/zimn.webp"
@@ -1122,7 +1170,9 @@
   "Alananta": "alananta",
   "Alaric": "alaric",
   "Alaric Morn": "alaric",
+  "Alcazar": "alcazar",
   "Amora": "amora",
+  "Anahita": "anahita",
   "Anoram": "rallice-anoram",
   "Anoram’s Trust": "anoram-s-trust",
   "Aoife": "aoife",
@@ -1139,6 +1189,7 @@
   "Athenaeum": "athenaeum",
   "Auralon": "auralon",
   "Avori": "avori",
+  "Azrat": "azrat",
   "Baiji": "baiji",
   "Baiji En": "baiji",
   "Balam River": "balam-river",
@@ -1146,6 +1197,7 @@
   "Balambrew": "balambrew",
   "Balamwood": "balamwood",
   "Banarri": "banarri",
+  "Baram": "baram",
   "Bastille": "golden-bastille",
   "Bel Harath": "bel-harath",
   "Belna": "belna",
@@ -1173,6 +1225,7 @@
   "Corwin Norntide": "corwin-norntide",
   "Cressana": "cressana",
   "Cursed of Olesh": "cursed-of-olesh",
+  "Cyrus": "cyrus",
   "Daeloth": "daeloth",
   "Dajin": "dajin",
   "Darcdressil": "darcdressil",
@@ -1241,6 +1294,7 @@
   "Hanto Han": "hanto-han",
   "Harath": "bel-harath",
   "Harbour": "remsfall-harbour",
+  "Harith": "harith",
   "Harrison": "harrison",
   "Heavy": "heavy-helm",
   "Heavy Helm": "heavy-helm",
@@ -1270,11 +1324,14 @@
   "Ito Gangara": "ito-gangara",
   "Izil": "izil",
   "Jakor": "jakor",
+  "Jalal": "jalal",
   "Jiatra": "jiatra",
   "Kaiden": "kaiden",
   "Kalle": "kalle-golos",
   "Kalle Golos": "kalle-golos",
+  "Kasim": "kasim",
   "Kavari": "nilarem-kavari",
+  "Khazari": "khazari",
   "Kindred": "kindred",
   "Kireji": "kireji",
   "Kojin": "kojin",
@@ -1329,6 +1386,7 @@
   "Nobunaga Yudai": "nobunaga-yudai",
   "Norein": "val-norein",
   "Nul": "nul",
+  "Nura": "nura",
   "Nyralshirad": "nyralshirad",
   "Ochre": "ochre-depths",
   "Ochre Depths": "ochre-depths",
@@ -1414,6 +1472,7 @@
   "Taleera": "taleera",
   "Talke": "talke",
   "Tameth": "tameth",
+  "Tariq": "tariq",
   "Tarn": "tarn",
   "Tasi": "tasi",
   "Teloch": "sen-teloch-ini",
@@ -1466,6 +1525,7 @@
   "Yudai": "nobunaga-yudai",
   "Yudai's Flame": "yudai-s-flame",
   "Yuo Nanaga": "yuo-nanaga",
+  "Zalafir": "zalafir",
   "Zimn": "zimn"
  },
  "skipped": {
