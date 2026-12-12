@@ -159,6 +159,10 @@
    "n": "Benedine",
    "a": "/assets/benedine.webp"
   },
+  "blue-vine": {
+   "n": "Blue Vine",
+   "o": "devin"
+  },
   "brigh": {
    "n": "Brigh",
    "o": "devin"
@@ -357,6 +361,10 @@
    "n": "Filibeth",
    "a": "/assets/Filibeth.png"
   },
+  "fire-wine": {
+   "n": "Fire Wine",
+   "o": "devin"
+  },
   "forsmith": {
    "n": "Forsmith",
    "o": "devin"
@@ -387,6 +395,10 @@
   },
   "gangaran-expanse": {
    "n": "Gangaran Expanse",
+   "o": "devin"
+  },
+  "gannicus": {
+   "n": "Gannicus",
    "o": "devin"
   },
   "gimithrie": {
@@ -1014,6 +1026,14 @@
    "n": "Thalancord's Arrival",
    "a": "/assets/thalancords-arrival.webp"
   },
+  "the-adarans": {
+   "n": "The Adarans",
+   "o": "devin"
+  },
+  "the-ashen-houses": {
+   "n": "The Ashen Houses",
+   "o": "devin"
+  },
   "the-beckoning-bell": {
    "n": "The Beckoning Bell",
    "o": "devin",
@@ -1023,9 +1043,17 @@
    "n": "The Broken Black Gem",
    "o": "devin"
   },
+  "the-dimensional-portals": {
+   "n": "The Dimensional Portals",
+   "o": "devin"
+  },
   "the-empire-of-raim": {
    "n": "The Empire of Raim",
    "a": "/assets/Ghostly Wanderer - Lords of the Raim Empire.png"
+  },
+  "the-fade-root": {
+   "n": "The Fade Root",
+   "o": "devin"
   },
   "the-giant-scorpions": {
    "n": "The Giant Scorpions",
@@ -1039,9 +1067,17 @@
    "n": "The Guardian Scarab",
    "o": "devin"
   },
+  "the-heart-and-hearth": {
+   "n": "The Heart and Hearth",
+   "o": "devin"
+  },
   "the-k-bas-forest": {
    "n": "The K'bas Forest",
    "a": "/assets/filibeth-in-the-kbas.webp"
+  },
+  "the-librarium": {
+   "n": "The Librarium",
+   "o": "devin"
   },
   "the-scarab-swarm": {
    "n": "The Scarab Swarm",
@@ -1145,6 +1181,10 @@
    "n": "Words of Promise",
    "o": "devin"
   },
+  "wraith": {
+   "n": "Wraith",
+   "o": "devin"
+  },
   "wren": {
    "n": "Wren",
    "o": "devin"
@@ -1231,6 +1271,7 @@
   "Belna": "belna",
   "Benedine": "benedine",
   "Blaine": "petra-blaine",
+  "Blue Vine": "blue-vine",
   "Brigh": "brigh",
   "Brinholm": "brinholm",
   "Brogan": "brogan",
@@ -1291,6 +1332,7 @@
   "Fena": "fena",
   "Fifth Era": "fifth-era",
   "Filibeth": "filibeth",
+  "Fire Wine": "fire-wine",
   "Forsmith": "forsmith",
   "Fort Red Eve": "fort-red-eve",
   "Frostfell Reach": "frostfell-reach",
@@ -1303,6 +1345,7 @@
   "Gangara": "ito-gangara",
   "Gangaran": "gangaran-expanse",
   "Gangaran Expanse": "gangaran-expanse",
+  "Gannicus": "gannicus",
   "Gimithrie": "gimithrie",
   "Glaidrogh": "glaidrogh",
   "Godtree": "godtree",
@@ -1514,13 +1557,19 @@
   "Thalancord": "thalancord",
   "Thalancord's Arrival": "thalancord-s-arrival",
   "Thalane": "entet-thalane",
+  "The Adarans": "the-adarans",
+  "The Ashen Houses": "the-ashen-houses",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Broken Black Gem": "the-broken-black-gem",
+  "The Dimensional Portals": "the-dimensional-portals",
   "The Empire of Raim": "the-empire-of-raim",
+  "The Fade Root": "the-fade-root",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
   "The Guardian Scarab": "the-guardian-scarab",
+  "The Heart and Hearth": "the-heart-and-hearth",
   "The K'bas Forest": "the-k-bas-forest",
+  "The Librarium": "the-librarium",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Shifting Sands": "the-shifting-sands",
   "The Six Kings": "the-six-kings",
@@ -1553,6 +1602,7 @@
   "Wildsong": "wildsong",
   "Winterlands": "winterlands",
   "Words of Promise": "words-of-promise",
+  "Wraith": "wraith",
   "Wren": "wren",
   "Year of the Pink Sapling": "year-of-the-pink-sapling",
   "Yena": "yena",
