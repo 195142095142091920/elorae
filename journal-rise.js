@@ -29,7 +29,7 @@
   /* A chapter heading reads "Act III, Chapter XLIX" and may carry a subtitle: after a comma/colon/dash on the same line,
      or on its own line (<br> or a block such as <b>) as in "Act III, XLIX<br><b>Nathalor in Darkness</b>". The word
      "Chapter" is optional. headText() turns <br> and block edges into line breaks so lines never run together. */
-  var RE = /^\s*Act\s+([IVXLCDM]+)(?:\s*[,.:\u2013\u2014-]\s*|\s+)(?:Chapter\s+)?([IVXLCDM]+)\b(?:\s*[,:\u00b7\u2013\u2014-]\s*|\s+)?(.*?)\s*$/i;
+  var RE = /^\s*Act\s+([IVXLCDM]+|0)(?:\s*[,.:\u2013\u2014-]\s*|\s+)(?:Chapter\s+)?([IVXLCDM]+)\b(?:\s*[,:\u00b7\u2013\u2014-]\s*|\s+)?(.*?)\s*$/i;
   function headText(n) {
     var c = n.cloneNode(true);
     Array.prototype.forEach.call(c.querySelectorAll("br"), function (b) { b.replaceWith("\n"); });
@@ -39,7 +39,7 @@
   function parseHead(n) {
     var lines = headText(n).split(/\n+/).map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
     if (!lines.length) return null;
-    var m = RE.exec(lines[0]);
+    var m = RE.exec(lines[0].replace(/^\s*Prologue\b/i, "Act 0")); /* jr14: "Prologue, I" = act 0 (kicker/dropdown say Prologue, slug prologue-i) */
     if (!m) return null;
     var sub = (m[3] || "").trim(), rest = lines.slice(1).join(" \u00b7 ");
     return { act: m[1], num: m[2], sub: sub && rest ? sub + " \u00b7 " + rest : sub || rest };
@@ -72,7 +72,7 @@
   }
   var RV = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
   function roman(s) {
-    var n = 0; s = s.toUpperCase();
+    var n = 0; s = s.toUpperCase(); if (s === "0") return 0;
     for (var i = 0; i < s.length; i++) { var v = RV[s[i]], w = RV[s[i + 1]] || 0; n += v < w ? -v : v; }
     return n;
   }
@@ -121,7 +121,7 @@
     for (var i = 0; i < kids.length; i++) {
       var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? parseHead(n) : null;
       if (m) {
-        var slug = n.id || (m.act + "-" + m.num).toLowerCase();
+        var slug = n.id || ((m.act === "0" ? "prologue" : m.act) + "-" + m.num).toLowerCase();
         while (seen[slug]) slug += "-b";
         seen[slug] = 1;
         c = { head: n, idx: i + 1, start: i + 1, end: i + 1, slug: slug, act: m.act.toUpperCase(), num: m.num.toUpperCase(), sub: m.sub,
@@ -142,7 +142,7 @@
     /* Newest first (the dropdown order), whatever order the page is in. */
     list.sort(function (a, b) { return b.key - a.key || a.order - b.order; });
     chapters = list; bySlug = {};
-    list.forEach(function (ch, i) { ch.pos = i; ch.label = ch.page ? pageTitle() : ch.act + ". " + ch.num + (ch.sub ? " \u00b7 " + ch.sub : ""); bySlug[ch.slug] = ch; });
+    list.forEach(function (ch, i) { ch.pos = i; ch.label = ch.page ? pageTitle() : (ch.act === "0" ? "Prologue " : ch.act + ". ") + ch.num + (ch.sub ? " \u00b7 " + ch.sub : ""); bySlug[ch.slug] = ch; });
   }
 
   /* ---------- the built UI (outside main.read, data-ee-ui) ---------- */
@@ -284,8 +284,8 @@
     if (empty.length) css += empty.join(",") + "{display:none!important}";
     if (dyn.textContent !== css) dyn.textContent = css;
     if (cur.page) { kicker.textContent = RP ? "" : seriesName(); title.textContent = cur.label; sub.textContent = ""; } // jr6: no "Codex" / "Atlas" kicker above the page name
-    else if (cur.sub) { kicker.textContent = cur.act + " - " + cur.num; title.textContent = cur.sub; sub.textContent = ""; } // jr9: act and chapter on one line, "III - XLIX"; the given name is the large title
-    else { kicker.textContent = cur.act + " - " + cur.num; title.textContent = "Chapter " + cur.num; sub.textContent = ""; } // jr9: unnamed chapters keep "Chapter N" as the large title
+    else if (cur.sub) { kicker.textContent = (cur.act === "0" ? "Prologue" : cur.act) + " - " + cur.num; title.textContent = cur.sub; sub.textContent = ""; } // jr9: act and chapter on one line, "III - XLIX"; the given name is the large title
+    else { kicker.textContent = (cur.act === "0" ? "Prologue" : cur.act) + " - " + cur.num; title.textContent = "Chapter " + cur.num; sub.textContent = ""; } // jr9: unnamed chapters keep "Chapter N" as the large title
     var nb = TD ? { prev: null, next: null } : neighbours(), older = nb.prev, newer = nb.next;
     if (TD) syncSec(true);
     else {
@@ -361,7 +361,7 @@
     }
     chapters.forEach(function (ch) {
       if (ch.page) return;
-      if (ch.act !== act) { act = ch.act; var h = document.createElement("div"); h.className = "jr-act"; h.textContent = "Act " + act; list.appendChild(h); }
+      if (ch.act !== act) { act = ch.act; var h = document.createElement("div"); h.className = "jr-act"; h.textContent = act === "0" ? "Prologue" : "Act " + act; list.appendChild(h); }
       var a = document.createElement("a"); a.href = "#" + ch.slug; a.textContent = ch.label; a.setAttribute("data-jr", ch.slug); list.appendChild(a);
     });
     var more = document.createElement("div"); more.className = "jr-more"; more.textContent = GW ? "Journals" : "Private journals"; more.hidden = !GW;
