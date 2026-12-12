@@ -10,6 +10,10 @@
    "n": "Adelaire",
    "o": "devin"
   },
+  "adelbern-naba": {
+   "n": "Adelbern Naba",
+   "o": "devin"
+  },
   "aelyn": {
    "n": "Aelyn",
    "o": "devin"
@@ -48,6 +52,10 @@
   },
   "alcazar": {
    "n": "Alcazar",
+   "o": "devin"
+  },
+  "amberhill": {
+   "n": "Amberhill",
    "o": "devin"
   },
   "amora": {
@@ -748,6 +756,10 @@
    "n": "Nereb",
    "a": "/assets/nereb.webp"
   },
+  "nerian": {
+   "n": "Nerian",
+   "o": "devin"
+  },
   "nil-heen": {
    "n": "Nil Heen",
    "o": "devin"
@@ -1074,6 +1086,10 @@
    "n": "The Adarans",
    "o": "devin"
   },
+  "the-armor-potency-runes": {
+   "n": "The Armor Potency Runes",
+   "o": "devin"
+  },
   "the-ashen-houses": {
    "n": "The Ashen Houses",
    "o": "devin"
@@ -1097,6 +1113,10 @@
   },
   "the-chapel-of-amora": {
    "n": "The Chapel of Amora",
+   "o": "devin"
+  },
+  "the-city-of-pine": {
+   "n": "The City of Pine",
    "o": "devin"
   },
   "the-dimensional-portals": {
@@ -1127,6 +1147,10 @@
    "n": "The Forest Folk",
    "o": "devin"
   },
+  "the-fragments-of-the-god-stone": {
+   "n": "The Fragments of the God Stone",
+   "o": "devin"
+  },
   "the-giant-scorpions": {
    "n": "The Giant Scorpions",
    "o": "devin"
@@ -1143,12 +1167,24 @@
    "n": "The Golden Apples",
    "o": "devin"
   },
+  "the-great-wheel": {
+   "n": "The Great Wheel",
+   "o": "devin"
+  },
+  "the-green-road": {
+   "n": "The Green Road",
+   "o": "devin"
+  },
   "the-guardian-scarab": {
    "n": "The Guardian Scarab",
    "o": "devin"
   },
   "the-guardian-treant": {
    "n": "The Guardian Treant",
+   "o": "devin"
+  },
+  "the-healer-s-gauntlets": {
+   "n": "The Healer's Gauntlets",
    "o": "devin"
   },
   "the-heart-and-hearth": {
@@ -1162,6 +1198,10 @@
   "the-k-bas-forest": {
    "n": "The K'bas Forest",
    "a": "/assets/filibeth-in-the-kbas.webp"
+  },
+  "the-kingdom-of-redemption": {
+   "n": "The Kingdom of Redemption",
+   "o": "devin"
   },
   "the-knights-of-mano": {
    "n": "The Knights of Mano",
@@ -1207,6 +1247,14 @@
    "n": "The Oracene",
    "o": "devin"
   },
+  "the-pink-leaf": {
+   "n": "The Pink Leaf",
+   "o": "devin"
+  },
+  "the-porter-s-workshop": {
+   "n": "The Porter's Workshop",
+   "o": "devin"
+  },
   "the-rainbow-coast": {
    "n": "The Rainbow Coast",
    "o": "devin"
@@ -1236,6 +1284,10 @@
    "o": "devin",
    "a": "/assets/the-six-kings.webp"
   },
+  "the-spacious-pouch": {
+   "n": "The Spacious Pouch",
+   "o": "devin"
+  },
   "the-standing-stones": {
    "n": "The Standing Stones",
    "o": "devin"
@@ -1262,6 +1314,14 @@
   },
   "the-wreath-brooch-of-arleth": {
    "n": "The Wreath Brooch of Arleth",
+   "o": "devin"
+  },
+  "the-wreath-token-of-safe-passage": {
+   "n": "The Wreath Token of Safe Passage",
+   "o": "devin"
+  },
+  "the-zintan": {
+   "n": "The Zintan",
    "o": "devin"
   },
   "the-zintan-coins": {
@@ -1408,6 +1468,8 @@
   "Abilene Castle": "abilene-castle",
   "Adahr": "vehem-adahr",
   "Adelaire": "adelaire",
+  "Adelbern": "adelbern-naba",
+  "Adelbern Naba": "adelbern-naba",
   "Aelyn": "aelyn",
   "Aghor": "aghor",
   "Aghoras": "aghoras",
@@ -1419,6 +1481,7 @@
   "Alaric": "alaric",
   "Alaric Morn": "alaric",
   "Alcazar": "alcazar",
+  "Amberhill": "amberhill",
   "Amora": "amora",
   "Anahita": "anahita",
   "Anoram": "rallice-anoram",
@@ -1632,7 +1695,6 @@
   "Morrigan": "morrigan",
   "Mycona": "mycona",
   "Myrna": "myrna",
-  "Naba": "perstrin-naba",
   "Nachir": "nachir",
   "Nadra": "nadra",
   "Nahri": "ala-nahri",
@@ -1640,6 +1702,7 @@
   "Nathalor": "nathalor",
   "Nelis": "telorin",
   "Nereb": "nereb",
+  "Nerian": "nerian",
   "Nil Heen": "nil-heen",
   "Nilarem": "nilarem-kavari",
   "Nilarem Kavari": "nilarem-kavari",
@@ -1750,12 +1813,14 @@
   "Thalancord's Arrival": "thalancord-s-arrival",
   "Thalane": "entet-thalane",
   "The Adarans": "the-adarans",
+  "The Armor Potency Runes": "the-armor-potency-runes",
   "The Ashen Houses": "the-ashen-houses",
   "The Axe of Mano": "the-axe-of-mano",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Chapel of Amora": "the-chapel-of-amora",
+  "The City of Pine": "the-city-of-pine",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
@@ -1763,15 +1828,20 @@
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
   "The Forest Folk": "the-forest-folk",
+  "The Fragments of the God Stone": "the-fragments-of-the-god-stone",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
   "The God Tree Cutting": "the-god-tree-cutting",
   "The Golden Apples": "the-golden-apples",
+  "The Great Wheel": "the-great-wheel",
+  "The Green Road": "the-green-road",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Guardian Treant": "the-guardian-treant",
+  "The Healer's Gauntlets": "the-healer-s-gauntlets",
   "The Heart and Hearth": "the-heart-and-hearth",
   "The House of Luck": "the-house-of-luck",
   "The K'bas Forest": "the-k-bas-forest",
+  "The Kingdom of Redemption": "the-kingdom-of-redemption",
   "The Knights of Mano": "the-knights-of-mano",
   "The Librarium": "the-librarium",
   "The Living Vines": "the-living-vines",
@@ -1783,6 +1853,8 @@
   "The Night of Blood": "the-night-of-blood",
   "The Old Mother": "the-old-mother",
   "The Oracene": "the-oracene",
+  "The Pink Leaf": "the-pink-leaf",
+  "The Porter's Workshop": "the-porter-s-workshop",
   "The Rainbow Coast": "the-rainbow-coast",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Shifting Sands": "the-shifting-sands",
@@ -1790,6 +1862,7 @@
   "The Shrine Guard": "the-shrine-guard",
   "The Shrine of the Stars": "the-shrine-of-the-stars",
   "The Six Kings": "the-six-kings",
+  "The Spacious Pouch": "the-spacious-pouch",
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
@@ -1797,6 +1870,8 @@
   "The Thinking Pools": "the-thinking-pools",
   "The Verdant Shamans": "the-verdant-shamans",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
+  "The Wreath Token of Safe Passage": "the-wreath-token-of-safe-passage",
+  "The Zintan": "the-zintan",
   "The Zintan Coins": "the-zintan-coins",
   "Tomes": "candlelight-tomes",
   "Tumasa": "tumasa",
@@ -1848,6 +1923,10 @@
   "Mora": [
    "mora",
    "mora-mora"
+  ],
+  "Naba": [
+   "adelbern-naba",
+   "perstrin-naba"
   ],
   "Norntide": [
    "corvyr-norntide",
