@@ -1182,21 +1182,16 @@
       "path": "assets/the-six-kings.webp",
       "title": "The Six Kings",
       "tags": [
-        "card"
+        "The Six Kings"
       ],
       "uploadedBy": "devin",
       "date": "2026-10-31T16:21:44.089Z",
       "owner": "devin",
       "allowed": [
         "devin",
-        "jack",
-        "jon",
-        "julie",
-        "sawyer",
-        "sylum",
-        "jason"
+        "jack"
       ],
-      "everyone": true
+      "everyone": false
     },
     "minashi": {
       "path": "assets/minashi.webp",
