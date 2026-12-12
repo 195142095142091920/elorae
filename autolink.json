@@ -429,6 +429,10 @@
    "n": "Greenbank",
    "o": "devin"
   },
+  "gren": {
+   "n": "Gren",
+   "o": "devin"
+  },
   "greymoor": {
    "n": "Greymoor",
    "o": "devin"
@@ -460,6 +464,10 @@
   },
   "harrison": {
    "n": "Harrison",
+   "o": "devin"
+  },
+  "haru": {
+   "n": "Haru",
    "o": "devin"
   },
   "heavy-helm": {
@@ -560,6 +568,10 @@
    "n": "Kalle Golos",
    "o": "devin"
   },
+  "kanani": {
+   "n": "Kanani",
+   "o": "devin"
+  },
   "kasim": {
    "n": "Kasim",
    "o": "devin"
@@ -630,6 +642,10 @@
   },
   "magara": {
    "n": "Magara",
+   "o": "devin"
+  },
+  "maius": {
+   "n": "Maius",
    "o": "devin"
   },
   "malicator": {
@@ -1043,6 +1059,10 @@
    "n": "The Broken Black Gem",
    "o": "devin"
   },
+  "the-chapel-of-amora": {
+   "n": "The Chapel of Amora",
+   "o": "devin"
+  },
   "the-dimensional-portals": {
    "n": "The Dimensional Portals",
    "o": "devin"
@@ -1051,8 +1071,16 @@
    "n": "The Empire of Raim",
    "a": "/assets/Ghostly Wanderer - Lords of the Raim Empire.png"
   },
+  "the-extending-blade": {
+   "n": "The Extending Blade",
+   "o": "devin"
+  },
   "the-fade-root": {
    "n": "The Fade Root",
+   "o": "devin"
+  },
+  "the-fading": {
+   "n": "The Fading",
    "o": "devin"
   },
   "the-giant-scorpions": {
@@ -1063,6 +1091,10 @@
    "n": "The Glaurfeldt",
    "a": "/assets/the-glaurfeldt.webp"
   },
+  "the-golden-apples": {
+   "n": "The Golden Apples",
+   "o": "devin"
+  },
   "the-guardian-scarab": {
    "n": "The Guardian Scarab",
    "o": "devin"
@@ -1071,12 +1103,20 @@
    "n": "The Heart and Hearth",
    "o": "devin"
   },
+  "the-house-of-luck": {
+   "n": "The House of Luck",
+   "o": "devin"
+  },
   "the-k-bas-forest": {
    "n": "The K'bas Forest",
    "a": "/assets/filibeth-in-the-kbas.webp"
   },
   "the-librarium": {
    "n": "The Librarium",
+   "o": "devin"
+  },
+  "the-mendakes": {
+   "n": "The Mendakes",
    "o": "devin"
   },
   "the-scarab-swarm": {
@@ -1096,6 +1136,14 @@
    "n": "The Starry Kingdom",
    "a": "/assets/the-starry-kingdom-2.webp"
   },
+  "the-thinking-pools": {
+   "n": "The Thinking Pools",
+   "o": "devin"
+  },
+  "tumasa": {
+   "n": "Tumasa",
+   "o": "devin"
+  },
   "tumunz": {
    "n": "Tumunz",
    "o": "devin"
@@ -1114,6 +1162,10 @@
   },
   "uma-sura": {
    "n": "Uma Sura",
+   "o": "devin"
+  },
+  "umi": {
+   "n": "Umi",
    "o": "devin"
   },
   "underrealm": {
@@ -1356,6 +1408,7 @@
   "Grand Porter": "grand-porter",
   "Greeb": "greeb",
   "Greenbank": "greenbank",
+  "Gren": "gren",
   "Greymoor": "greymoor",
   "Grove of Shiok": "grove-of-shiok",
   "Haethlin": "haethlin",
@@ -1367,6 +1420,7 @@
   "Harbour": "remsfall-harbour",
   "Harith": "harith",
   "Harrison": "harrison",
+  "Haru": "haru",
   "Heavy": "heavy-helm",
   "Heavy Helm": "heavy-helm",
   "Heen": "nil-heen",
@@ -1402,6 +1456,7 @@
   "Kaiden": "kaiden",
   "Kalle": "kalle-golos",
   "Kalle Golos": "kalle-golos",
+  "Kanani": "kanani",
   "Kasim": "kasim",
   "Kavari": "nilarem-kavari",
   "Khazari": "khazari",
@@ -1424,6 +1479,7 @@
   "Lord’s Wood": "lord-s-wood",
   "Maegoroth": "maegoroth",
   "Magara": "magara",
+  "Maius": "maius",
   "Malicator": "malicator",
   "Malyr": "malyr",
   "Mano": "mano",
@@ -1561,25 +1617,34 @@
   "The Ashen Houses": "the-ashen-houses",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Broken Black Gem": "the-broken-black-gem",
+  "The Chapel of Amora": "the-chapel-of-amora",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Empire of Raim": "the-empire-of-raim",
+  "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
+  "The Fading": "the-fading",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
+  "The Golden Apples": "the-golden-apples",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Heart and Hearth": "the-heart-and-hearth",
+  "The House of Luck": "the-house-of-luck",
   "The K'bas Forest": "the-k-bas-forest",
   "The Librarium": "the-librarium",
+  "The Mendakes": "the-mendakes",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Shifting Sands": "the-shifting-sands",
   "The Six Kings": "the-six-kings",
   "The Starry Kingdom": "the-starry-kingdom",
+  "The Thinking Pools": "the-thinking-pools",
   "Tomes": "candlelight-tomes",
+  "Tumasa": "tumasa",
   "Tumunz": "tumunz",
   "Twin Moon": "twin-moon",
   "Tyne’s Fortress": "tyne-s-fortress",
   "Ulric": "ulric",
   "Uma Sura": "uma-sura",
+  "Umi": "umi",
   "Underrealm": "underrealm",
   "Ungoric": "port-ungoric",
   "Uyin": "uyin",
