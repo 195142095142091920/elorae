@@ -38,6 +38,10 @@
    "n": "Alabaster Blade",
    "o": "devin"
   },
+  "alananta": {
+   "n": "Alananta",
+   "o": "devin"
+  },
   "alaric": {
    "n": "Alaric Morn",
    "a": "/assets/alaric-morn-2.webp"
@@ -57,6 +61,10 @@
   "ara-tess": {
    "n": "Ara Tess",
    "a": "/assets/ara-tess.webp"
+  },
+  "arboretum": {
+   "n": "Arboretum",
+   "o": "devin"
   },
   "arleth": {
    "n": "Arleth",
@@ -182,6 +190,10 @@
   "celurna": {
    "n": "Celurna",
    "a": "/assets/celurna.webp"
+  },
+  "clarisse": {
+   "n": "Clarisse",
+   "o": "devin"
   },
   "corvyr-norntide": {
    "n": "Corvyr Norntide",
@@ -373,6 +385,10 @@
    "n": "Grand Porter",
    "o": "devin"
   },
+  "greeb": {
+   "n": "Greeb",
+   "o": "devin"
+  },
   "greenbank": {
    "n": "Greenbank",
    "o": "devin"
@@ -418,6 +434,10 @@
    "n": "Hesk",
    "a": "/assets/Hesk.png"
   },
+  "high-guard": {
+   "n": "High Guard",
+   "o": "devin"
+  },
   "high-shasir": {
    "n": "High Shasir",
    "o": "devin"
@@ -440,6 +460,10 @@
   },
   "iliumagor": {
    "n": "Iliumagor",
+   "o": "devin"
+  },
+  "illuminating-lantern": {
+   "n": "Illuminating Lantern",
    "o": "devin"
   },
   "imani-valash": {
@@ -512,6 +536,10 @@
    "n": "Kuroishi",
    "a": "/assets/Ashforge Kuroishi.png"
   },
+  "lana": {
+   "n": "Lana",
+   "o": "devin"
+  },
   "larellan": {
    "n": "Larellan",
    "a": "/assets/larellan.webp"
@@ -568,6 +596,10 @@
    "n": "Merv’s Crossing",
    "o": "devin"
   },
+  "milana": {
+   "n": "Milana",
+   "o": "devin"
+  },
   "minashi": {
    "n": "Minashi",
    "a": "/assets/minashi.webp"
@@ -598,6 +630,10 @@
   },
   "myrna": {
    "n": "Myrna",
+   "o": "devin"
+  },
+  "nachir": {
+   "n": "Nachir",
    "o": "devin"
   },
   "nadra": {
@@ -664,6 +700,10 @@
    "n": "Phantom Cavern",
    "a": "/assets/Phantom Cavern.png"
   },
+  "pink-sapling": {
+   "n": "Pink Sapling",
+   "o": "devin"
+  },
   "port-ungoric": {
    "n": "Port Ungoric",
    "o": "devin"
@@ -682,6 +722,10 @@
   },
   "rallice-anoram": {
    "n": "Rallice Anoram",
+   "o": "devin"
+  },
+  "ramona": {
+   "n": "Ramona",
    "o": "devin"
   },
   "rathalon": {
@@ -733,6 +777,14 @@
    "n": "Road of Victory",
    "o": "devin"
   },
+  "romels": {
+   "n": "Romels",
+   "o": "devin"
+  },
+  "ronan": {
+   "n": "Ronan",
+   "o": "devin"
+  },
   "ruins-of-dhe-buad": {
    "n": "Ruins of Dhe Buad",
    "o": "devin"
@@ -745,12 +797,24 @@
    "n": "Salhinurash",
    "o": "devin"
   },
+  "salty-sands": {
+   "n": "Salty Sands",
+   "o": "devin"
+  },
   "samafi": {
    "n": "Samafi",
    "o": "devin"
   },
+  "samara": {
+   "n": "Samara",
+   "o": "devin"
+  },
   "sanctum-ward": {
    "n": "Sanctum Ward",
+   "o": "devin"
+  },
+  "sandstorm": {
+   "n": "Sandstorm",
    "o": "devin"
   },
   "saoirse": {
@@ -817,6 +881,10 @@
   "sthistu": {
    "n": "Sthistu",
    "a": "/assets/Sthistu.png"
+  },
+  "sura-and-sana": {
+   "n": "Sura and Sana",
+   "o": "devin"
   },
   "sword-of-torados": {
    "n": "Sword of Torados",
@@ -1019,6 +1087,7 @@
   "Akath": "akath",
   "Ala Nahri": "ala-nahri",
   "Alabaster Blade": "alabaster-blade",
+  "Alananta": "alananta",
   "Alaric": "alaric",
   "Alaric Morn": "alaric",
   "Amora": "amora",
@@ -1026,6 +1095,7 @@
   "Anoram’s Trust": "anoram-s-trust",
   "Aoife": "aoife",
   "Ara Tess": "ara-tess",
+  "Arboretum": "arboretum",
   "Arleth": "arleth",
   "Arrow True": "arrow-true",
   "Asenia": "asenia",
@@ -1064,6 +1134,7 @@
   "Caurobor": "caurobor",
   "Celestial Sands": "celestial-sands",
   "Celurna": "celurna",
+  "Clarisse": "clarisse",
   "Corvyr": "corvyr-norntide",
   "Corvyr Norntide": "corvyr-norntide",
   "Corwin": "corwin-norntide",
@@ -1126,6 +1197,7 @@
   "Golos": "kalle-golos",
   "Grand": "grand-porter",
   "Grand Porter": "grand-porter",
+  "Greeb": "greeb",
   "Greenbank": "greenbank",
   "Greymoor": "greymoor",
   "Grove of Shiok": "grove-of-shiok",
@@ -1143,6 +1215,7 @@
   "Heldranc": "heldranc",
   "Helm": "heavy-helm",
   "Helviath": "galand-helviath",
+  "High Guard": "high-guard",
   "High Shasir": "high-shasir",
   "Highborne": "highborne",
   "Holy Three": "holy-three",
@@ -1151,6 +1224,8 @@
   "Ilium": "ilium-legendarium",
   "Ilium Legendarium": "ilium-legendarium",
   "Iliumagor": "iliumagor",
+  "Illuminating": "illuminating-lantern",
+  "Illuminating Lantern": "illuminating-lantern",
   "Imani": "imani-valash",
   "Imani Valash": "imani-valash",
   "Imroten": "imroten",
@@ -1174,6 +1249,8 @@
   "Krim": "krim",
   "Kuranata": "kuranata",
   "Kuroishi": "kuroishi",
+  "Lana": "lana",
+  "Lantern": "illuminating-lantern",
   "Larellan": "larellan",
   "Legacy of Aghoras": "legacy-of-aghoras",
   "Legendarium": "ilium-legendarium",
@@ -1190,6 +1267,7 @@
   "Megana": "megana",
   "Ment": "ment",
   "Merv’s Crossing": "merv-s-crossing",
+  "Milana": "milana",
   "Minashi": "minashi",
   "Mintas": "mintas-fae",
   "Mintas Fae": "mintas-fae",
@@ -1201,6 +1279,7 @@
   "Mycona": "mycona",
   "Myrna": "myrna",
   "Naba": "perstrin-naba",
+  "Nachir": "nachir",
   "Nadra": "nadra",
   "Nahri": "ala-nahri",
   "Nanaga": "yuo-nanaga",
@@ -1227,6 +1306,8 @@
   "Petra": "petra-blaine",
   "Petra Blaine": "petra-blaine",
   "Phantom Cavern": "phantom-cavern",
+  "Pink": "pink-sapling",
+  "Pink Sapling": "pink-sapling",
   "Port": "port-ungoric",
   "Port Ungoric": "port-ungoric",
   "Porter": "grand-porter",
@@ -1235,6 +1316,7 @@
   "Raith": "raith",
   "Rallice": "rallice-anoram",
   "Rallice Anoram": "rallice-anoram",
+  "Ramona": "ramona",
   "Rathalon": "rathalon",
   "Rathkin": "vaerek",
   "Raznas": "raznas-honormail",
@@ -1251,15 +1333,21 @@
   "Rippling River": "rippling-river",
   "Road": "saystone-road",
   "Road of Victory": "road-of-victory",
+  "Romels": "romels",
+  "Ronan": "ronan",
   "Ruins of Dhe Buad": "ruins-of-dhe-buad",
   "Sable": "syr-sable",
   "Salaseth": "salaseth",
   "Salhinurash": "salhinurash",
+  "Salty Sands": "salty-sands",
   "Samafi": "samafi",
+  "Samara": "samara",
   "Sanctum": "sanctum-ward",
   "Sanctum Ward": "sanctum-ward",
+  "Sandstorm": "sandstorm",
   "Saoirse": "saoirse",
   "Saoirse's Arlethian Tide": "saoirse-s-arlethian-tide",
+  "Sapling": "pink-sapling",
   "Sar Sareen": "sar-sareen",
   "Sareen": "sar-sareen",
   "Saystone": "saystone-road",
@@ -1279,6 +1367,7 @@
   "Silver Hole": "silver-hole",
   "Sthistu": "sthistu",
   "Sura": "uma-sura",
+  "Sura and Sana": "sura-and-sana",
   "Sword of Torados": "sword-of-torados",
   "Syr Sable": "syr-sable",
   "Taer": "taer-para",
