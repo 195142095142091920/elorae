@@ -524,6 +524,10 @@
    "n": "Izil",
    "a": "/assets/izil.webp"
   },
+  "jade-cat": {
+   "n": "Jade Cat",
+   "o": "devin"
+  },
   "jakor": {
    "n": "Jakor",
    "o": "devin"
@@ -598,6 +602,10 @@
   },
   "light-and-shadow": {
    "n": "Light and Shadow",
+   "o": "devin"
+  },
+  "lord-of-the-four": {
+   "n": "Lord of the Four",
    "o": "devin"
   },
   "lord-s-wood": {
@@ -1011,17 +1019,37 @@
    "o": "devin",
    "a": "/assets/Ghostly Wanderer - Vorn's Congregation.png"
   },
+  "the-broken-black-gem": {
+   "n": "The Broken Black Gem",
+   "o": "devin"
+  },
   "the-empire-of-raim": {
    "n": "The Empire of Raim",
    "a": "/assets/Ghostly Wanderer - Lords of the Raim Empire.png"
+  },
+  "the-giant-scorpions": {
+   "n": "The Giant Scorpions",
+   "o": "devin"
   },
   "the-glaurfeldt": {
    "n": "The Glaurfeldt",
    "a": "/assets/the-glaurfeldt.webp"
   },
+  "the-guardian-scarab": {
+   "n": "The Guardian Scarab",
+   "o": "devin"
+  },
   "the-k-bas-forest": {
    "n": "The K'bas Forest",
    "a": "/assets/filibeth-in-the-kbas.webp"
+  },
+  "the-scarab-swarm": {
+   "n": "The Scarab Swarm",
+   "o": "devin"
+  },
+  "the-shifting-sands": {
+   "n": "The Shifting Sands",
+   "o": "devin"
   },
   "the-six-kings": {
    "n": "The Six Kings",
@@ -1323,6 +1351,8 @@
   "Ishi": "ai-ishi",
   "Ito Gangara": "ito-gangara",
   "Izil": "izil",
+  "Jade": "jade-cat",
+  "Jade Cat": "jade-cat",
   "Jakor": "jakor",
   "Jalal": "jalal",
   "Jiatra": "jiatra",
@@ -1347,6 +1377,7 @@
   "Legendarium": "ilium-legendarium",
   "Leonis": "leonis",
   "Light and Shadow": "light-and-shadow",
+  "Lord of the Four": "lord-of-the-four",
   "Lord’s Wood": "lord-s-wood",
   "Maegoroth": "maegoroth",
   "Magara": "magara",
@@ -1484,9 +1515,14 @@
   "Thalancord's Arrival": "thalancord-s-arrival",
   "Thalane": "entet-thalane",
   "The Beckoning Bell": "the-beckoning-bell",
+  "The Broken Black Gem": "the-broken-black-gem",
   "The Empire of Raim": "the-empire-of-raim",
+  "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
+  "The Guardian Scarab": "the-guardian-scarab",
   "The K'bas Forest": "the-k-bas-forest",
+  "The Scarab Swarm": "the-scarab-swarm",
+  "The Shifting Sands": "the-shifting-sands",
   "The Six Kings": "the-six-kings",
   "The Starry Kingdom": "the-starry-kingdom",
   "Tomes": "candlelight-tomes",
