@@ -895,3 +895,5 @@ html.ee-page-editing .ee-page figure img { cursor: pointer; }
 }
 /* ne1: while editing the Journal, an empty paragraph (<p><br></p>, as in a new entry) shows as a line to type in; the Rise view trims a chapter's leading <br>. */
 html.jr.ee-editing:not(.jr-classic) body.journal-rise main.read > p > br:only-child { display: inline !important; }
+/* tp1: a template detected from the Dossier (no tpl- class yet): hollow dot */
+.ee-tpl-item.ee-det::after { background: transparent; box-shadow: inset 0 0 0 1px #f3eee6; }

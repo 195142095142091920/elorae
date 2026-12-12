@@ -506,7 +506,7 @@
     var newBtn = admin ? ib("ee-newart", "New article", "new") : '';
     var delBtn = admin && articleSlugOfPath() ? ib("ee-delart", "Delete article", "trash", "ee-danger") : '';
     var imgBtn = (state.page && Media && P.canEdit(state.profile, PATH)) ? ib("ee-img", "Insert image", "imgadd") : '';
-    var tplBtn = templatesAllowed() ? ib("ee-tpl", "Template", "template", "", ' aria-haspopup="menu" aria-expanded="false"') : '';
+    var tplBtn = anyTplAllowed() ? ib("ee-tpl", "Template", "template", "", ' aria-haspopup="menu" aria-expanded="false"') : '';
     var artsBtn = state.arts ? '<button type="button" class="ee-btn ee-ic" id="ee-arts-btn" aria-label="Art (' + state.arts.list.length + ')" title="Art" aria-expanded="' + (state.arts.open ? "true" : "false") + '">' + ic("arts") + '<span class="ee-count" aria-hidden="true">' + state.arts.list.length + '</span></button>' : '';
     bar('<span class="ee-msg">' + esc(msg || "") + '</span>' +
       tplBtn + artsBtn + imgBtn + shareBtn + ownerBtn + delBtn + /* bx1: Art, New article removed from the bar (code kept) */
@@ -543,20 +543,145 @@
     if ($("ee-arts")) setTimeout(positionArts, 0);
   }
 
-  /* ---------------- Article templates (Dossier presets) ----------------
-     Template on the edit bar: None or one of Media.ART_TEMPLATES. Choosing one adds its fields as
-     empty Dossier rows (after the rows already there; a label that is already there is not added
-     twice) and keeps the type as a tpl-<id> class on dl.art-dossier, so it shows as selected next
-     time. Switching never deletes a filled row: it only drops the old type's rows that are still
-     empty and adds the new type's missing ones. The rows are ordinary <dt>/<dd> page content, saved
-     with the body (both copies); empty ones are hidden from viewers by html.css (tpl1). */
+  /* ---------------- Templates: switch after creation, content converts (tp1) ----------------
+     Template button on the edit bar (#ee-tpl), Devin's edit mode only.
+     - Index articles: None or one of Media.ART_TEMPLATES (Dossier presets). Every article shares
+       the same Codex layout (hero, Description, Dossier, Lore, Related, art), so all of that carries
+       over untouched; a template only shapes the Dossier. The current type is the tpl-<id> class
+       on dl.art-dossier, or, without one, detected from the rows / Category value (shown as
+       "detected"). Switching CONVERTS the Dossier: a filled row whose label has an equivalent in
+       the new type is renamed to it (Homeland -> Origin, Titles -> Aliases, Founded -> Settled...),
+       value kept as is; filled rows with no equivalent stay where they are (never dropped); only
+       the old type's EMPTY rows go; the new type's missing fields are added empty.
+     - Journal chapters (the chapter on screen): "Summary + Full Chronicle" (h3 Summary, h3 Full
+       Chronicle) or "Chronicle only". To Chronicle only: the two h3 labels (and empty lines
+       between them) go, every summary paragraph stays as the chapter's opening text. Back again
+       in the same session: the labels return exactly where they were; otherwise a Summary label
+       + one empty line + Full Chronicle label go under the chapter heading, the text after them.
+     Nothing is committed until Save; Cancel discards (normal edit flow). */
   function templatesAllowed() {
     return !!(Media && Media.ART_TEMPLATES && state.editing && state.page && state.page.el && state.page.el.matches("main.art-body"));
   }
+  var JOURNAL_TEMPLATES = [
+    { id: "two-piece", label: "Summary + Full Chronicle" },
+    { id: "chronicle", label: "Chronicle only" }
+  ];
+  function journalTplAllowed() {
+    var b = document.body;
+    return !!(state.editing && state.page && state.page.el && state.page.el.matches("main.read") &&
+      b.classList.contains("journal-page") && b.classList.contains("journal-rise") && !b.classList.contains("rise-page") &&
+      state.page.el.querySelector(":scope > h1, :scope > h2"));
+  }
+  function anyTplAllowed() { return templatesAllowed() || journalTplAllowed(); }
   function dossierEl() { return state.page && state.page.el.querySelector("dl.art-dossier"); }
   function currentTemplate() {
     var dl = dossierEl(), m = dl && /(?:^|\s)tpl-([\w-]+)/.exec(dl.className);
     return m && Media.artTemplate(m[1]) ? m[1] : "";
+  }
+  /* Equivalent Dossier labels across templates (lower case). */
+  var TPL_EQUIV = [
+    ["homeland", "land of origin", "origin", "home", "place of origin"],
+    ["founded", "settled", "established", "divination and founding"],
+    ["aliases", "titles", "also known as", "epithets", "other names"],
+    ["leadership", "government", "leader", "leaders", "ruler"],
+    ["owners", "owner", "wielder", "bearer"],
+    ["affiliation", "allegiance", "faction"],
+    ["region", "territory"],
+    ["relatives", "family", "kin"]
+  ];
+  function tplGroup(l) { for (var i = 0; i < TPL_EQUIV.length; i++) if (TPL_EQUIV[i].indexOf(l) >= 0) return i; return -1; }
+  var TPL_CATEGORY = { person: "people", people: "people", companion: "people", character: "people", "item / work": "item", item: "item", armament: "item", weapon: "item", "order / people": "faction", faction: "faction", order: "faction", race: "race", conflict: "conflict", war: "conflict", city: "city", town: "city", region: "region" };
+  function dossierRows(dl) {
+    var out = [];
+    if (!dl) return out;
+    Array.prototype.forEach.call(dl.querySelectorAll(":scope > dt"), function (dt) {
+      var dd = dt.nextElementSibling;
+      out.push({ dt: dt, dd: dd && dd.tagName === "DD" ? dd : null, l: norm(dt.textContent).toLowerCase() });
+    });
+    return out;
+  }
+  /* The article's template: its tpl- class, else detected from the rows (2+ of a type's fields filled
+     or present), else from a Category row. { id, detected } */
+  function articleTemplateInfo() {
+    var cur = currentTemplate();
+    if (cur) return { id: cur, detected: false };
+    var rows = dossierRows(dossierEl());
+    if (!rows.length) return { id: "", detected: false };
+    var best = "", score = 0;
+    Media.ART_TEMPLATES.forEach(function (t) {
+      var s = 0;
+      t.fields.forEach(function (f) { if (rows.some(function (r) { return r.l === f.toLowerCase(); })) s++; });
+      if (s > score) { score = s; best = t.id; }
+    });
+    if (score >= 2) return { id: best, detected: true };
+    var cat = rows.filter(function (r) { return r.l === "category" && r.dd; })[0];
+    var v = cat ? norm(cat.dd.textContent).toLowerCase() : "";
+    if (v && TPL_CATEGORY[v] && Media.artTemplate(TPL_CATEGORY[v])) return { id: TPL_CATEGORY[v], detected: true };
+    return { id: "", detected: false };
+  }
+  /* Journal: the chapter on screen (Rise shows one at a time). */
+  function journalChapter() {
+    var main = state.page.el, heads = Array.prototype.filter.call(main.children, function (n) { return /^H[12]$/.test(n.tagName); });
+    var head = heads.filter(function (h) { return h.getClientRects().length && getComputedStyle(h).display !== "none"; })[0];
+    if (!head) {
+      var sel = window.getSelection(), an = sel && sel.rangeCount ? sel.anchorNode : null;
+      while (an && an.parentNode !== main) an = an.parentNode;
+      if (an) for (var k = heads.length - 1; k >= 0; k--) if (heads[k].compareDocumentPosition(an) & 4 || heads[k] === an) { head = heads[k]; break; }
+    }
+    head = head || heads[0];
+    if (!head) return null;
+    var nodes = [], n = head.nextElementSibling;
+    while (n && !/^H[12]$/.test(n.tagName)) { nodes.push(n); n = n.nextElementSibling; }
+    return { head: head, nodes: nodes };
+  }
+  function jLabel(n, re) { return n && n.tagName === "H3" && re.test(norm(n.textContent)); }
+  var RE_SUM = /^summary$/i, RE_CHRON = /^(full )?chronicle$/i;
+  function journalTemplateOf(ch) {
+    return ch && ch.nodes.some(function (n) { return jLabel(n, RE_SUM); }) ? "two-piece" : "chronicle";
+  }
+  function isBlankLine(n) { return n && n.tagName === "P" && !norm(n.textContent) && !n.querySelector("img, figure, picture"); }
+  var tplMemo = new WeakMap(), tplOrig = new WeakMap();
+  function applyJournalTemplate(type) {
+    var ch = journalChapter(); if (!ch) return;
+    var cur = journalTemplateOf(ch), nt = JOURNAL_TEMPLATES.filter(function (t) { return t.id === type; })[0];
+    if (!nt) return;
+    if (type === cur) { editBar("Template: " + nt.label); return; }
+    var main = state.page.el, msg;
+    if (type === "chronicle") {
+      // Remove only the two labels and any empty lines between them; every word and picture stays.
+      var removed = [], inSum = false;
+      ch.nodes.forEach(function (n) {
+        if (jLabel(n, RE_SUM)) { inSum = true; removed.push(n); return; }
+        if (jLabel(n, RE_CHRON)) { inSum = false; removed.push(n); return; }
+        if (inSum && isBlankLine(n)) removed.push(n);
+      });
+      var memo = removed.map(function (n) { return { node: n, before: n.nextSibling }; });
+      removed.forEach(function (n) { n.remove(); });
+      tplMemo.set(ch.head, memo);
+      msg = "Template: " + nt.label + " \u00b7 summary kept as opening text";
+    } else {
+      var memo2 = tplMemo.get(ch.head), ok = memo2 && memo2.every(function (m) { return !m.node.parentNode && (!m.before || m.before.parentNode === main || memo2.some(function (o) { return o.node === m.before; })); });
+      if (ok) {
+        for (var i = memo2.length - 1; i >= 0; i--) {
+          var m = memo2[i], ref = m.before && m.before.parentNode === main ? m.before : (m.before ? null : (ch.nodes.length ? ch.nodes[ch.nodes.length - 1].nextSibling : ch.head.nextSibling));
+          main.insertBefore(m.node, ref);
+        }
+        tplMemo.delete(ch.head);
+        msg = "Template: " + nt.label + " \u00b7 restored";
+      } else {
+        var h1 = document.createElement("h3"); h1.textContent = "Summary";
+        var p = document.createElement("p"); p.appendChild(document.createElement("br"));
+        var h2 = document.createElement("h3"); h2.textContent = "Full Chronicle";
+        // Under the heading, after the chapter's opening spacer line if it has one.
+        var at = ch.head.nextElementSibling;
+        if (isBlankLine(at)) at = at.nextElementSibling;
+        main.insertBefore(h1, at); main.insertBefore(p, at); main.insertBefore(h2, at);
+        msg = "Template: " + nt.label + " \u00b7 text moved under Full Chronicle";
+        setTimeout(function () { caretAt(p); }, 0);
+      }
+    }
+    markDirty();
+    editBar(msg);
   }
   function ddEmpty(dd) { return !!dd && !norm(dd.textContent) && !dd.querySelector("img"); }
   function closeTemplateMenu() {
@@ -568,11 +693,14 @@
   function toggleTemplateMenu() {
     if ($("ee-tpl-menu")) { closeTemplateMenu(); return; }
     var btn = $("ee-tpl"); if (!btn) return;
-    var cur = currentTemplate();
-    var items = [{ id: "", label: "None" }].concat(Media.ART_TEMPLATES);
-    var menu = el("div", { id: "ee-tpl-menu", "class": "ee-tpl-menu", role: "menu", "data-ee-ui": "1" },
+    var journal = !templatesAllowed() && journalTplAllowed();
+    var info = journal ? { id: journalTemplateOf(journalChapter()), detected: false } : articleTemplateInfo();
+    var cur = info.id;
+    var items = journal ? JOURNAL_TEMPLATES : [{ id: "", label: "None" }].concat(Media.ART_TEMPLATES);
+    var menu = el("div", { id: "ee-tpl-menu", "class": "ee-tpl-menu", role: "menu", "data-ee-ui": "1", "data-kind": journal ? "journal" : "article" },
       '<div class="ee-tpl-head">Template</div>' + items.map(function (t) {
-        return '<button type="button" role="menuitemradio" aria-checked="' + (t.id === cur) + '" class="ee-tpl-item' + (t.id === cur ? " ee-on" : "") + '" data-tpl="' + esc(t.id) + '">' + esc(t.label) + "</button>";
+        var on = t.id === cur;
+        return '<button type="button" role="menuitemradio" aria-checked="' + on + '" class="ee-tpl-item' + (on ? " ee-on" : "") + (on && info.detected ? " ee-det" : "") + '" data-tpl="' + esc(t.id) + '"' + (on && info.detected ? ' title="Detected from the Dossier"' : "") + '>' + esc(t.label) + "</button>";
       }).join(""));
     document.body.appendChild(menu);
     var r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
@@ -580,19 +708,20 @@
     var top = r.top - mh - 8; if (top < 8) top = Math.min(window.innerHeight - mh - 8, r.bottom + 8);
     menu.style.left = Math.round(left) + "px"; menu.style.top = Math.round(top) + "px";
     btn.setAttribute("aria-expanded", "true");
+    menu.addEventListener("mousedown", function (e) { e.preventDefault(); });
     menu.addEventListener("click", function (e) {
       var it = e.target.closest("[data-tpl]"); if (!it) return;
       closeTemplateMenu();
-      applyTemplate(it.getAttribute("data-tpl"));
+      if (journal) applyJournalTemplate(it.getAttribute("data-tpl")); else applyTemplate(it.getAttribute("data-tpl"));
     });
     setTimeout(function () { document.addEventListener("mousedown", tplOutside, true); }, 0);
   }
   function applyTemplate(type) {
     if (!templatesAllowed()) return;
-    var main = state.page.el, cur = currentTemplate();
+    var info = articleTemplateInfo(), cur = info.id;
     var nt = type ? Media.artTemplate(type) : null;
     if (type && !nt) return;
-    if ((type || "") === cur) { editBar(nt ? "Template: " + nt.label : "No template"); return; }
+    if ((type || "") === cur && !info.detected) { editBar(nt ? "Template: " + nt.label : "No template"); return; }
     var ot = cur ? Media.artTemplate(cur) : null;
     var lc = function (x) { return norm(x).toLowerCase(); };
     var oldF = (ot ? ot.fields : []).map(lc), newF = (nt ? nt.fields : []).map(lc);
@@ -601,16 +730,38 @@
       if (!nt) { editBar("No template"); return; }
       dl = ensureDossier();
     }
-    // Drop the old type's rows that are still empty (and not part of the new type).
-    Array.prototype.slice.call(dl.querySelectorAll(":scope > dt")).forEach(function (dt) {
-      var dd = dt.nextElementSibling;
-      if (!dd || dd.tagName !== "DD") return;
-      var l = lc(dt.textContent);
-      if (oldF.indexOf(l) >= 0 && newF.indexOf(l) < 0 && ddEmpty(dd)) { dt.remove(); dd.remove(); }
+    var rows = dossierRows(dl), mapped = [];
+    var present = function (l) { return rows.some(function (r) { return r.l === l && r.dt.isConnected; }); };
+    // 1. Convert: a filled row whose label is not in the new type takes the new type's equivalent label.
+    //    A row renamed earlier in this session takes its original label back when that fits better
+    //    (the new type has it, or has no equivalent at all), so switching back restores the labels.
+    rows.forEach(function (r) {
+      if (!r.l || !r.dd || ddEmpty(r.dd)) return;
+      var orig = tplOrig.get(r.dt), ol = orig ? lc(orig) : "";
+      if (newF.indexOf(r.l) >= 0 && (!ol || ol === r.l || newF.indexOf(ol) < 0)) return;
+      var target = "";
+      if (ol && ol !== r.l && newF.indexOf(ol) >= 0) target = ol;
+      else {
+        var g = tplGroup(r.l);
+        target = g < 0 ? "" : (newF.filter(function (f) { return tplGroup(f) === g; })[0] || "");
+        if (!target && ol && ol !== r.l) target = ol;
+      }
+      if (!target || target === r.l) return;
+      // The new label may already be there: take its slot only when that row is empty.
+      var other = rows.filter(function (o) { return o !== r && o.l === target && o.dt.isConnected; })[0];
+      if (other) { if (other.dd && !ddEmpty(other.dd)) return; other.dt.remove(); if (other.dd) other.dd.remove(); }
+      var label = target === ol ? orig : ((nt && nt.fields.filter(function (f) { return lc(f) === target; })[0]) || target);
+      if (!orig) tplOrig.set(r.dt, norm(r.dt.textContent));
+      mapped.push(norm(r.dt.textContent) + " \u2192 " + label);
+      r.dt.textContent = label; r.l = target;
     });
-    // Add the new type's missing rows, in its order, after what is there.
+    // 2. Drop the old type's rows that are still empty (and not part of the new type).
+    dossierRows(dl).forEach(function (r) {
+      if (oldF.indexOf(r.l) >= 0 && newF.indexOf(r.l) < 0 && (!r.dd || ddEmpty(r.dd))) { r.dt.remove(); if (r.dd) r.dd.remove(); }
+    });
+    // 3. Add the new type's missing rows, in its order, after what is there.
     var have = {};
-    Array.prototype.forEach.call(dl.querySelectorAll(":scope > dt"), function (dt) { have[lc(dt.textContent)] = 1; });
+    dossierRows(dl).forEach(function (r) { have[r.l] = 1; });
     var added = 0;
     (nt ? nt.fields : []).forEach(function (f) {
       if (have[lc(f)]) return;
@@ -618,13 +769,20 @@
       var dd = document.createElement("dd");
       dl.appendChild(dt); dl.appendChild(dd); added++;
     });
+    var kept = dossierRows(dl).filter(function (r) { return r.l && r.l !== "name" && newF.indexOf(r.l) < 0 && r.dd && !ddEmpty(r.dd); }).length;
     Array.prototype.slice.call(dl.classList).forEach(function (c) { if (/^tpl-/.test(c)) dl.classList.remove(c); });
     if (nt) dl.classList.add("tpl-" + nt.id);
+    if (!dl.className) dl.className = "art-dossier";
     // A Dossier the template itself created goes again when nothing is left in it.
     var box = dl.closest("section.art-sec");
     if (!dl.querySelector("dt") && box && box.id === "dossier" && !(pageSrc().map && pageSrc().map.get(box))) box.remove();
     state.dirty = true;
-    editBar(nt ? "Template: " + nt.label + (added ? " \u00b7 " + added + " field" + (added > 1 ? "s" : "") + " added" : "") : "No template \u00b7 empty fields removed");
+    var bits = [];
+    if (mapped.length) bits.push(mapped.length + " mapped");
+    if (added) bits.push(added + " added");
+    if (kept) bits.push(kept + " kept");
+    editBar((nt ? "Template: " + nt.label : "No template") + (bits.length ? " \u00b7 " + bits.join(", ") : ""));
+    if (mapped.length) state.tplMapped = mapped;
     var first = nt && Array.prototype.filter.call(dl.querySelectorAll(":scope > dd"), ddEmpty)[0];
     if (first) { try { first.scrollIntoView({ block: "center" }); } catch (e) {} }
     dossierTools();
