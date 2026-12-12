@@ -217,6 +217,10 @@
    "n": "Daeloth",
    "a": "/assets/daeloth.webp"
   },
+  "dajin": {
+   "n": "Dajin",
+   "o": "devin"
+  },
   "darcdressil": {
    "n": "Darcdressil",
    "o": "devin",
@@ -434,6 +438,10 @@
    "n": "Hesk",
    "a": "/assets/Hesk.png"
   },
+  "high-crown": {
+   "n": "High Crown",
+   "o": "devin"
+  },
   "high-guard": {
    "n": "High Guard",
    "o": "devin"
@@ -584,6 +592,10 @@
    "n": "Marisha Norntide",
    "o": "devin"
   },
+  "massimo": {
+   "n": "Massimo",
+   "o": "devin"
+  },
   "megana": {
    "n": "Megana",
    "a": "/assets/megana.webp"
@@ -614,6 +626,10 @@
   },
   "mora": {
    "n": "Mora",
+   "o": "devin"
+  },
+  "mora-mora": {
+   "n": "Mora Mora",
    "o": "devin"
   },
   "morath": {
@@ -777,6 +793,10 @@
    "n": "Road of Victory",
    "o": "devin"
   },
+  "rojad": {
+   "n": "Rojad",
+   "o": "devin"
+  },
   "romels": {
    "n": "Romels",
    "o": "devin"
@@ -878,6 +898,10 @@
    "n": "Silver Hole",
    "o": "devin"
   },
+  "sorok": {
+   "n": "Sorok",
+   "o": "devin"
+  },
   "sthistu": {
    "n": "Sthistu",
    "a": "/assets/Sthistu.png"
@@ -916,6 +940,10 @@
   },
   "tarn": {
    "n": "Tarn",
+   "o": "devin"
+  },
+  "tasi": {
+   "n": "Tasi",
    "o": "devin"
   },
   "telorin": {
@@ -1020,6 +1048,10 @@
   "vehem-adahr": {
    "n": "Vehem Adahr",
    "a": "/assets/Vehem Adahr.png"
+  },
+  "vendeso": {
+   "n": "Vendeso",
+   "o": "devin"
   },
   "vorn": {
    "n": "Vorn",
@@ -1142,6 +1174,7 @@
   "Cressana": "cressana",
   "Cursed of Olesh": "cursed-of-olesh",
   "Daeloth": "daeloth",
+  "Dajin": "dajin",
   "Darcdressil": "darcdressil",
   "Darmstadt": "darmstadt",
   "Darril": "darril",
@@ -1215,6 +1248,7 @@
   "Heldranc": "heldranc",
   "Helm": "heavy-helm",
   "Helviath": "galand-helviath",
+  "High Crown": "high-crown",
   "High Guard": "high-guard",
   "High Shasir": "high-shasir",
   "Highborne": "highborne",
@@ -1264,6 +1298,7 @@
   "Mano": "mano",
   "Marisha": "marisha-norntide",
   "Marisha Norntide": "marisha-norntide",
+  "Massimo": "massimo",
   "Megana": "megana",
   "Ment": "ment",
   "Merv’s Crossing": "merv-s-crossing",
@@ -1273,6 +1308,7 @@
   "Mintas Fae": "mintas-fae",
   "Montmorian": "montmorian",
   "Mora": "mora",
+  "Mora Mora": "mora-mora",
   "Morath": "morath",
   "Morn": "alaric",
   "Morrigan": "morrigan",
@@ -1333,6 +1369,7 @@
   "Rippling River": "rippling-river",
   "Road": "saystone-road",
   "Road of Victory": "road-of-victory",
+  "Rojad": "rojad",
   "Romels": "romels",
   "Ronan": "ronan",
   "Ruins of Dhe Buad": "ruins-of-dhe-buad",
@@ -1365,6 +1402,7 @@
   "Silent City": "silent-city",
   "Silver Forest": "silver-forest",
   "Silver Hole": "silver-hole",
+  "Sorok": "sorok",
   "Sthistu": "sthistu",
   "Sura": "uma-sura",
   "Sura and Sana": "sura-and-sana",
@@ -1377,6 +1415,7 @@
   "Talke": "talke",
   "Tameth": "tameth",
   "Tarn": "tarn",
+  "Tasi": "tasi",
   "Teloch": "sen-teloch-ini",
   "Telorin": "telorin",
   "Telorin Nelis": "telorin",
@@ -1411,6 +1450,7 @@
   "Vana": "vana",
   "Vehem": "vehem-adahr",
   "Vehem Adahr": "vehem-adahr",
+  "Vendeso": "vendeso",
   "Vial": "bubbling-vial",
   "Vorn": "vorn",
   "Ward": "sanctum-ward",
@@ -1432,6 +1472,10 @@
   "Hesk": [
    "hesk",
    "(atlas place)"
+  ],
+  "Mora": [
+   "mora",
+   "mora-mora"
   ],
   "Norntide": [
    "corvyr-norntide",
