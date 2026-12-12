@@ -580,6 +580,10 @@
    "n": "Kasim",
    "o": "devin"
   },
+  "kennis": {
+   "n": "Kennis",
+   "o": "devin"
+  },
   "khazari": {
    "n": "Khazari",
    "o": "devin"
@@ -595,6 +599,10 @@
   "kojin": {
    "n": "Kojin En",
    "a": "/assets/Kojin.png"
+  },
+  "korath": {
+   "n": "Korath",
+   "o": "devin"
   },
   "krael": {
    "n": "Krael",
@@ -905,6 +913,10 @@
    "n": "Salyo",
    "o": "devin"
   },
+  "salyon-din": {
+   "n": "Salyon Din",
+   "o": "devin"
+  },
   "samafi": {
    "n": "Samafi",
    "o": "devin"
@@ -1066,6 +1078,10 @@
    "n": "The Ashen Houses",
    "o": "devin"
   },
+  "the-axe-of-mano": {
+   "n": "The Axe of Mano",
+   "o": "devin"
+  },
   "the-beckoning-bell": {
    "n": "The Beckoning Bell",
    "o": "devin",
@@ -1091,6 +1107,10 @@
    "n": "The Empire of Raim",
    "a": "/assets/Ghostly Wanderer - Lords of the Raim Empire.png"
   },
+  "the-empire-of-reim": {
+   "n": "The Empire of Reim",
+   "o": "devin"
+  },
   "the-extending-blade": {
    "n": "The Extending Blade",
    "o": "devin"
@@ -1114,6 +1134,10 @@
   "the-glaurfeldt": {
    "n": "The Glaurfeldt",
    "a": "/assets/the-glaurfeldt.webp"
+  },
+  "the-god-tree-cutting": {
+   "n": "The God Tree Cutting",
+   "o": "devin"
   },
   "the-golden-apples": {
    "n": "The Golden Apples",
@@ -1163,8 +1187,28 @@
    "n": "The Mistwood Spiders",
    "o": "devin"
   },
+  "the-nameless-wizard": {
+   "n": "The Nameless Wizard",
+   "o": "devin"
+  },
+  "the-nameless-wizard-s-staff": {
+   "n": "The Nameless Wizard's Staff",
+   "o": "devin"
+  },
+  "the-night-of-blood": {
+   "n": "The Night of Blood",
+   "o": "devin"
+  },
   "the-old-mother": {
    "n": "The Old Mother",
+   "o": "devin"
+  },
+  "the-oracene": {
+   "n": "The Oracene",
+   "o": "devin"
+  },
+  "the-rainbow-coast": {
+   "n": "The Rainbow Coast",
    "o": "devin"
   },
   "the-scarab-swarm": {
@@ -1173,6 +1217,14 @@
   },
   "the-shifting-sands": {
    "n": "The Shifting Sands",
+   "o": "devin"
+  },
+  "the-shores-of-redemption": {
+   "n": "The Shores of Redemption",
+   "o": "devin"
+  },
+  "the-shrine-guard": {
+   "n": "The Shrine Guard",
    "o": "devin"
   },
   "the-shrine-of-the-stars": {
@@ -1196,6 +1248,10 @@
    "n": "The Starry Kingdom",
    "a": "/assets/the-starry-kingdom-2.webp"
   },
+  "the-swords-of-mano": {
+   "n": "The Swords of Mano",
+   "o": "devin"
+  },
   "the-thinking-pools": {
    "n": "The Thinking Pools",
    "o": "devin"
@@ -1206,6 +1262,10 @@
   },
   "the-wreath-brooch-of-arleth": {
    "n": "The Wreath Brooch of Arleth",
+   "o": "devin"
+  },
+  "the-zintan-coins": {
+   "n": "The Zintan Coins",
    "o": "devin"
   },
   "tumasa": {
@@ -1528,11 +1588,13 @@
   "Kanani": "kanani",
   "Kasim": "kasim",
   "Kavari": "nilarem-kavari",
+  "Kennis": "kennis",
   "Khazari": "khazari",
   "Kindred": "kindred",
   "Kireji": "kireji",
   "Kojin": "kojin",
   "Kojin En": "kojin",
+  "Korath": "korath",
   "Krael": "krael",
   "Krim": "krim",
   "Kuranata": "kuranata",
@@ -1635,6 +1697,8 @@
   "Salhinurash": "salhinurash",
   "Salty Sands": "salty-sands",
   "Salyo": "salyo",
+  "Salyon": "salyon-din",
+  "Salyon Din": "salyon-din",
   "Samafi": "samafi",
   "Samara": "samara",
   "Sanctum": "sanctum-ward",
@@ -1687,18 +1751,21 @@
   "Thalane": "entet-thalane",
   "The Adarans": "the-adarans",
   "The Ashen Houses": "the-ashen-houses",
+  "The Axe of Mano": "the-axe-of-mano",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Empire of Raim": "the-empire-of-raim",
+  "The Empire of Reim": "the-empire-of-reim",
   "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
   "The Forest Folk": "the-forest-folk",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
+  "The God Tree Cutting": "the-god-tree-cutting",
   "The Golden Apples": "the-golden-apples",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Guardian Treant": "the-guardian-treant",
@@ -1711,17 +1778,26 @@
   "The Mendakes": "the-mendakes",
   "The Mistwood": "the-mistwood",
   "The Mistwood Spiders": "the-mistwood-spiders",
+  "The Nameless Wizard": "the-nameless-wizard",
+  "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
+  "The Night of Blood": "the-night-of-blood",
   "The Old Mother": "the-old-mother",
+  "The Oracene": "the-oracene",
+  "The Rainbow Coast": "the-rainbow-coast",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Shifting Sands": "the-shifting-sands",
+  "The Shores of Redemption": "the-shores-of-redemption",
+  "The Shrine Guard": "the-shrine-guard",
   "The Shrine of the Stars": "the-shrine-of-the-stars",
   "The Six Kings": "the-six-kings",
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
+  "The Swords of Mano": "the-swords-of-mano",
   "The Thinking Pools": "the-thinking-pools",
   "The Verdant Shamans": "the-verdant-shamans",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
+  "The Zintan Coins": "the-zintan-coins",
   "Tomes": "candlelight-tomes",
   "Tumasa": "tumasa",
   "Tumunz": "tumunz",
