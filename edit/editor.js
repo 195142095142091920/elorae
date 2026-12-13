@@ -505,11 +505,10 @@
     var ownerBtn = admin ? ib("ee-owner", "Owner", "owner") : '';
     var newBtn = admin ? ib("ee-newart", "New article", "new") : '';
     var delBtn = admin && articleSlugOfPath() ? ib("ee-delart", "Delete article", "trash", "ee-danger") : '';
-    var imgBtn = (state.page && Media && P.canEdit(state.profile, PATH)) ? ib("ee-img", "Insert image", "imgadd") : '';
     var tplBtn = anyTplAllowed() ? ib("ee-tpl", "Template", "template", "", ' aria-haspopup="menu" aria-expanded="false"') : '';
     var artsBtn = state.arts ? '<button type="button" class="ee-btn ee-ic" id="ee-arts-btn" aria-label="Art (' + state.arts.list.length + ')" title="Art" aria-expanded="' + (state.arts.open ? "true" : "false") + '">' + ic("arts") + '<span class="ee-count" aria-hidden="true">' + state.arts.list.length + '</span></button>' : '';
     bar('<span class="ee-msg">' + esc(msg || "") + '</span>' +
-      tplBtn + artsBtn + imgBtn + shareBtn + ownerBtn + delBtn + /* bx1: Art, New article removed from the bar (code kept) */
+      tplBtn + artsBtn + shareBtn + ownerBtn + delBtn + /* bx1: Art, New article removed from the bar (code kept) */
       ib("ee-cancel", "Cancel", "x") +
       ib("ee-save", "Save", "check", "ee-primary"), cls);
     $("ee-save").onclick = save;
@@ -518,7 +517,6 @@
       cancelEdit(); closeBar();
     };
     if ($("ee-art")) $("ee-art").onclick = function () { openArtPanel(); };
-    if ($("ee-img")) { $("ee-img").onmousedown = function (e) { e.preventDefault(); captureStyleRange(); }; $("ee-img").onclick = function () { captureStyleRange(); openArtPanel({ insert: true }); }; }
     if ($("ee-tpl")) $("ee-tpl").onclick = function (e) { e.stopPropagation(); toggleTemplateMenu(); };
     if ($("ee-arts-btn")) $("ee-arts-btn").onclick = function () { if (state.arts) { state.arts.open = !state.arts.open; renderArts(); editBar(msg, cls); } };
     if ($("ee-share")) $("ee-share").onclick = openSharePanel;
@@ -1772,15 +1770,14 @@
      search, upload, grid and details; choosing a picture (the details' + button, or a double
      click) hands it to the caller, an upload hands the file over (published with the page). */
   function openArtPanel(opts) {
-    // Edit-bar Image: insert at the caret. (Admin Art: replace the hero / main art.)
-    var insert = !!(opts && opts.insert) || !heroSection();
-    if (!Media) return;
-    if (!P.isAdmin(state.profile) && !(insert && state.editing && P.canEdit(state.profile, PATH))) return;
+    // Admin Art: replace the hero / main art. (The inline insert-image-at-the-caret mode was removed.)
+    if (!Media || !heroSection()) return;
+    if (!P.isAdmin(state.profile)) return;
     return openGalleryManager({
-      label: insert ? "Insert" : "Use as main art", icon: insert ? "imgadd" : "check", person: (state.profile && state.profile.person) || "devin",
+      label: "Use as main art", icon: "check", person: (state.profile && state.profile.person) || "devin",
       upload: P.isAdmin(state.profile) || canUploadArt(),
-      onPick: function (entry) { if (insert) insertCatalogImage(entry); else applyCatalogToHero(entry); },
-      onFile: function (file, meta) { return useUpload(insert ? "insert" : "hero", file, meta); }
+      onPick: function (entry) { applyCatalogToHero(entry); },
+      onFile: function (file, meta) { return useUpload("hero", file, meta); }
     });
   }
   /* For other tools (the Index organizer's card art, the Art strip's +):
@@ -2138,31 +2135,6 @@
       s0.removeAllRanges(); s0.addRange(r);
     } catch (e) {}
   }
-  function newFigure(imgHtml) {
-    var f = document.createElement("figure");
-    f.innerHTML = imgHtml + "<figcaption></figcaption>";
-    capMark(f.querySelector("figcaption"));
-    return f;
-  }
-  function insertFigure(imgHtml) {
-    if (!state.editing || !state.page) return insertImageHtml(imgHtml);
-    restoreStyleRange();
-    var root = state.page.el, n = selNode(), fig = newFigure(imgHtml);
-    var inPage = n && root.contains(n) && !isTitleField(n) && !(n.closest && n.closest(".ee-locked"));
-    var blk = inPage ? flowBlockOf(n, root) : null;
-    if (blk && blk.closest("figure") && blk.closest("figure") !== blk) blk = blk.closest("figure");
-    if (blk) {
-      var emptyP = blk.tagName === "P" && !norm(blk.textContent) && !blk.querySelector("img");
-      if (emptyP) blk.parentNode.replaceChild(fig, blk);
-      else blk.parentNode.insertBefore(fig, blk.nextSibling);
-    } else {
-      var host = (n && inPage && n.closest && n.closest("section, article")) || root.querySelector("#lore, .art-sec:last-of-type, section:last-of-type") || root;
-      host.appendChild(fig);
-    }
-    caretInto(fig.querySelector("figcaption"));
-    captureStyleRange();
-    return true;
-  }
   function addCaption(img) {
     var root = state.page && state.page.el;
     if (!root || !img || !root.contains(img)) return null;
@@ -2296,13 +2268,6 @@
     caretInto(p);
     markDirty();
     return true;
-  }
-  function insertCatalogImage(entry) {
-    var rel = gallerySrc(entry);
-    var imgHtml = '<img src="' + esc(rel) + '" alt="' + esc(entry.title || "") + '">';
-    if (!insertFigure(imgHtml)) { editBar("Place the caret where the image should go.", "ee-bad-bar"); return; }
-    markDirty();
-    editBar("Image inserted");
   }
 
   /* ---------------- Hero art set (the article's art switcher) ----------------
@@ -2683,8 +2648,7 @@
     return addPending(file, { title: title || file.name, alt: title, tags: tags, everyone: everyone }).then(function (pd) {
       if (mode === "hero" && state.arts && state.arts.list.length) { artsReplaceMain({ src: null, alt: title || null, pending: pd }); editBar("Main art replaced"); return true; }
       if (mode === "hero") { setHeroPreview(null, title || null, pd); editBar("Hero preview"); return true; }
-      if (!insertFigure(pendingImgHtml(pd))) throw new Error("Place the caret where the image should go.");
-      markDirty(); editBar("Image inserted"); return true;
+      return false;
     });
   }
 

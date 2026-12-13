@@ -641,13 +641,6 @@ html.ee-page-editing .ee-page figure img { cursor: pointer; }
   position: fixed; z-index: 9110; display: flex; gap: 14px; padding: 7px 12px;
   background: rgba(11,11,11,.94); border: 1px solid rgba(243,238,230,.14); box-shadow: 0 8px 24px rgba(0,0,0,.5);
 }
-/* Image button: the word on wide screens, a small picture icon on phones (keeps the bar's rows). */
-#ee-bar #ee-img { display: inline-flex; align-items: center; }
-#ee-bar #ee-img .ee-img-ic { display: none; flex: none; }
-@media (max-width: 800px) {
-  #ee-bar #ee-img .ee-img-ic { display: block; }
-  #ee-bar #ee-img .ee-img-lbl { display: none; }
-}
 
 /* fs125: phone editor bars and the Arts strip keep the earlier text scale (one compact row; see html.css). */
 @media (max-width: 800px) {
