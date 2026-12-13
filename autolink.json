@@ -1323,6 +1323,10 @@
    "n": "The Boon of the Crimson Moon",
    "o": "devin"
   },
+  "the-breach": {
+   "n": "The Breach",
+   "o": "devin"
+  },
   "the-breath-of-aszurithice": {
    "n": "The Breath of Aszurithice",
    "o": "devin"
@@ -1413,6 +1417,10 @@
   },
   "the-elder-gods": {
    "n": "The Elder Gods",
+   "o": "devin"
+  },
+  "the-elite": {
+   "n": "The Elite",
    "o": "devin"
   },
   "the-embered-sword": {
@@ -2101,6 +2109,10 @@
    "n": "Wren’s Lute",
    "o": "devin"
   },
+  "wretched-king": {
+   "n": "Wretched King",
+   "o": "devin"
+  },
   "year-of-the-pink-sapling": {
    "n": "Year of the Pink Sapling",
    "o": "devin"
@@ -2548,6 +2560,7 @@
   "The Bloom Tenders": "the-bloom-tenders",
   "The Blooms of the Celestial Sands": "the-blooms-of-the-celestial-sands",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
+  "The Breach": "the-breach",
   "The Breath of Aszurithice": "the-breath-of-aszurithice",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Cage over the Pit": "the-cage-over-the-pit",
@@ -2571,6 +2584,7 @@
   "The Druids of Athag’ir": "the-druids-of-athag-ir",
   "The Ebon Raiment": "the-ebon-raiment",
   "The Elder Gods": "the-elder-gods",
+  "The Elite": "the-elite",
   "The Embered Sword": "the-embered-sword",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
@@ -2749,6 +2763,7 @@
   "Wren": "wren",
   "Wren’s Farewell Letter": "wren-s-farewell-letter",
   "Wren’s Lute": "wren-s-lute",
+  "Wretched King": "wretched-king",
   "Year of the Pink Sapling": "year-of-the-pink-sapling",
   "Yena": "yena",
   "Yn’rylith": "yn-rylith",
