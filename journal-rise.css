@@ -264,3 +264,58 @@ html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(-
   .jr-list a { padding: 12px 18px 12px 32px; letter-spacing: .08em; }
   .jr-list a.on::before { left: 16px; top: 1.25em; }
 }
+
+/* jb1 (D, Dec 13 2026: "Both boxed and matching", then: both boxed, no gold, black minimalism, the two frames
+   slightly different). Two-piece journal entries: the Summary and the Full Chronicle are each shown in a box.
+   journal-rise.js marks each range's blocks with runtime classes: jb-s (Summary box) / jb-c (Full Chronicle box)
+   and jb-top / jb-mid / jb-bot (piece of the box). Each piece paints its part of the frame with ::before, stretched
+   up over the gap to the piece above, so paragraph spacing stays as it was. View mode only. One block per box. */
+html:not(.ee-editing) body.journal-rise main.read > .jb-top,
+html:not(.ee-editing) body.journal-rise main.read > .jb-mid,
+html:not(.ee-editing) body.journal-rise main.read > .jb-bot { position: relative; }
+html:not(.ee-editing) body.journal-rise main.read > .jb-top::before,
+html:not(.ee-editing) body.journal-rise main.read > .jb-mid::before,
+html:not(.ee-editing) body.journal-rise main.read > .jb-bot::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: 0; right: 0; box-sizing: border-box;
+}
+html:not(.ee-editing) body.journal-rise main.read > .jb-mid::before,
+html:not(.ee-editing) body.journal-rise main.read > .jb-bot::before { top: -40px; }
+
+/* ---- Summary box: a slightly brighter hairline and a deeper black than the Chronicle ---- */
+html:not(.ee-editing) body.journal-rise main.read > .jb-s::before {
+  border-left: 1px solid rgba(243,238,230,.22); border-right: 1px solid rgba(243,238,230,.22); background: rgba(0,0,0,.88);
+}
+html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-top::before { border-top: 1px solid rgba(243,238,230,.22); }
+html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-bot::before { border-bottom: 1px solid rgba(243,238,230,.22); }
+html:not(.ee-editing) body.journal-rise main.read > .jb-s { padding-left: 24px !important; padding-right: 24px !important;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif; }
+html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-top { padding-top: 26px !important; }
+html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-bot { padding-bottom: 26px !important; }
+html:not(.ee-editing) body.journal-rise main.read > h3.jb-s {
+  text-align: center !important; font: 500 calc(10.5px * var(--fs,1.5094))/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  letter-spacing: .3em; text-transform: uppercase; color: #b7b0a4; margin-bottom: 14px !important;
+}
+
+/* ---- Full Chronicle box: the index articles' Particulars box (.cx-side, codex-layout.css line 91) ---- */
+html:not(.ee-editing) body.journal-rise main.read > .jb-c::before {
+  border-left: 1px solid rgba(243,238,230,.12); border-right: 1px solid rgba(243,238,230,.12); background: rgba(6,6,6,.82);
+}
+html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-top::before { border-top: 1px solid rgba(243,238,230,.12); }
+html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-bot::before { border-bottom: 1px solid rgba(243,238,230,.12); }
+html:not(.ee-editing) body.journal-rise main.read > .jb-c { padding-left: 24px !important; padding-right: 24px !important;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif; }
+html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-top { padding-top: 26px !important; }
+html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-bot { padding-bottom: 26px !important; }
+html:not(.ee-editing) body.journal-rise main.read > h3.jb-c {
+  text-align: center !important; font: 500 calc(10.5px * var(--fs,1.5094))/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  letter-spacing: .3em; text-transform: uppercase; color: #b7b0a4; margin-bottom: 14px !important;
+}
+
+@media (max-width: 800px) {
+  html:not(.ee-editing) body.journal-rise main.read > .jb-s,
+  html:not(.ee-editing) body.journal-rise main.read > .jb-c { padding-left: 16px !important; padding-right: 16px !important; }
+  html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-top,
+  html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-top { padding-top: 20px !important; }
+  html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-bot,
+  html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-bot { padding-bottom: 20px !important; }
+}

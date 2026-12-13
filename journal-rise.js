@@ -1040,3 +1040,81 @@
     done();
   }
 })();
+
+/* bx1 (D, Dec 13 2026: "Both boxed and matching"): on every two-piece journal entry the Summary and the Full
+   Chronicle are each shown in a box. journal-rise.js marks the blocks of each range with runtime classes
+   (jb-s / jb-c = Summary / Full Chronicle box, jb-top / jb-mid / jb-bot = piece of the box) and journal-rise.css
+   draws the box piece by piece behind them. The classes are runtime only: they are taken off right before the
+   editor starts (every edit entry goes through EloraeEditor.tryEnterEdit / startEdit), so the editor maps the
+   page to its source without them and saves never contain them; they go back on when edit mode ends.
+   The ranges are recomputed only when blocks are added, removed or moved in main.read (view mode), never on
+   plain typing. Look of each box: the "jb1" block at the end of journal-rise.css. */
+(function () {
+  var main = document.querySelector("body.journal-rise main.read");
+  if (!main || !main.querySelector("h3")) return;
+  var root = document.documentElement;
+  var CLS = ["jb-s", "jb-c", "jb-top", "jb-mid", "jb-bot"];
+  function txt(n) { return (n.textContent || "").replace(/\s+/g, " ").trim(); }
+  function editing() { return root.classList.contains("ee-editing"); }
+  function clear() {
+    Array.prototype.forEach.call(main.querySelectorAll(".jb-s, .jb-c"), function (n) { n.classList.remove.apply(n.classList, CLS); if (!n.getAttribute("class")) n.removeAttribute("class"); });
+  }
+  function build() {
+    if (editing()) return;
+    var kids = main.children, marks = [];
+    function range(a, b, k) {
+      while (b > a && kids[b].tagName !== "P" && !(kids[b].tagName === "H3" && !kids[b].classList.contains("ee-caption"))) b--;
+      for (var i = a; i <= b; i++) marks.push([kids[i], k + (a === b ? " jb-top jb-bot" : i === a ? " jb-top" : i === b ? " jb-bot" : " jb-mid")]);
+    }
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].tagName !== "H3" || txt(kids[i]) !== "Summary") continue;
+      var f = i + 1;
+      while (f < kids.length && !/^H[12]$/.test(kids[f].tagName) && !(kids[f].tagName === "H3" && txt(kids[f]) === "Full Chronicle")) f++;
+      if (f >= kids.length || kids[f].tagName !== "H3") continue;
+      var e = f + 1;
+      while (e < kids.length && !/^H[12]$/.test(kids[e].tagName)) e++;
+      range(i, f - 1, "jb-s"); range(f, e - 1, "jb-c");
+      i = e - 1;
+    }
+    /* only touch blocks whose marks changed */
+    var want = new Map();
+    marks.forEach(function (m) { want.set(m[0], m[1].split(" ")); });
+    Array.prototype.forEach.call(main.querySelectorAll(".jb-s, .jb-c"), function (n) {
+      if (!want.has(n)) { n.classList.remove.apply(n.classList, CLS); if (!n.getAttribute("class")) n.removeAttribute("class"); }
+    });
+    want.forEach(function (cs, n) {
+      CLS.forEach(function (c) { var on = cs.indexOf(c) >= 0; if (n.classList.contains(c) !== on) n.classList.toggle(c, on); });
+    });
+  }
+  /* take the marks off before the editor reads the page */
+  function wrap(E) {
+    if (!E || E.__jbWrapped) return;
+    E.__jbWrapped = 1;
+    ["tryEnterEdit", "startEdit"].forEach(function (fn) {
+      var orig = E[fn];
+      if (typeof orig !== "function") return;
+      E[fn] = function () { try { if (!editing()) clear(); } catch (e) {} return orig.apply(this, arguments); };
+    });
+  }
+  if (window.EloraeEditor) wrap(window.EloraeEditor);
+  else {
+    var held;
+    try {
+      Object.defineProperty(window, "EloraeEditor", { configurable: true, enumerable: true,
+        get: function () { return held; },
+        set: function (v) { held = v; try { wrap(v); } catch (e) {} } });
+    } catch (e) { document.addEventListener("DOMContentLoaded", function () { wrap(window.EloraeEditor); }); }
+  }
+  build();
+  var t = 0;
+  function soon() { clearTimeout(t); t = setTimeout(build, 80); }
+  new MutationObserver(function () { if (!editing()) soon(); }).observe(main, { childList: true });
+  var wasEd = editing();
+  new MutationObserver(function () {
+    var now = editing();
+    if (wasEd && !now) soon();
+    if (!wasEd && now) clear(); /* safety net */
+    wasEd = now;
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("elorae-content-swapped", soon);
+})();
