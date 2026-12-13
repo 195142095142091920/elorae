@@ -465,6 +465,10 @@
    "n": "Galand Helviath",
    "a": "/assets/Galand's First Flight.png"
   },
+  "galand-s-divine-spark": {
+   "n": "Galand’s Divine Spark",
+   "o": "devin"
+  },
   "galand-s-maul": {
    "n": "Galand’s Maul",
    "o": "devin"
@@ -557,6 +561,10 @@
   "heldranc": {
    "n": "Heldranc",
    "a": "/assets/Heldranc, Human Form.webp"
+  },
+  "heldranc-s-presence": {
+   "n": "Heldranc’s Presence",
+   "o": "devin"
   },
   "hesk": {
    "n": "Hesk",
@@ -888,6 +896,10 @@
    "n": "Perstrin Naba",
    "a": "/assets/Perstrin Naba.png"
   },
+  "perstrin-s-tattoos": {
+   "n": "Perstrin’s Tattoos",
+   "o": "devin"
+  },
   "pethengorom": {
    "n": "Pethengorom",
    "a": "/assets/Pethengorom.png"
@@ -910,6 +922,10 @@
   },
   "primwyn": {
    "n": "Primwyn",
+   "o": "devin"
+  },
+  "primwyn-s-throne-room": {
+   "n": "Primwyn’s Throne Room",
    "o": "devin"
   },
   "quenala": {
@@ -1231,12 +1247,20 @@
    "n": "The Boon of the Crimson Moon",
    "o": "devin"
   },
+  "the-breath-of-aszurithice": {
+   "n": "The Breath of Aszurithice",
+   "o": "devin"
+  },
   "the-broken-black-gem": {
    "n": "The Broken Black Gem",
    "o": "devin"
   },
   "the-cage-over-the-pit": {
    "n": "The Cage over the Pit",
+   "o": "devin"
+  },
+  "the-champions-of-celurna": {
+   "n": "The Champions of Celurna",
    "o": "devin"
   },
   "the-chapel-of-amora": {
@@ -1281,6 +1305,10 @@
   },
   "the-dragonfire-of-heldranc": {
    "n": "The Dragonfire of Heldranc",
+   "o": "devin"
+  },
+  "the-dreamless-elixirs": {
+   "n": "The Dreamless Elixirs",
    "o": "devin"
   },
   "the-druids-of-athag-ir": {
@@ -1591,6 +1619,10 @@
    "n": "The Shadow Tendrils",
    "o": "devin"
   },
+  "the-shamans-of-gangar": {
+   "n": "The Shamans of Gangar",
+   "o": "devin"
+  },
   "the-shared-dreams": {
    "n": "The Shared Dreams",
    "o": "devin"
@@ -1627,6 +1659,10 @@
    "n": "The Shrine of the Stars",
    "o": "devin"
   },
+  "the-silver-reaches": {
+   "n": "The Silver Reaches",
+   "o": "devin"
+  },
   "the-singing-circle": {
    "n": "The Singing Circle",
    "o": "devin"
@@ -1646,6 +1682,10 @@
   },
   "the-spawn-wars": {
    "n": "The Spawn Wars",
+   "o": "devin"
+  },
+  "the-spectral-sorcerer": {
+   "n": "The Spectral Sorcerer",
    "o": "devin"
   },
   "the-standing-stones": {
@@ -1716,12 +1756,20 @@
    "n": "The Vigors",
    "o": "devin"
   },
+  "the-voices-of-the-leaf": {
+   "n": "The Voices of the Leaf",
+   "o": "devin"
+  },
   "the-wand-of-tailwind": {
    "n": "The Wand of Tailwind",
    "o": "devin"
   },
   "the-wildwood": {
    "n": "The Wildwood",
+   "o": "devin"
+  },
+  "the-winter-ghosts": {
+   "n": "The Winter Ghosts",
    "o": "devin"
   },
   "the-woodland-path": {
@@ -2045,6 +2093,7 @@
   "Gajid": "gajid",
   "Galand": "galand-helviath",
   "Galand Helviath": "galand-helviath",
+  "Galand’s Divine Spark": "galand-s-divine-spark",
   "Galand’s Maul": "galand-s-maul",
   "Galand’s Red Scarf": "galand-s-red-scarf",
   "Gangara": "ito-gangara",
@@ -2078,6 +2127,7 @@
   "Heavy Helm": "heavy-helm",
   "Heen": "nil-heen",
   "Heldranc": "heldranc",
+  "Heldranc’s Presence": "heldranc-s-presence",
   "Helm": "heavy-helm",
   "Helviath": "galand-helviath",
   "High Crown": "high-crown",
@@ -2185,6 +2235,7 @@
   "Paragard": "paragard",
   "Perstrin": "perstrin-naba",
   "Perstrin Naba": "perstrin-naba",
+  "Perstrin’s Tattoos": "perstrin-s-tattoos",
   "Pethengorom": "pethengorom",
   "Petra": "petra-blaine",
   "Petra Blaine": "petra-blaine",
@@ -2195,6 +2246,7 @@
   "Port Ungoric": "port-ungoric",
   "Porter": "grand-porter",
   "Primwyn": "primwyn",
+  "Primwyn’s Throne Room": "primwyn-s-throne-room",
   "Quenala": "quenala",
   "Raith": "raith",
   "Rallice": "rallice-anoram",
@@ -2293,8 +2345,10 @@
   "The Beckoning Bell": "the-beckoning-bell",
   "The Bewitching Bloom": "the-bewitching-bloom",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
+  "The Breath of Aszurithice": "the-breath-of-aszurithice",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Cage over the Pit": "the-cage-over-the-pit",
+  "The Champions of Celurna": "the-champions-of-celurna",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The Chapel of Astar": "the-chapel-of-astar",
   "The City of Pine": "the-city-of-pine",
@@ -2306,6 +2360,7 @@
   "The Desecrated Tree": "the-desecrated-tree",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Dragonfire of Heldranc": "the-dragonfire-of-heldranc",
+  "The Dreamless Elixirs": "the-dreamless-elixirs",
   "The Druids of Athag’ir": "the-druids-of-athag-ir",
   "The Elder Gods": "the-elder-gods",
   "The Embered Sword": "the-embered-sword",
@@ -2383,6 +2438,7 @@
   "The Seal of Greymoor": "the-seal-of-greymoor",
   "The Sethians": "the-sethians",
   "The Shadow Tendrils": "the-shadow-tendrils",
+  "The Shamans of Gangar": "the-shamans-of-gangar",
   "The Shared Dreams": "the-shared-dreams",
   "The Shifting Sands": "the-shifting-sands",
   "The Shiokian Altar": "the-shiokian-altar",
@@ -2392,11 +2448,13 @@
   "The Shores of Redemption": "the-shores-of-redemption",
   "The Shrine Guard": "the-shrine-guard",
   "The Shrine of the Stars": "the-shrine-of-the-stars",
+  "The Silver Reaches": "the-silver-reaches",
   "The Singing Circle": "the-singing-circle",
   "The Singing Plains": "the-singing-plains",
   "The Six Kings": "the-six-kings",
   "The Spacious Pouch": "the-spacious-pouch",
   "The Spawn Wars": "the-spawn-wars",
+  "The Spectral Sorcerer": "the-spectral-sorcerer",
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
@@ -2414,8 +2472,10 @@
   "The Vessels": "the-vessels",
   "The Vestments of Salhinurash": "the-vestments-of-salhinurash",
   "The Vigors": "the-vigors",
+  "The Voices of the Leaf": "the-voices-of-the-leaf",
   "The Wand of Tailwind": "the-wand-of-tailwind",
   "The Wildwood": "the-wildwood",
+  "The Winter Ghosts": "the-winter-ghosts",
   "The Woodland Path": "the-woodland-path",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
   "The Wreath Token of Safe Passage": "the-wreath-token-of-safe-passage",
