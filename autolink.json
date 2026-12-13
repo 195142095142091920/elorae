@@ -90,6 +90,10 @@
    "n": "Arboretum",
    "o": "devin"
   },
+  "archwood": {
+   "n": "Archwood",
+   "o": "devin"
+  },
   "arleth": {
    "n": "Arleth",
    "a": "/assets/arleth-banner.webp"
@@ -154,6 +158,10 @@
    "n": "Balamwood",
    "o": "devin"
   },
+  "balos": {
+   "n": "Balos",
+   "o": "devin"
+  },
   "banarri": {
    "n": "Banarri",
    "o": "devin"
@@ -183,6 +191,14 @@
    "n": "Blue Vine",
    "o": "devin"
   },
+  "boots-of-bounding": {
+   "n": "Boots of Bounding",
+   "o": "devin"
+  },
+  "branach": {
+   "n": "Branach",
+   "o": "devin"
+  },
   "brigh": {
    "n": "Brigh",
    "o": "devin"
@@ -201,6 +217,10 @@
   },
   "bubbling-vial": {
    "n": "Bubbling Vial",
+   "o": "devin"
+  },
+  "cadarinost": {
+   "n": "Cadarinost",
    "o": "devin"
   },
   "cadarinost-falls": {
@@ -269,10 +289,18 @@
    "n": "Dajin",
    "o": "devin"
   },
+  "dalamand": {
+   "n": "Dalamand",
+   "o": "devin"
+  },
   "darcdressil": {
    "n": "Darcdressil",
    "o": "devin",
    "a": "/assets/darcdressil.webp"
+  },
+  "darkrise": {
+   "n": "Darkrise",
+   "o": "devin"
   },
   "darmstadt": {
    "n": "Darmstadt",
@@ -604,6 +632,10 @@
    "n": "Jiatra",
    "o": "devin"
   },
+  "kaedmon": {
+   "n": "Kaedmon",
+   "o": "devin"
+  },
   "kaiden": {
    "n": "Kaiden",
    "o": "devin"
@@ -626,6 +658,10 @@
   },
   "khazari": {
    "n": "Khazari",
+   "o": "devin"
+  },
+  "kiara": {
+   "n": "Kiara",
    "o": "devin"
   },
   "kindred": {
@@ -762,6 +798,10 @@
   },
   "morrigan": {
    "n": "Morrigan",
+   "o": "devin"
+  },
+  "morwenna": {
+   "n": "Morwenna",
    "o": "devin"
   },
   "mycona": {
@@ -1094,6 +1134,10 @@
    "n": "Tariq",
    "o": "devin"
   },
+  "tarkal": {
+   "n": "Tarkal",
+   "o": "devin"
+  },
   "tarmelian": {
    "n": "Tarmelian",
    "o": "devin"
@@ -1203,6 +1247,10 @@
    "n": "The Curseblood Hunters",
    "o": "devin"
   },
+  "the-cursebreakers": {
+   "n": "The Cursebreakers",
+   "o": "devin"
+  },
   "the-deadstone-cells": {
    "n": "The Deadstone Cells",
    "o": "devin"
@@ -1303,6 +1351,10 @@
    "n": "The Great Wheel",
    "o": "devin"
   },
+  "the-greater-staff-of-healing": {
+   "n": "The Greater Staff of Healing",
+   "o": "devin"
+  },
   "the-green-road": {
    "n": "The Green Road",
    "o": "devin"
@@ -1327,12 +1379,24 @@
    "n": "The Heart and Hearth",
    "o": "devin"
   },
+  "the-heartroot-sanctuary": {
+   "n": "The Heartroot Sanctuary",
+   "o": "devin"
+  },
   "the-heskin-tongue": {
    "n": "The Heskin Tongue",
    "o": "devin"
   },
   "the-house-of-luck": {
    "n": "The House of Luck",
+   "o": "devin"
+  },
+  "the-hymn-of-remembrance": {
+   "n": "The Hymn of Remembrance",
+   "o": "devin"
+  },
+  "the-ink-of-heartroot": {
+   "n": "The Ink of Heartroot",
    "o": "devin"
   },
   "the-k-bas-forest": {
@@ -1395,12 +1459,24 @@
    "n": "The Night of Blood",
    "o": "devin"
   },
+  "the-no-travel-zone": {
+   "n": "The No-Travel Zone",
+   "o": "devin"
+  },
   "the-northern-dungeon": {
    "n": "The Northern Dungeon",
    "o": "devin"
   },
+  "the-oil-of-potency": {
+   "n": "The Oil of Potency",
+   "o": "devin"
+  },
   "the-old-mother": {
    "n": "The Old Mother",
+   "o": "devin"
+  },
+  "the-old-oak-rings": {
+   "n": "The Old Oak Rings",
    "o": "devin"
   },
   "the-oracene": {
@@ -1491,6 +1567,14 @@
    "n": "The Shrine of the Stars",
    "o": "devin"
   },
+  "the-singing-circle": {
+   "n": "The Singing Circle",
+   "o": "devin"
+  },
+  "the-singing-plains": {
+   "n": "The Singing Plains",
+   "o": "devin"
+  },
   "the-six-kings": {
    "n": "The Six Kings",
    "o": "devin",
@@ -1564,6 +1648,10 @@
    "n": "The Wand of Tailwind",
    "o": "devin"
   },
+  "the-wildwood": {
+   "n": "The Wildwood",
+   "o": "devin"
+  },
   "the-woodland-path": {
    "n": "The Woodland Path",
    "o": "devin"
@@ -1574,6 +1662,10 @@
   },
   "the-wreath-token-of-safe-passage": {
    "n": "The Wreath Token of Safe Passage",
+   "o": "devin"
+  },
+  "the-wreath-wardens": {
+   "n": "The Wreath Wardens",
    "o": "devin"
   },
   "the-zintan": {
@@ -1681,6 +1773,10 @@
    "n": "Winterlands",
    "o": "devin"
   },
+  "wintermorn": {
+   "n": "Wintermorn",
+   "o": "devin"
+  },
   "words-of-promise": {
    "n": "Words of Promise",
    "o": "devin"
@@ -1691,6 +1787,10 @@
   },
   "wren": {
    "n": "Wren",
+   "o": "devin"
+  },
+  "wren-s-lute": {
+   "n": "Wren’s Lute",
    "o": "devin"
   },
   "year-of-the-pink-sapling": {
@@ -1759,6 +1859,7 @@
   "Aoife": "aoife",
   "Ara Tess": "ara-tess",
   "Arboretum": "arboretum",
+  "Archwood": "archwood",
   "Arleth": "arleth",
   "Arrow True": "arrow-true",
   "Asenia": "asenia",
@@ -1777,6 +1878,7 @@
   "Balamad": "balamad",
   "Balambrew": "balambrew",
   "Balamwood": "balamwood",
+  "Balos": "balos",
   "Banarri": "banarri",
   "Baram": "baram",
   "Bastille": "golden-bastille",
@@ -1786,12 +1888,15 @@
   "Blaine": "petra-blaine",
   "Bloodlands": "bloodlands",
   "Blue Vine": "blue-vine",
+  "Boots of Bounding": "boots-of-bounding",
+  "Branach": "branach",
   "Brigh": "brigh",
   "Brinholm": "brinholm",
   "Brogan": "brogan",
   "Broodmother": "broodmother",
   "Bubbling": "bubbling-vial",
   "Bubbling Vial": "bubbling-vial",
+  "Cadarinost": "cadarinost",
   "Cadarinost Falls": "cadarinost-falls",
   "Callenrose": "callenrose",
   "Calor": "calor",
@@ -1812,7 +1917,9 @@
   "Cyrus": "cyrus",
   "Daeloth": "daeloth",
   "Dajin": "dajin",
+  "Dalamand": "dalamand",
   "Darcdressil": "darcdressil",
+  "Darkrise": "darkrise",
   "Darmstadt": "darmstadt",
   "Darril": "darril",
   "Deinard": "deinard",
@@ -1921,6 +2028,7 @@
   "Jakor": "jakor",
   "Jalal": "jalal",
   "Jiatra": "jiatra",
+  "Kaedmon": "kaedmon",
   "Kaiden": "kaiden",
   "Kalle": "kalle-golos",
   "Kalle Golos": "kalle-golos",
@@ -1929,6 +2037,7 @@
   "Kavari": "nilarem-kavari",
   "Kennis": "kennis",
   "Khazari": "khazari",
+  "Kiara": "kiara",
   "Kindred": "kindred",
   "Kireji": "kireji",
   "Kojin": "kojin",
@@ -1969,6 +2078,7 @@
   "Morath": "morath",
   "Morn": "alaric",
   "Morrigan": "morrigan",
+  "Morwenna": "morwenna",
   "Mycona": "mycona",
   "Myrna": "myrna",
   "Nachir": "nachir",
@@ -2079,6 +2189,7 @@
   "Talke": "talke",
   "Tameth": "tameth",
   "Tariq": "tariq",
+  "Tarkal": "tarkal",
   "Tarmelian": "tarmelian",
   "Tarn": "tarn",
   "Tasi": "tasi",
@@ -2110,6 +2221,7 @@
   "The Conversion Rite": "the-conversion-rite",
   "The Curse of the Huntress": "the-curse-of-the-huntress",
   "The Curseblood Hunters": "the-curseblood-hunters",
+  "The Cursebreakers": "the-cursebreakers",
   "The Deadstone Cells": "the-deadstone-cells",
   "The Desecrated Tree": "the-desecrated-tree",
   "The Dimensional Portals": "the-dimensional-portals",
@@ -2135,14 +2247,18 @@
   "The Grappling Arrows": "the-grappling-arrows",
   "The Great Green Domain": "the-great-green-domain",
   "The Great Wheel": "the-great-wheel",
+  "The Greater Staff of Healing": "the-greater-staff-of-healing",
   "The Green Road": "the-green-road",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Guardian Treant": "the-guardian-treant",
   "The Handmaidens": "the-handmaidens",
   "The Healer's Gauntlets": "the-healer-s-gauntlets",
   "The Heart and Hearth": "the-heart-and-hearth",
+  "The Heartroot Sanctuary": "the-heartroot-sanctuary",
   "The Heskin Tongue": "the-heskin-tongue",
   "The House of Luck": "the-house-of-luck",
+  "The Hymn of Remembrance": "the-hymn-of-remembrance",
+  "The Ink of Heartroot": "the-ink-of-heartroot",
   "The K'bas Forest": "the-k-bas-forest",
   "The Kingdom of Redemption": "the-kingdom-of-redemption",
   "The Knights of Mano": "the-knights-of-mano",
@@ -2158,8 +2274,11 @@
   "The Nameless Wizard": "the-nameless-wizard",
   "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
   "The Night of Blood": "the-night-of-blood",
+  "The No-Travel Zone": "the-no-travel-zone",
   "The Northern Dungeon": "the-northern-dungeon",
+  "The Oil of Potency": "the-oil-of-potency",
   "The Old Mother": "the-old-mother",
+  "The Old Oak Rings": "the-old-oak-rings",
   "The Oracene": "the-oracene",
   "The Overseer": "the-overseer",
   "The Pendant of Mintas Fae": "the-pendant-of-mintas-fae",
@@ -2182,6 +2301,8 @@
   "The Shores of Redemption": "the-shores-of-redemption",
   "The Shrine Guard": "the-shrine-guard",
   "The Shrine of the Stars": "the-shrine-of-the-stars",
+  "The Singing Circle": "the-singing-circle",
+  "The Singing Plains": "the-singing-plains",
   "The Six Kings": "the-six-kings",
   "The Spacious Pouch": "the-spacious-pouch",
   "The Spawn Wars": "the-spawn-wars",
@@ -2200,9 +2321,11 @@
   "The Vestments of Salhinurash": "the-vestments-of-salhinurash",
   "The Vigors": "the-vigors",
   "The Wand of Tailwind": "the-wand-of-tailwind",
+  "The Wildwood": "the-wildwood",
   "The Woodland Path": "the-woodland-path",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
   "The Wreath Token of Safe Passage": "the-wreath-token-of-safe-passage",
+  "The Wreath Wardens": "the-wreath-wardens",
   "The Zintan": "the-zintan",
   "The Zintan Coins": "the-zintan-coins",
   "The Zintan Golems": "the-zintan-golems",
@@ -2236,9 +2359,11 @@
   "White Rose": "white-rose",
   "Wildsong": "wildsong",
   "Winterlands": "winterlands",
+  "Wintermorn": "wintermorn",
   "Words of Promise": "words-of-promise",
   "Wraith": "wraith",
   "Wren": "wren",
+  "Wren’s Lute": "wren-s-lute",
   "Year of the Pink Sapling": "year-of-the-pink-sapling",
   "Yena": "yena",
   "Yn’rylith": "yn-rylith",
