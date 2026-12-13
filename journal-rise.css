@@ -48,17 +48,27 @@ html.jr:not(.jr-classic) body.journal-rise main.read > nav.nt-chapnav { display:
 .jr-dd > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: .7; transition: transform .2s; }
 .jr-dd[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
 .jr-dd > summary:hover, .jr-dd > summary:focus-visible { border-color: rgba(243,238,230,.4); outline: none; }
-.jr-list { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); min-width: 184px; max-height: min(58vh, 440px); overflow: auto; overscroll-behavior: contain; padding: 8px 0; border-radius: 10px;
-  background: rgba(10,10,10,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(243,238,230,.14); box-shadow: 0 18px 60px rgba(0,0,0,.7);
+/* dd1: chapter / journal list. Wide enough for the longest name and never wider than the screen (names wrap, nothing is cut off);
+   solid background and no transform or backdrop-filter on the scrolling box (touch scrolling and taps on iOS); 44px rows. */
+.jr-list { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); box-sizing: border-box; width: max-content; min-width: 260px; max-width: min(92vw, 520px);
+  max-height: min(72vh, 620px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 6px 0 10px; border-radius: 10px;
+  background: #0a0a0a; border: 1px solid rgba(243,238,230,.14); box-shadow: 0 18px 60px rgba(0,0,0,.7);
   scrollbar-width: thin; scrollbar-color: rgba(207,198,184,.35) transparent; }
-.jr-list a { display: block; padding: 8px 22px; color: #a39d92; text-align: center; text-decoration: none; white-space: nowrap; }
+.jr-list a { position: relative; display: block; box-sizing: border-box; min-height: 44px; padding: 11px 22px 11px 34px; color: #a39d92; text-align: left; text-decoration: none; white-space: normal; overflow-wrap: anywhere;
+  line-height: 1.4; letter-spacing: .1em; touch-action: manipulation; -webkit-tap-highlight-color: rgba(243,238,230,.1); }
 .jr-list a:hover, .jr-list a:focus-visible { color: #f3eee6; background: rgba(243,238,230,.06); outline: none; }
 .jr-list a.on { color: #f3eee6; }
-.jr-list a.on::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #c9a96a; margin-right: 10px; vertical-align: middle; transform: translateY(-1px); }
-.jr-act, .jr-more { padding: 4px 22px 8px; text-align: center; color: #6f6a62; font-size: .82em; letter-spacing: .24em; }
-.jr-more { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(243,238,230,.1); }
+.jr-list a.on::before { content: ""; position: absolute; left: 17px; top: 1.15em; width: 5px; height: 5px; border-radius: 50%; background: #c9a96a; }
+.jr-list a .jr-n { color: #8f8a82; }
+.jr-list a.on .jr-n, .jr-list a:hover .jr-n, .jr-list a:focus-visible .jr-n { color: #c9bfa9; }
+.jr-act, .jr-more { padding: 12px 22px 6px 34px; text-align: left; color: #6f6a62; font-size: .82em; letter-spacing: .24em; text-transform: uppercase; }
+.jr-act:first-child { padding-top: 8px; }
+.jr-act + a, .jr-more + a { margin-top: 0; }
+.jr-act.jr-afterp { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(243,238,230,.1); }
+.jr-more { margin-top: 0; padding-top: 8px; }
+.jr-list:not(.jr-ptop) .jr-more { margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(243,238,230,.1); }
 .jr-list .jr-more[hidden] { display: none; }
-.jr-list a.private { text-transform: none; letter-spacing: .04em; font-size: 1.08em; }
+.jr-list a.private, .jr-list a.jr-pj, .jr-list a.jr-home { text-transform: none; letter-spacing: .04em; font-size: 1.08em; }
 
 /* Opening: title over the art */
 .jr-hero { position: relative; z-index: 2; box-sizing: border-box; height: calc(100vh - var(--jr-mast, 72px)); height: calc(100svh - var(--jr-mast, 72px)); display: flex; flex-direction: column; justify-content: flex-end;
@@ -132,7 +142,6 @@ html.jr:not(.jr-classic) body.journal-rise main.read p {
 .jr-sub { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .3em; font-size: calc(11.5px * var(--fs,1.5094)); color: #d8d1c5; text-shadow: 0 1px 10px #000; margin: -12px 0 20px; }
 .jr-sub:empty, .jr-kicker:empty { display: none; }
 .jr-nav.jr-solo .jr-arrow { display: none; }
-.jr-list a.jr-home { margin-top: 2px; text-transform: none; letter-spacing: .04em; }
 
 /* jr3: Codex and Atlas article pages (body.rise-page): the same art stage + slideshow behind the page's own text; no chapter
    control or foot links; the page's own nav, section row and Contents stay as they are. */
@@ -243,3 +252,15 @@ html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(-
   html.jr:has(.jr-cap[style*="0.92"])::after { opacity: 1; }
 }
 @media (max-width: 800px) { .jr-ap-cap { font-size: 16px; } }
+
+/* dd1: phone list. The chapter bar spans the screen (its row ignores taps outside the pill and arrows) and the list is pinned to the
+   screen edges under it, so it can never be wider than the phone; its height stops above the bottom edge and it scrolls by touch. */
+@media (max-width: 800px) {
+  .jr-nav { left: 0; right: 0; transform: none; justify-content: center; padding: 0 10px; box-sizing: border-box; pointer-events: none; }
+  .jr-nav > * { pointer-events: auto; }
+  .jr-nav .jr-dd { position: static; min-width: 0; }
+  .jr-nav .jr-list, .jr-nav.jr-tdd .jr-list { left: 10px; right: 10px; width: auto; min-width: 0; max-width: none; transform: none; top: 42px;
+    max-height: calc(100vh - var(--jr-mast, 72px) - 12px - 42px - 14px); max-height: calc(100svh - var(--jr-mast, 72px) - 12px - 42px - 14px); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .jr-list a { padding: 12px 18px 12px 32px; letter-spacing: .08em; }
+  .jr-list a.on::before { left: 16px; top: 1.25em; }
+}

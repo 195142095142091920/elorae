@@ -362,25 +362,43 @@
     chapters.forEach(function (ch) {
       if (ch.page) return;
       if (ch.act !== act) { act = ch.act; var h = document.createElement("div"); h.className = "jr-act"; h.textContent = act === "0" ? "Prologue" : "Act " + act; list.appendChild(h); }
-      var a = document.createElement("a"); a.href = "#" + ch.slug; a.textContent = ch.label; a.setAttribute("data-jr", ch.slug); list.appendChild(a);
+      var a = document.createElement("a"); a.href = "#" + ch.slug; a.setAttribute("data-jr", ch.slug);
+      /* dd1: "III. XXX · The Title" as number / separator / title spans (same textContent), so a long title wraps under itself */
+      var si = ch.label.indexOf(" \u00b7 ");
+      if (si > 0) {
+        var sn = document.createElement("span"), ss = document.createElement("span"), st = document.createElement("span");
+        sn.className = "jr-n"; sn.textContent = ch.label.slice(0, si); ss.className = "jr-s"; ss.textContent = " \u00b7 "; st.className = "jr-t"; st.textContent = ch.label.slice(si + 3);
+        a.appendChild(sn); a.appendChild(ss); a.appendChild(st);
+      } else a.textContent = ch.label;
+      list.appendChild(a);
     });
     var more = document.createElement("div"); more.className = "jr-more"; more.textContent = GW ? "Journals" : "Private journals"; more.hidden = !GW;
-    list.appendChild(more);
-    if (GW) { var home = document.createElement("a"); home.className = "jr-home"; home.href = "/journal/"; home.textContent = "The Journal"; list.appendChild(home); }
+    var home = null;
+    if (GW) { home = document.createElement("a"); home.className = "jr-home"; home.href = "/journal/"; home.textContent = "The Journal"; }
+    /* dd1: in a chapter journal the private journals sit at the TOP of the list (under the pill), not after 85 chapters:
+       no long scroll to reach them. A list of page tabs (Ghostly Wanderer) keeps them at the end. */
+    var ptop = !(chapters.length && chapters[0].page);
+    list.classList.toggle("jr-ptop", ptop);
+    if (ptop) { list.insertBefore(more, list.firstChild); if (home) list.insertBefore(home, more.nextSibling); }
+    else { list.appendChild(more); if (home) list.appendChild(home); }
   }
   /* Private journals the viewer may see: copies of the rail's links (same private/data-owner
      gating; vis-gate.js may reveal more after load, so refreshed on every open). */
   function refreshMore() {
     var more = list.querySelector(".jr-more"); if (!more) return;
     Array.prototype.forEach.call(list.querySelectorAll("a.jr-pj"), function (a) { a.remove(); });
-    var any = GW;
+    var any = GW, ptop = list.classList.contains("jr-ptop"), ref = more, hm = list.querySelector("a.jr-home");
+    if (ptop && hm) ref = hm;
     Array.prototype.forEach.call(document.querySelectorAll('aside.toc .toc-list a[href]:not([href^="#"]):not([data-jc]):not([data-gwt])'), function (src) {
       var a = src.cloneNode(true);
       a.removeAttribute("style"); a.classList.add("jr-pj");
-      list.appendChild(a);
+      if (ptop) { list.insertBefore(a, ref.nextSibling); ref = a; } else list.appendChild(a);
       if (getComputedStyle(a).display !== "none") any = true;
     });
     more.hidden = !any;
+    /* dd1: a rule above the first act header when the private block is shown ahead of it */
+    var fa = list.querySelector(".jr-act"); Array.prototype.forEach.call(list.querySelectorAll(".jr-act.jr-afterp"), function (x) { x.classList.remove("jr-afterp"); });
+    if (ptop && any && fa) fa.classList.add("jr-afterp");
   }
 
   /* ---------- background slideshow ---------- */
@@ -559,7 +577,7 @@
     }
     if (dd.open && !dd.contains(e.target)) dd.open = false;
   });
-  dd.addEventListener("toggle", function () { if (dd.open) { refreshMore(); var on = list.querySelector("a.on"); if (on) list.scrollTop = on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2; } });
+  dd.addEventListener("toggle", function () { if (dd.open) { refreshMore(); var on = list.querySelector("a.on"); list.scrollTop = on ? Math.max(0, on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2) : 0; } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dd.open) { dd.open = false; sum.focus(); } });
   cue.addEventListener("click", function () {
     var top = main.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--jr-mast")) || 0) - 70;
