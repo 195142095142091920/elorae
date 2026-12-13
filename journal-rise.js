@@ -251,7 +251,13 @@
 
   /* ---------- rendering a chapter ---------- */
   var P = "html.jr:not(.jr-classic) body.journal-rise main.read > ";
-  function render(keep) {
+  function render(keep, ed) {
+    if (!cur) { dyn.textContent = ""; return; }
+    renderCss();
+    renderHead(keep, ed);
+  }
+  /* ep1: the one-chapter view's generated CSS (which children show, edge <br>s, empty paragraphs) */
+  function renderCss() {
     if (!cur) { dyn.textContent = ""; return; }
     var css = P + ":not(:nth-child(n+" + cur.start + "):nth-child(-n+" + cur.end + ")){display:none!important}";
     if (cur.idx) css += P + ":nth-child(" + cur.idx + "){text-align:center!important;font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
@@ -283,6 +289,8 @@
     if (edge.length) css += edge.join(",") + "{display:none}";
     if (empty.length) css += empty.join(",") + "{display:none!important}";
     if (dyn.textContent !== css) dyn.textContent = css;
+  }
+  function renderHead(keep, ed) {
     if (cur.page) { kicker.textContent = RP ? "" : seriesName(); title.textContent = cur.label; sub.textContent = ""; } // jr6: no "Codex" / "Atlas" kicker above the page name
     else if (cur.sub) { kicker.textContent = (cur.act === "0" ? "Prologue" : cur.act) + " - " + cur.num; title.textContent = cur.sub; sub.textContent = ""; } // jr9: act and chapter on one line, "III - XLIX"; the given name is the large title
     else { kicker.textContent = (cur.act === "0" ? "Prologue" : cur.act) + " - " + cur.num; title.textContent = "Chapter " + cur.num; sub.textContent = ""; } // jr9: unnamed chapters keep "Chapter N" as the large title
@@ -301,7 +309,9 @@
       a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
     startShow(keep);
-    update();
+    /* ep1: a re-read while editing (ed) leaves the scroll-driven bits to the next frame instead of forcing a layout of the
+       whole journal on every keystroke */
+    if (ed) queue(); else update();
     if (editing()) apRender();
   }
   /* previous = left arrow (the older chapter, or the previous tab); next = right arrow */
@@ -558,13 +568,13 @@
     try { h = decodeURIComponent(h); } catch (e) {}
     return bySlug[h] ? h : "";
   }
-  function start() {
+  function start(ed) {
     scan(); readToc();
     root.classList.toggle("jr-tdd", TD); nav.classList.toggle("jr-tdd", TD);
     if (!chapters.length) { root.classList.remove("jr"); dyn.textContent = ""; done(); return false; }
     buildList();
     root.classList.add("jr");
-    setMast();
+    if (!ed) setMast(); /* ep1: not on an edit re-read (the mast's own ResizeObserver keeps it current) */
     return true;
   }
 
@@ -622,9 +632,32 @@
   /* View mode: a change to the column's own children re-reads it (60ms later). Edit mode (journals): every change is
      re-read at once (the mutation callback runs before the next paint), so the one-chapter view, the hero title and the
      backgrounds follow each keystroke, new paragraph and art change without a flash. */
+  /* ep1 (D Dec 13 2026: the editor froze on the long two-piece journal, 14,000 blocks): a change inside an ordinary
+     paragraph only needs the generated CSS (edge <br>s / empty paragraphs); headings, pictures, captions and added or
+     removed blocks need the full re-read. Both run once per frame (before it is painted), not once per mutation. */
+  var edRaf = 0, edFull = false;
+  function topOf(n) { while (n && n.parentNode !== main) n = n.parentNode; return n; }
+  function structural(r) {
+    if (r.target === main) return true;
+    var t = topOf(r.target);
+    if (!t || t.nodeType !== 1) return true;
+    if (/^(H[1-6]|FIGURE)$/.test(t.tagName) || t.classList.contains("ee-caption") || t.querySelector("img")) return true;
+    if (r.type === "childList") for (var k = 0; k < r.addedNodes.length; k++) { var a = r.addedNodes[k]; if (a.nodeType === 1 && (a.tagName === "IMG" || a.querySelector("img"))) return true; }
+    return false;
+  }
+  function edFlush() {
+    edRaf = 0;
+    if (off() || !editing()) { edFull = false; return; }
+    var full = edFull; edFull = false;
+    if (full) edRescan(); else renderCss();
+  }
   new MutationObserver(function (recs) {
     if (off()) return;
-    if (editing()) { edRescan(); return; }
+    if (editing()) {
+      if (!edFull) for (var r = 0; r < recs.length; r++) if (structural(recs[r])) { edFull = true; break; }
+      if (!edRaf) edRaf = requestAnimationFrame(edFlush);
+      return;
+    }
     for (var i = 0; i < recs.length; i++) if (recs[i].type === "childList" && recs[i].target === main) { rescan(); return; }
   }).observe(main, { childList: true, subtree: true, characterData: true });
   window.addEventListener("elorae-content-swapped", rescan);
@@ -923,7 +956,7 @@
     try {
       var prevHead = cur.head, prevSlug = cur.slug, keep = slides[slide] ? srcOf(slides[slide]) : "";
       var heads = chapters.map(function (c) { return c.head; });
-      if (!start()) return;
+      if (!start(true)) return;
       var ch = null;
       var sel = window.getSelection && window.getSelection(), an = sel && sel.rangeCount ? sel.anchorNode : null;
       if (an && main.contains(an)) {
@@ -934,7 +967,7 @@
       }
       if (!ch && prevHead) chapters.forEach(function (c) { if (c.head === prevHead) ch = c; });
       cur = ch || bySlug[prevSlug] || chapters[0];
-      render(keep);
+      render(keep, true);
     } finally { edBusy = false; }
   }
   var dockT = 0;

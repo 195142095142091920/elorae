@@ -3603,7 +3603,19 @@
     }
     return null;
   }
+  /* ep1: the leading run of equal keys is matched first, exactly as the full table's walk would (it takes a[x] === b[y]
+     before anything else), so only the rest needs the n*m table. On the journal (14,000 blocks, live = source) the full
+     table was 14,000 x 14,000 (~400 MB, seconds of work) every time Edit was pressed. */
   function lcsPairs(a, b) {
+    var k = 0;
+    while (k < a.length && k < b.length && a[k] === b[k]) k++;
+    if (!k) return lcsTable(a, b);
+    var out = [];
+    for (var q = 0; q < k; q++) out.push([q, q]);
+    lcsTable(a.slice(k), b.slice(k)).forEach(function (p) { out.push([p[0] + k, p[1] + k]); });
+    return out;
+  }
+  function lcsTable(a, b) {
     var n = a.length, m = b.length, w = m + 1, dp = new Uint16Array((n + 1) * w);
     for (var i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) {
       dp[i * w + j] = a[i] === b[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);

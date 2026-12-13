@@ -2048,14 +2048,17 @@ body.journal-page .read h2 + .era-years {
    LK source (public Encyclopedia Ward CSS): .prose :where(p) {
    margin-top: 1.25em; margin-bottom: 1.25em } — consecutive p collapse to 1.25em.
    Scoped to pages with #section-bar (Codex + Atlas only; not Journal).
-   Does not touch body.book column width (narrower lore rail stays). */
+   Does not touch body.book column width (narrower lore rail stays).
+   ep1: "> #section-bar ~ main.read" (on every such page the bar and main.read are children of body, the bar first:
+   the same pages as the old :has(#section-bar)). The :has() form made every DOM change
+   anywhere on the page re-style every paragraph of the journal (~14,000 blocks): the editor froze on long entries. */
 @media (min-width: 801px) {
-  body.journal-page:has(#section-bar) main.read > p + p {
+  body.journal-page > #section-bar ~ main.read > p + p {
     margin-top: 1.25em;
   }
 }
 @media (max-width: 800px) {
-  body.journal-page:has(#section-bar) main.read > p + p {
+  body.journal-page > #section-bar ~ main.read > p + p {
     margin-top: 1.25em;
   }
 }
