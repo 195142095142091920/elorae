@@ -3961,6 +3961,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "rallice-and-brogan-at-the-norntide-stead": {
+      "path": "assets/rallice-and-brogan-at-the-norntide-stead.webp",
+      "title": "Rallice and Brogan at the Norntide Stead",
+      "tags": [
+        "Rallice and Brogan at the Norntide Stead"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-13T20:19:22.576Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
