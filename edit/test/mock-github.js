@@ -71,6 +71,10 @@ class MockGitHub {
           return json(200, [...names].map(([name, type]) => ({ name, path: fp + "/" + name, type, sha: "x", size: 0 })));
         }
         const buf = Buffer.isBuffer(text) ? text : Buffer.from(text, "utf8");
+        // Like GitHub: files over 1 MB come back with no content (encoding "none"); the raw media
+        // type returns the bytes, labelled "application/vnd.github.raw+json".
+        if (/vnd\.github\.raw/.test(req.headers()["accept"] || "")) return route.fulfill({ status: 200, headers, contentType: "application/vnd.github.raw+json; charset=utf-8", body: buf });
+        if (buf.length > 1048576) return json(200, { type: "file", path: fp, sha: blobSha(text), encoding: "none", content: "", size: buf.length });
         return json(200, { type: "file", path: fp, sha: blobSha(text), encoding: "base64", content: buf.toString("base64"), size: buf.length });
       }
       if (method === "PUT") {

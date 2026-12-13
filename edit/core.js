@@ -259,7 +259,9 @@
       cache: "no-store"
     }).then(function (r) {
       var ct = r.headers.get("content-type") || "";
-      var p = /json/.test(ct) ? r.json() : r.text();
+      // ed1: opts.text reads the body as text even when GitHub labels it JSON (the raw media type
+      // answers "application/vnd.github.raw+json", so r.json() used to fail on files > 1 MB).
+      var p = (!opts.text && /json/.test(ct)) ? r.json() : r.text();
       return p.then(function (data) {
         if (!r.ok) throw ApiError(r.status, (data && data.message) || r.statusText, data);
         if (opts.withHeaders) return { data: data, scopes: r.headers.get("x-oauth-scopes") };
@@ -296,7 +298,10 @@
     return api(url).then(function (d) {
       if (!d || Array.isArray(d) || d.type !== "file") throw ApiError(404, "Not a file: " + path);
       if (d.content && d.encoding === "base64") return { sha: d.sha, text: b64DecodeUtf8(d.content) };
-      return api(url, { accept: "application/vnd.github.raw+json" }).then(function (t) { return { sha: d.sha, text: String(t) }; });
+      return api(url, { accept: "application/vnd.github.raw+json", text: true }).then(function (t) {
+        if (typeof t !== "string") throw ApiError(502, "Could not read " + path + " from GitHub.");
+        return { sha: d.sha, text: t };
+      });
     });
   }
 
