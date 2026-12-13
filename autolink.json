@@ -30,6 +30,10 @@
    "n": "Ai Ishi",
    "o": "devin"
   },
+  "ajin-tatel": {
+   "n": "Ajin’tatel",
+   "o": "devin"
+  },
   "akath": {
    "n": "Akath",
    "o": "devin"
@@ -64,6 +68,10 @@
   },
   "anahita": {
    "n": "Anahita",
+   "o": "devin"
+  },
+  "annbokar": {
+   "n": "Annbokar",
    "o": "devin"
   },
   "anoram-s-trust": {
@@ -167,6 +175,10 @@
    "n": "Benedine",
    "a": "/assets/benedine.webp"
   },
+  "bloodlands": {
+   "n": "Bloodlands",
+   "o": "devin"
+  },
   "blue-vine": {
    "n": "Blue Vine",
    "o": "devin"
@@ -235,6 +247,10 @@
    "n": "Cressana",
    "o": "devin",
    "a": "/assets/Ghostly Wanderer - Cressana Sacrificed.png"
+  },
+  "cursebloods": {
+   "n": "Cursebloods",
+   "o": "devin"
   },
   "cursed-of-olesh": {
    "n": "Cursed of Olesh",
@@ -399,6 +415,10 @@
   },
   "gaff-ban": {
    "n": "Gaff Ban",
+   "o": "devin"
+  },
+  "gajid": {
+   "n": "Gajid",
    "o": "devin"
   },
   "galand-helviath": {
@@ -769,6 +789,10 @@
    "o": "devin",
    "a": "/assets/nilarem-kavari.webp"
   },
+  "nischatel": {
+   "n": "Nischatel",
+   "o": "devin"
+  },
   "nobunaga-yudai": {
    "n": "Nobunaga Yudai"
   },
@@ -1058,6 +1082,10 @@
    "n": "Tariq",
    "o": "devin"
   },
+  "tarmelian": {
+   "n": "Tarmelian",
+   "o": "devin"
+  },
   "tarn": {
    "n": "Tarn",
    "o": "devin"
@@ -1081,6 +1109,10 @@
   "thalancord-s-arrival": {
    "n": "Thalancord's Arrival",
    "a": "/assets/thalancords-arrival.webp"
+  },
+  "the-accursed-altar": {
+   "n": "The Accursed Altar",
+   "o": "devin"
   },
   "the-adarans": {
    "n": "The Adarans",
@@ -1123,12 +1155,28 @@
    "n": "The City of Pine",
    "o": "devin"
   },
+  "the-curse-of-the-huntress": {
+   "n": "The Curse of the Huntress",
+   "o": "devin"
+  },
+  "the-curseblood-hunters": {
+   "n": "The Curseblood Hunters",
+   "o": "devin"
+  },
   "the-deadstone-cells": {
    "n": "The Deadstone Cells",
    "o": "devin"
   },
   "the-dimensional-portals": {
    "n": "The Dimensional Portals",
+   "o": "devin"
+  },
+  "the-druids-of-athag-ir": {
+   "n": "The Druids of Athag’ir",
+   "o": "devin"
+  },
+  "the-elder-gods": {
+   "n": "The Elder Gods",
    "o": "devin"
   },
   "the-empire-of-raim": {
@@ -1151,6 +1199,10 @@
    "n": "The Fading",
    "o": "devin"
   },
+  "the-five-paths": {
+   "n": "The Five Paths",
+   "o": "devin"
+  },
   "the-forest-folk": {
    "n": "The Forest Folk",
    "o": "devin"
@@ -1167,12 +1219,20 @@
    "n": "The Glaurfeldt",
    "a": "/assets/the-glaurfeldt.webp"
   },
+  "the-gnawing-worms": {
+   "n": "The Gnawing Worms",
+   "o": "devin"
+  },
   "the-god-tree-cutting": {
    "n": "The God Tree Cutting",
    "o": "devin"
   },
   "the-golden-apples": {
    "n": "The Golden Apples",
+   "o": "devin"
+  },
+  "the-great-green-domain": {
+   "n": "The Great Green Domain",
    "o": "devin"
   },
   "the-great-wheel": {
@@ -1275,8 +1335,16 @@
    "n": "The Rainbow Coast",
    "o": "devin"
   },
+  "the-rotting-were-bear": {
+   "n": "The Rotting Were-bear",
+   "o": "devin"
+  },
   "the-scarab-swarm": {
    "n": "The Scarab Swarm",
+   "o": "devin"
+  },
+  "the-scroll-of-true-speech": {
+   "n": "The Scroll of True Speech",
    "o": "devin"
   },
   "the-shifting-sands": {
@@ -1326,6 +1394,10 @@
   },
   "the-thinking-pools": {
    "n": "The Thinking Pools",
+   "o": "devin"
+  },
+  "the-throne-of-stone-and-flame": {
+   "n": "The Throne of Stone and Flame",
    "o": "devin"
   },
   "the-tremor-signs": {
@@ -1494,6 +1566,10 @@
    "n": "Zalafir",
    "o": "devin"
   },
+  "zathorai": {
+   "n": "Zathorai",
+   "o": "devin"
+  },
   "zimn": {
    "n": "Zimn",
    "a": "/assets/zimn.webp"
@@ -1510,6 +1586,7 @@
   "Aghor": "aghor",
   "Aghoras": "aghoras",
   "Ai Ishi": "ai-ishi",
+  "Ajin’tatel": "ajin-tatel",
   "Akath": "akath",
   "Ala Nahri": "ala-nahri",
   "Alabaster Blade": "alabaster-blade",
@@ -1520,6 +1597,7 @@
   "Amberhill": "amberhill",
   "Amora": "amora",
   "Anahita": "anahita",
+  "Annbokar": "annbokar",
   "Anoram": "rallice-anoram",
   "Anoram’s Trust": "anoram-s-trust",
   "Aoife": "aoife",
@@ -1550,6 +1628,7 @@
   "Belna": "belna",
   "Benedine": "benedine",
   "Blaine": "petra-blaine",
+  "Bloodlands": "bloodlands",
   "Blue Vine": "blue-vine",
   "Brigh": "brigh",
   "Brinholm": "brinholm",
@@ -1572,6 +1651,7 @@
   "Corwin": "corwin-norntide",
   "Corwin Norntide": "corwin-norntide",
   "Cressana": "cressana",
+  "Cursebloods": "cursebloods",
   "Cursed of Olesh": "cursed-of-olesh",
   "Cyrus": "cyrus",
   "Daeloth": "daeloth",
@@ -1620,6 +1700,7 @@
   "Gadros": "gadros",
   "Gaff": "gaff-ban",
   "Gaff Ban": "gaff-ban",
+  "Gajid": "gajid",
   "Galand": "galand-helviath",
   "Galand Helviath": "galand-helviath",
   "Gangara": "ito-gangara",
@@ -1742,6 +1823,7 @@
   "Nil Heen": "nil-heen",
   "Nilarem": "nilarem-kavari",
   "Nilarem Kavari": "nilarem-kavari",
+  "Nischatel": "nischatel",
   "Nobunaga": "nobunaga-yudai",
   "Nobunaga Yudai": "nobunaga-yudai",
   "Norein": "val-norein",
@@ -1838,6 +1920,7 @@
   "Talke": "talke",
   "Tameth": "tameth",
   "Tariq": "tariq",
+  "Tarmelian": "tarmelian",
   "Tarn": "tarn",
   "Tasi": "tasi",
   "Teloch": "sen-teloch-ini",
@@ -1848,6 +1931,7 @@
   "Thalancord": "thalancord",
   "Thalancord's Arrival": "thalancord-s-arrival",
   "Thalane": "entet-thalane",
+  "The Accursed Altar": "the-accursed-altar",
   "The Adarans": "the-adarans",
   "The Armor Potency Runes": "the-armor-potency-runes",
   "The Ashen Houses": "the-ashen-houses",
@@ -1858,19 +1942,26 @@
   "The Cage over the Pit": "the-cage-over-the-pit",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The City of Pine": "the-city-of-pine",
+  "The Curse of the Huntress": "the-curse-of-the-huntress",
+  "The Curseblood Hunters": "the-curseblood-hunters",
   "The Deadstone Cells": "the-deadstone-cells",
   "The Dimensional Portals": "the-dimensional-portals",
+  "The Druids of Athag’ir": "the-druids-of-athag-ir",
+  "The Elder Gods": "the-elder-gods",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
   "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
+  "The Five Paths": "the-five-paths",
   "The Forest Folk": "the-forest-folk",
   "The Fragments of the God Stone": "the-fragments-of-the-god-stone",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
+  "The Gnawing Worms": "the-gnawing-worms",
   "The God Tree Cutting": "the-god-tree-cutting",
   "The Golden Apples": "the-golden-apples",
+  "The Great Green Domain": "the-great-green-domain",
   "The Great Wheel": "the-great-wheel",
   "The Green Road": "the-green-road",
   "The Guardian Scarab": "the-guardian-scarab",
@@ -1896,7 +1987,9 @@
   "The Pink Leaf": "the-pink-leaf",
   "The Porter's Workshop": "the-porter-s-workshop",
   "The Rainbow Coast": "the-rainbow-coast",
+  "The Rotting Were-bear": "the-rotting-were-bear",
   "The Scarab Swarm": "the-scarab-swarm",
+  "The Scroll of True Speech": "the-scroll-of-true-speech",
   "The Shifting Sands": "the-shifting-sands",
   "The Shores of Redemption": "the-shores-of-redemption",
   "The Shrine Guard": "the-shrine-guard",
@@ -1909,6 +2002,7 @@
   "The Stone Man": "the-stone-man",
   "The Swords of Mano": "the-swords-of-mano",
   "The Thinking Pools": "the-thinking-pools",
+  "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
   "The Tremor Signs": "the-tremor-signs",
   "The Verdant Shamans": "the-verdant-shamans",
   "The Wand of Tailwind": "the-wand-of-tailwind",
@@ -1958,6 +2052,7 @@
   "Yudai's Flame": "yudai-s-flame",
   "Yuo Nanaga": "yuo-nanaga",
   "Zalafir": "zalafir",
+  "Zathorai": "zathorai",
   "Zimn": "zimn"
  },
  "skipped": {
