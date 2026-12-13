@@ -1111,12 +1111,20 @@
    "n": "The Broken Black Gem",
    "o": "devin"
   },
+  "the-cage-over-the-pit": {
+   "n": "The Cage over the Pit",
+   "o": "devin"
+  },
   "the-chapel-of-amora": {
    "n": "The Chapel of Amora",
    "o": "devin"
   },
   "the-city-of-pine": {
    "n": "The City of Pine",
+   "o": "devin"
+  },
+  "the-deadstone-cells": {
+   "n": "The Deadstone Cells",
    "o": "devin"
   },
   "the-dimensional-portals": {
@@ -1239,12 +1247,20 @@
    "n": "The Night of Blood",
    "o": "devin"
   },
+  "the-northern-dungeon": {
+   "n": "The Northern Dungeon",
+   "o": "devin"
+  },
   "the-old-mother": {
    "n": "The Old Mother",
    "o": "devin"
   },
   "the-oracene": {
    "n": "The Oracene",
+   "o": "devin"
+  },
+  "the-overseer": {
+   "n": "The Overseer",
    "o": "devin"
   },
   "the-pink-leaf": {
@@ -1300,6 +1316,10 @@
    "n": "The Starry Kingdom",
    "a": "/assets/the-starry-kingdom-2.webp"
   },
+  "the-stone-man": {
+   "n": "The Stone Man",
+   "o": "devin"
+  },
   "the-swords-of-mano": {
    "n": "The Swords of Mano",
    "o": "devin"
@@ -1308,8 +1328,16 @@
    "n": "The Thinking Pools",
    "o": "devin"
   },
+  "the-tremor-signs": {
+   "n": "The Tremor Signs",
+   "o": "devin"
+  },
   "the-verdant-shamans": {
    "n": "The Verdant Shamans",
+   "o": "devin"
+  },
+  "the-wand-of-tailwind": {
+   "n": "The Wand of Tailwind",
    "o": "devin"
   },
   "the-wreath-brooch-of-arleth": {
@@ -1326,6 +1354,14 @@
   },
   "the-zintan-coins": {
    "n": "The Zintan Coins",
+   "o": "devin"
+  },
+  "the-zintan-golems": {
+   "n": "The Zintan Golems",
+   "o": "devin"
+  },
+  "the-zintan-hounds": {
+   "n": "The Zintan Hounds",
    "o": "devin"
   },
   "tumasa": {
@@ -1819,8 +1855,10 @@
   "The Beckoning Bell": "the-beckoning-bell",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
+  "The Cage over the Pit": "the-cage-over-the-pit",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The City of Pine": "the-city-of-pine",
+  "The Deadstone Cells": "the-deadstone-cells",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
@@ -1851,8 +1889,10 @@
   "The Nameless Wizard": "the-nameless-wizard",
   "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
   "The Night of Blood": "the-night-of-blood",
+  "The Northern Dungeon": "the-northern-dungeon",
   "The Old Mother": "the-old-mother",
   "The Oracene": "the-oracene",
+  "The Overseer": "the-overseer",
   "The Pink Leaf": "the-pink-leaf",
   "The Porter's Workshop": "the-porter-s-workshop",
   "The Rainbow Coast": "the-rainbow-coast",
@@ -1866,13 +1906,18 @@
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
+  "The Stone Man": "the-stone-man",
   "The Swords of Mano": "the-swords-of-mano",
   "The Thinking Pools": "the-thinking-pools",
+  "The Tremor Signs": "the-tremor-signs",
   "The Verdant Shamans": "the-verdant-shamans",
+  "The Wand of Tailwind": "the-wand-of-tailwind",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
   "The Wreath Token of Safe Passage": "the-wreath-token-of-safe-passage",
   "The Zintan": "the-zintan",
   "The Zintan Coins": "the-zintan-coins",
+  "The Zintan Golems": "the-zintan-golems",
+  "The Zintan Hounds": "the-zintan-hounds",
   "Tomes": "candlelight-tomes",
   "Tumasa": "tumasa",
   "Tumunz": "tumunz",
