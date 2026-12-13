@@ -6,6 +6,14 @@
    "n": "Abilene Castle",
    "o": "devin"
   },
+  "abor-rylith": {
+   "n": "Abor’rylith",
+   "o": "devin"
+  },
+  "aborog": {
+   "n": "Aborog",
+   "o": "devin"
+  },
   "adelaire": {
    "n": "Adelaire",
    "o": "devin"
@@ -187,6 +195,10 @@
    "n": "Benedine",
    "a": "/assets/benedine.webp"
   },
+  "blessing-of-cressana": {
+   "n": "Blessing of Cressana",
+   "o": "devin"
+  },
   "bloodlands": {
    "n": "Bloodlands",
    "o": "devin"
@@ -302,6 +314,10 @@
    "o": "devin",
    "a": "/assets/darcdressil.webp"
   },
+  "dark-divinities": {
+   "n": "Dark Divinities",
+   "o": "devin"
+  },
   "darkrise": {
    "n": "Darkrise",
    "o": "devin"
@@ -315,12 +331,20 @@
    "n": "Darril",
    "o": "devin"
   },
+  "dathenor": {
+   "n": "Dathenor",
+   "o": "devin"
+  },
   "deinard": {
    "n": "Deinard",
    "o": "devin"
   },
   "delphine": {
    "n": "Delphine",
+   "o": "devin"
+  },
+  "disciples-of-the-void": {
+   "n": "Disciples of the Void",
    "o": "devin"
   },
   "dragonguard-of-nathalor": {
@@ -483,6 +507,10 @@
   },
   "galand-s-wings-of-light": {
    "n": "Galand’s Wings of Light",
+   "o": "devin"
+  },
+  "gamorth": {
+   "n": "Gamorth",
    "o": "devin"
   },
   "gangaran-expanse": {
@@ -1603,6 +1631,10 @@
    "n": "The Mistwood Spiders",
    "o": "devin"
   },
+  "the-molnaran-inferno": {
+   "n": "The Molnaran Inferno",
+   "o": "devin"
+  },
   "the-mound": {
    "n": "The Mound",
    "o": "devin"
@@ -2001,6 +2033,10 @@
    "o": "devin",
    "a": "/assets/Vallorca.png"
   },
+  "vallorca-s-keep": {
+   "n": "Vallorca’s Keep",
+   "o": "devin"
+  },
   "valoris": {
    "n": "Valoris",
    "o": "devin"
@@ -2027,6 +2063,10 @@
   },
   "white-rose": {
    "n": "White Rose",
+   "o": "devin"
+  },
+  "white-sands-of-norr": {
+   "n": "White Sands of Norr",
    "o": "devin"
   },
   "wildsong": {
@@ -2102,6 +2142,8 @@
  "terms": {
   "Abilene": "abilene-castle",
   "Abilene Castle": "abilene-castle",
+  "Aborog": "aborog",
+  "Abor’rylith": "abor-rylith",
   "Adahr": "vehem-adahr",
   "Adelaire": "adelaire",
   "Adelbern": "adelbern-naba",
@@ -2155,6 +2197,7 @@
   "Belna": "belna",
   "Benedine": "benedine",
   "Blaine": "petra-blaine",
+  "Blessing of Cressana": "blessing-of-cressana",
   "Bloodlands": "bloodlands",
   "Blue Vine": "blue-vine",
   "Boots of Bounding": "boots-of-bounding",
@@ -2188,12 +2231,15 @@
   "Dajin": "dajin",
   "Dalamand": "dalamand",
   "Darcdressil": "darcdressil",
+  "Dark Divinities": "dark-divinities",
   "Darkrise": "darkrise",
   "Darmstadt": "darmstadt",
   "Darril": "darril",
+  "Dathenor": "dathenor",
   "Deinard": "deinard",
   "Delphine": "delphine",
   "Depths": "ochre-depths",
+  "Disciples of the Void": "disciples-of-the-void",
   "Dominion": "eren-dominion",
   "Dragonguard of Nathalor": "dragonguard-of-nathalor",
   "Dragonlords": "dragonlords",
@@ -2242,6 +2288,7 @@
   "Galand’s Maul": "galand-s-maul",
   "Galand’s Red Scarf": "galand-s-red-scarf",
   "Galand’s Wings of Light": "galand-s-wings-of-light",
+  "Gamorth": "gamorth",
   "Gangara": "ito-gangara",
   "Gangaran": "gangaran-expanse",
   "Gangaran Expanse": "gangaran-expanse",
@@ -2578,6 +2625,7 @@
   "The Mendakes": "the-mendakes",
   "The Mistwood": "the-mistwood",
   "The Mistwood Spiders": "the-mistwood-spiders",
+  "The Molnaran Inferno": "the-molnaran-inferno",
   "The Mound": "the-mound",
   "The Nameless Wizard": "the-nameless-wizard",
   "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
@@ -2681,6 +2729,7 @@
   "Valash": "imani-valash",
   "Valeburn": "valeburn",
   "Vallorca": "vallorca",
+  "Vallorca’s Keep": "vallorca-s-keep",
   "Valoris": "valoris",
   "Vana": "vana",
   "Vehem": "vehem-adahr",
@@ -2691,6 +2740,7 @@
   "Ward": "sanctum-ward",
   "Whispering Shadow": "whispering-shadow",
   "White Rose": "white-rose",
+  "White Sands of Norr": "white-sands-of-norr",
   "Wildsong": "wildsong",
   "Winterlands": "winterlands",
   "Wintermorn": "wintermorn",

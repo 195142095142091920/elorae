@@ -5926,6 +5926,136 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "gamorth": {
+      "title": "Gamorth",
+      "owner": "devin",
+      "path": "articles/gamorth.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "aborog": {
+      "title": "Aborog",
+      "owner": "devin",
+      "path": "articles/aborog.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "dathenor": {
+      "title": "Dathenor",
+      "owner": "devin",
+      "path": "articles/dathenor.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "abor-rylith": {
+      "title": "Abor’rylith",
+      "owner": "devin",
+      "path": "articles/abor-rylith.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "white-sands-of-norr": {
+      "title": "White Sands of Norr",
+      "owner": "devin",
+      "path": "articles/white-sands-of-norr.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-molnaran-inferno": {
+      "title": "The Molnaran Inferno",
+      "owner": "devin",
+      "path": "articles/the-molnaran-inferno.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "vallorca-s-keep": {
+      "title": "Vallorca’s Keep",
+      "owner": "devin",
+      "path": "articles/vallorca-s-keep.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "disciples-of-the-void": {
+      "title": "Disciples of the Void",
+      "owner": "devin",
+      "path": "articles/disciples-of-the-void.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "dark-divinities": {
+      "title": "Dark Divinities",
+      "owner": "devin",
+      "path": "articles/dark-divinities.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "blessing-of-cressana": {
+      "title": "Blessing of Cressana",
+      "owner": "devin",
+      "path": "articles/blessing-of-cressana.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
