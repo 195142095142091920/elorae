@@ -265,6 +265,9 @@ html.jr.ee-editing:not(.jr-classic) .jr-hero { padding-bottom: calc(64px + var(-
   .jr-list a.on::before { left: 16px; top: 1.25em; }
 }
 
+/* bx2 (D, Dec 13 2026): opaque warm-charcoal gray instead of heavy black: Summary #2c2a27, Chronicle #232220. Opaque also
+   removes the darker band behind the Summary / Full Chronicle labels, which came from the next block's ::before (top: -40px)
+   overlapping the translucent heading piece. */
 /* jb1 (D, Dec 13 2026: "Both boxed and matching", then: both boxed, no gold, black minimalism, the two frames
    slightly different). Two-piece journal entries: the Summary and the Full Chronicle are each shown in a box.
    journal-rise.js marks each range's blocks with runtime classes: jb-s (Summary box) / jb-c (Full Chronicle box)
@@ -283,7 +286,7 @@ html:not(.ee-editing) body.journal-rise main.read > .jb-bot::before { top: -40px
 
 /* ---- Summary box: a slightly brighter hairline and a deeper black than the Chronicle ---- */
 html:not(.ee-editing) body.journal-rise main.read > .jb-s::before {
-  border-left: 1px solid rgba(243,238,230,.22); border-right: 1px solid rgba(243,238,230,.22); background: rgba(0,0,0,.88);
+  border-left: 1px solid rgba(243,238,230,.22); border-right: 1px solid rgba(243,238,230,.22); background: #2c2a27;
 }
 html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-top::before { border-top: 1px solid rgba(243,238,230,.22); }
 html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-bot::before { border-bottom: 1px solid rgba(243,238,230,.22); }
@@ -298,7 +301,7 @@ html:not(.ee-editing) body.journal-rise main.read > h3.jb-s {
 
 /* ---- Full Chronicle box: the index articles' Particulars box (.cx-side, codex-layout.css line 91) ---- */
 html:not(.ee-editing) body.journal-rise main.read > .jb-c::before {
-  border-left: 1px solid rgba(243,238,230,.12); border-right: 1px solid rgba(243,238,230,.12); background: rgba(6,6,6,.82);
+  border-left: 1px solid rgba(243,238,230,.12); border-right: 1px solid rgba(243,238,230,.12); background: #232220;
 }
 html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-top::before { border-top: 1px solid rgba(243,238,230,.12); }
 html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-bot::before { border-bottom: 1px solid rgba(243,238,230,.12); }
