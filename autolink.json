@@ -1243,6 +1243,10 @@
    "n": "The Chapel of Amora",
    "o": "devin"
   },
+  "the-chapel-of-astar": {
+   "n": "The Chapel of Astar",
+   "o": "devin"
+  },
   "the-city-of-pine": {
    "n": "The City of Pine",
    "o": "devin"
@@ -1309,6 +1313,10 @@
   },
   "the-extending-blade": {
    "n": "The Extending Blade",
+   "o": "devin"
+  },
+  "the-eyes-of-the-red-scourge": {
+   "n": "The Eyes of the Red Scourge",
    "o": "devin"
   },
   "the-fade-root": {
@@ -1379,6 +1387,10 @@
    "n": "The Greater Staff of Healing",
    "o": "devin"
   },
+  "the-green-brazier": {
+   "n": "The Green Brazier",
+   "o": "devin"
+  },
   "the-green-road": {
    "n": "The Green Road",
    "o": "devin"
@@ -1389,6 +1401,10 @@
   },
   "the-guardian-treant": {
    "n": "The Guardian Treant",
+   "o": "devin"
+  },
+  "the-guildhall-of-the-scourgeslayers": {
+   "n": "The Guildhall of the Scourgeslayers",
    "o": "devin"
   },
   "the-handmaidens": {
@@ -1563,12 +1579,20 @@
    "n": "The Scroll of True Speech",
    "o": "devin"
   },
+  "the-seal-of-greymoor": {
+   "n": "The Seal of Greymoor",
+   "o": "devin"
+  },
   "the-sethians": {
    "n": "The Sethians",
    "o": "devin"
   },
   "the-shadow-tendrils": {
    "n": "The Shadow Tendrils",
+   "o": "devin"
+  },
+  "the-shared-dreams": {
+   "n": "The Shared Dreams",
    "o": "devin"
   },
   "the-shifting-sands": {
@@ -1658,6 +1682,14 @@
   },
   "the-throne-of-stone-and-flame": {
    "n": "The Throne of Stone and Flame",
+   "o": "devin"
+  },
+  "the-tomes-of-sar-sareen": {
+   "n": "The Tomes of Sar Sareen",
+   "o": "devin"
+  },
+  "the-tree-of-sar-sareen": {
+   "n": "The Tree of Sar Sareen",
    "o": "devin"
   },
   "the-tremor-signs": {
@@ -1827,6 +1859,10 @@
   },
   "wren": {
    "n": "Wren",
+   "o": "devin"
+  },
+  "wren-s-farewell-letter": {
+   "n": "Wren’s Farewell Letter",
    "o": "devin"
   },
   "wren-s-lute": {
@@ -2260,6 +2296,7 @@
   "The Broken Black Gem": "the-broken-black-gem",
   "The Cage over the Pit": "the-cage-over-the-pit",
   "The Chapel of Amora": "the-chapel-of-amora",
+  "The Chapel of Astar": "the-chapel-of-astar",
   "The City of Pine": "the-city-of-pine",
   "The Conversion Rite": "the-conversion-rite",
   "The Curse of the Huntress": "the-curse-of-the-huntress",
@@ -2277,6 +2314,7 @@
   "The Entertainer’s Lute": "the-entertainer-s-lute",
   "The Everdark": "the-everdark",
   "The Extending Blade": "the-extending-blade",
+  "The Eyes of the Red Scourge": "the-eyes-of-the-red-scourge",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
   "The Five Paths": "the-five-paths",
@@ -2294,9 +2332,11 @@
   "The Great Green Domain": "the-great-green-domain",
   "The Great Wheel": "the-great-wheel",
   "The Greater Staff of Healing": "the-greater-staff-of-healing",
+  "The Green Brazier": "the-green-brazier",
   "The Green Road": "the-green-road",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Guardian Treant": "the-guardian-treant",
+  "The Guildhall of the Scourgeslayers": "the-guildhall-of-the-scourgeslayers",
   "The Handmaidens": "the-handmaidens",
   "The Healer's Gauntlets": "the-healer-s-gauntlets",
   "The Heart and Hearth": "the-heart-and-hearth",
@@ -2340,8 +2380,10 @@
   "The Scarab Swarm": "the-scarab-swarm",
   "The Scouting Arrows": "the-scouting-arrows",
   "The Scroll of True Speech": "the-scroll-of-true-speech",
+  "The Seal of Greymoor": "the-seal-of-greymoor",
   "The Sethians": "the-sethians",
   "The Shadow Tendrils": "the-shadow-tendrils",
+  "The Shared Dreams": "the-shared-dreams",
   "The Shifting Sands": "the-shifting-sands",
   "The Shiokian Altar": "the-shiokian-altar",
   "The Shiokian Archdruid’s Sigil": "the-shiokian-archdruid-s-sigil",
@@ -2364,6 +2406,8 @@
   "The Telorin Clef": "the-telorin-clef",
   "The Thinking Pools": "the-thinking-pools",
   "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
+  "The Tomes of Sar Sareen": "the-tomes-of-sar-sareen",
+  "The Tree of Sar Sareen": "the-tree-of-sar-sareen",
   "The Tremor Signs": "the-tremor-signs",
   "The Underground Forest": "the-underground-forest",
   "The Verdant Shamans": "the-verdant-shamans",
@@ -2413,6 +2457,7 @@
   "Words of Promise": "words-of-promise",
   "Wraith": "wraith",
   "Wren": "wren",
+  "Wren’s Farewell Letter": "wren-s-farewell-letter",
   "Wren’s Lute": "wren-s-lute",
   "Year of the Pink Sapling": "year-of-the-pink-sapling",
   "Yena": "yena",
