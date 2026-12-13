@@ -465,6 +465,10 @@
    "n": "Galand Helviath",
    "a": "/assets/Galand's First Flight.png"
   },
+  "galand-s-clarity": {
+   "n": "Galand’s Clarity",
+   "o": "devin"
+  },
   "galand-s-divine-spark": {
    "n": "Galand’s Divine Spark",
    "o": "devin"
@@ -1114,6 +1118,10 @@
    "n": "Shune’s Sap",
    "o": "devin"
   },
+  "silar-s-spectral-claw": {
+   "n": "Silar’s Spectral Claw",
+   "o": "devin"
+  },
   "silar-scorria": {
    "n": "Silar Scorria",
    "a": "/assets/Silar Scorria.png"
@@ -1190,12 +1198,20 @@
    "n": "Tasi",
    "o": "devin"
   },
+  "tears-of-the-rains": {
+   "n": "Tears of the Rains",
+   "o": "devin"
+  },
   "telorin": {
    "n": "Telorin Nelis",
    "a": "/assets/telorin-nelis-2.webp"
   },
   "telorin-s-appraisal-lens": {
    "n": "Telorin’s Appraisal Lens",
+   "o": "devin"
+  },
+  "telorin-s-rune-catalog": {
+   "n": "Telorin’s Rune Catalog",
    "o": "devin"
   },
   "telorin-s-workshop": {
@@ -1263,6 +1279,10 @@
    "n": "The Bewitching Bloom",
    "o": "devin"
   },
+  "the-bloated-one": {
+   "n": "The Bloated One",
+   "o": "devin"
+  },
   "the-bloom-tenders": {
    "n": "The Bloom Tenders",
    "o": "devin"
@@ -1307,6 +1327,10 @@
    "n": "The City of Pine",
    "o": "devin"
   },
+  "the-cleansing-scroll": {
+   "n": "The Cleansing Scroll",
+   "o": "devin"
+  },
   "the-conversion-rite": {
    "n": "The Conversion Rite",
    "o": "devin"
@@ -1321,6 +1345,10 @@
   },
   "the-cursebreakers": {
    "n": "The Cursebreakers",
+   "o": "devin"
+  },
+  "the-damura": {
+   "n": "The Damura",
    "o": "devin"
   },
   "the-deadstone-cells": {
@@ -1413,6 +1441,10 @@
   },
   "the-fragments-of-the-god-stone": {
    "n": "The Fragments of the God Stone",
+   "o": "devin"
+  },
+  "the-game-of-gambit": {
+   "n": "The Game of Gambit",
    "o": "devin"
   },
   "the-giant-scorpions": {
@@ -1523,6 +1555,10 @@
    "n": "The Last Rites of Benedine",
    "o": "devin"
   },
+  "the-laughter-of-olesh": {
+   "n": "The Laughter of Olesh",
+   "o": "devin"
+  },
   "the-legions-of-shasir": {
    "n": "The Legions of Shasir",
    "o": "devin"
@@ -1587,6 +1623,10 @@
    "n": "The No-Travel Zone",
    "o": "devin"
   },
+  "the-nomura-beasts": {
+   "n": "The Nomura Beasts",
+   "o": "devin"
+  },
   "the-northern-dungeon": {
    "n": "The Northern Dungeon",
    "o": "devin"
@@ -1609,6 +1649,10 @@
   },
   "the-overseer": {
    "n": "The Overseer",
+   "o": "devin"
+  },
+  "the-pearl-sheathed-katana": {
+   "n": "The Pearl-Sheathed Katana",
    "o": "devin"
   },
   "the-pendant-of-mintas-fae": {
@@ -1784,6 +1828,10 @@
    "n": "The Storms of Akath",
    "o": "devin"
   },
+  "the-storms-of-olesh": {
+   "n": "The Storms of Olesh",
+   "o": "devin"
+  },
   "the-sunken-fields": {
    "n": "The Sunken Fields",
    "o": "devin"
@@ -1802,6 +1850,10 @@
   },
   "the-throne-of-stone-and-flame": {
    "n": "The Throne of Stone and Flame",
+   "o": "devin"
+  },
+  "the-tomb-beneath-nathalor": {
+   "n": "The Tomb Beneath Nathalor",
    "o": "devin"
   },
   "the-tomes-of-sar-sareen": {
@@ -2185,6 +2237,7 @@
   "Gajid": "gajid",
   "Galand": "galand-helviath",
   "Galand Helviath": "galand-helviath",
+  "Galand’s Clarity": "galand-s-clarity",
   "Galand’s Divine Spark": "galand-s-divine-spark",
   "Galand’s Maul": "galand-s-maul",
   "Galand’s Red Scarf": "galand-s-red-scarf",
@@ -2399,6 +2452,7 @@
   "Shune’s Sap": "shune-s-sap",
   "Silar": "silar-scorria",
   "Silar Scorria": "silar-scorria",
+  "Silar’s Spectral Claw": "silar-s-spectral-claw",
   "Silent City": "silent-city",
   "Silver Forest": "silver-forest",
   "Silver Hole": "silver-hole",
@@ -2419,10 +2473,12 @@
   "Tarmelian": "tarmelian",
   "Tarn": "tarn",
   "Tasi": "tasi",
+  "Tears of the Rains": "tears-of-the-rains",
   "Teloch": "sen-teloch-ini",
   "Telorin": "telorin",
   "Telorin Nelis": "telorin",
   "Telorin’s Appraisal Lens": "telorin-s-appraisal-lens",
+  "Telorin’s Rune Catalog": "telorin-s-rune-catalog",
   "Telorin’s Workshop": "telorin-s-workshop",
   "Tenn": "tenn",
   "Tess": "ara-tess",
@@ -2441,6 +2497,7 @@
   "The Beastmaster": "the-beastmaster",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Bewitching Bloom": "the-bewitching-bloom",
+  "The Bloated One": "the-bloated-one",
   "The Bloom Tenders": "the-bloom-tenders",
   "The Blooms of the Celestial Sands": "the-blooms-of-the-celestial-sands",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
@@ -2452,10 +2509,12 @@
   "The Chapel of Amora": "the-chapel-of-amora",
   "The Chapel of Astar": "the-chapel-of-astar",
   "The City of Pine": "the-city-of-pine",
+  "The Cleansing Scroll": "the-cleansing-scroll",
   "The Conversion Rite": "the-conversion-rite",
   "The Curse of the Huntress": "the-curse-of-the-huntress",
   "The Curseblood Hunters": "the-curseblood-hunters",
   "The Cursebreakers": "the-cursebreakers",
+  "The Damura": "the-damura",
   "The Deadstone Cells": "the-deadstone-cells",
   "The Desecrated Tree": "the-desecrated-tree",
   "The Dimensional Portals": "the-dimensional-portals",
@@ -2479,6 +2538,7 @@
   "The Fourth Age": "the-fourth-age",
   "The Fourth-Rank Spell Scrolls": "the-fourth-rank-spell-scrolls",
   "The Fragments of the God Stone": "the-fragments-of-the-god-stone",
+  "The Game of Gambit": "the-game-of-gambit",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
   "The Gnawing Worms": "the-gnawing-worms",
@@ -2506,6 +2566,7 @@
   "The Kingdom of Redemption": "the-kingdom-of-redemption",
   "The Knights of Mano": "the-knights-of-mano",
   "The Last Rites of Benedine": "the-last-rites-of-benedine",
+  "The Laughter of Olesh": "the-laughter-of-olesh",
   "The Legions of Shasir": "the-legions-of-shasir",
   "The Librarium": "the-librarium",
   "The Life Markings": "the-life-markings",
@@ -2522,12 +2583,14 @@
   "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
   "The Night of Blood": "the-night-of-blood",
   "The No-Travel Zone": "the-no-travel-zone",
+  "The Nomura Beasts": "the-nomura-beasts",
   "The Northern Dungeon": "the-northern-dungeon",
   "The Oil of Potency": "the-oil-of-potency",
   "The Old Mother": "the-old-mother",
   "The Old Oak Rings": "the-old-oak-rings",
   "The Oracene": "the-oracene",
   "The Overseer": "the-overseer",
+  "The Pearl-Sheathed Katana": "the-pearl-sheathed-katana",
   "The Pendant of Mintas Fae": "the-pendant-of-mintas-fae",
   "The Phantasmal Servant": "the-phantasmal-servant",
   "The Phantoms": "the-phantoms",
@@ -2571,11 +2634,13 @@
   "The Starry Kingdom": "the-starry-kingdom",
   "The Stone Man": "the-stone-man",
   "The Storms of Akath": "the-storms-of-akath",
+  "The Storms of Olesh": "the-storms-of-olesh",
   "The Sunken Fields": "the-sunken-fields",
   "The Swords of Mano": "the-swords-of-mano",
   "The Telorin Clef": "the-telorin-clef",
   "The Thinking Pools": "the-thinking-pools",
   "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
+  "The Tomb Beneath Nathalor": "the-tomb-beneath-nathalor",
   "The Tomes of Sar Sareen": "the-tomes-of-sar-sareen",
   "The Tree of Sar Sareen": "the-tree-of-sar-sareen",
   "The Tremor Signs": "the-tremor-signs",
