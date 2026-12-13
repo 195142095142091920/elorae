@@ -425,6 +425,14 @@
    "n": "Galand Helviath",
    "a": "/assets/Galand's First Flight.png"
   },
+  "galand-s-maul": {
+   "n": "Galand’s Maul",
+   "o": "devin"
+  },
+  "galand-s-red-scarf": {
+   "n": "Galand’s Red Scarf",
+   "o": "devin"
+  },
   "gangaran-expanse": {
    "n": "Gangaran Expanse",
    "o": "devin"
@@ -1122,6 +1130,10 @@
    "n": "The Air Wisps",
    "o": "devin"
   },
+  "the-archive-of-pethengorom": {
+   "n": "The Archive of Pethengorom",
+   "o": "devin"
+  },
   "the-armor-potency-runes": {
    "n": "The Armor Potency Runes",
    "o": "devin"
@@ -1165,6 +1177,10 @@
   },
   "the-city-of-pine": {
    "n": "The City of Pine",
+   "o": "devin"
+  },
+  "the-conversion-rite": {
+   "n": "The Conversion Rite",
    "o": "devin"
   },
   "the-curse-of-the-huntress": {
@@ -1275,6 +1291,10 @@
    "n": "The Guardian Treant",
    "o": "devin"
   },
+  "the-handmaidens": {
+   "n": "The Handmaidens",
+   "o": "devin"
+  },
   "the-healer-s-gauntlets": {
    "n": "The Healer's Gauntlets",
    "o": "devin"
@@ -1311,6 +1331,10 @@
    "n": "The Living Vines",
    "o": "devin"
   },
+  "the-medallions-of-nathalor": {
+   "n": "The Medallions of Nathalor",
+   "o": "devin"
+  },
   "the-mendakes": {
    "n": "The Mendakes",
    "o": "devin"
@@ -1321,6 +1345,10 @@
   },
   "the-mistwood-spiders": {
    "n": "The Mistwood Spiders",
+   "o": "devin"
+  },
+  "the-mound": {
+   "n": "The Mound",
    "o": "devin"
   },
   "the-nameless-wizard": {
@@ -1363,6 +1391,10 @@
    "n": "The Rainbow Coast",
    "o": "devin"
   },
+  "the-ripping-claw-of-the-blood-huntress": {
+   "n": "The Ripping Claw of the Blood Huntress",
+   "o": "devin"
+  },
   "the-rotting-were-bear": {
    "n": "The Rotting Were-bear",
    "o": "devin"
@@ -1385,6 +1417,10 @@
   },
   "the-shiokian-altar": {
    "n": "The Shiokian Altar",
+   "o": "devin"
+  },
+  "the-shiokian-druids": {
+   "n": "The Shiokian Druids",
    "o": "devin"
   },
   "the-shiokian-wolves": {
@@ -1454,6 +1490,10 @@
   },
   "the-wand-of-tailwind": {
    "n": "The Wand of Tailwind",
+   "o": "devin"
+  },
+  "the-woodland-path": {
+   "n": "The Woodland Path",
    "o": "devin"
   },
   "the-wreath-brooch-of-arleth": {
@@ -1747,6 +1787,8 @@
   "Gajid": "gajid",
   "Galand": "galand-helviath",
   "Galand Helviath": "galand-helviath",
+  "Galand’s Maul": "galand-s-maul",
+  "Galand’s Red Scarf": "galand-s-red-scarf",
   "Gangara": "ito-gangara",
   "Gangaran": "gangaran-expanse",
   "Gangaran Expanse": "gangaran-expanse",
@@ -1978,6 +2020,7 @@
   "The Accursed Altar": "the-accursed-altar",
   "The Adarans": "the-adarans",
   "The Air Wisps": "the-air-wisps",
+  "The Archive of Pethengorom": "the-archive-of-pethengorom",
   "The Armor Potency Runes": "the-armor-potency-runes",
   "The Ashen Houses": "the-ashen-houses",
   "The Axe of Mano": "the-axe-of-mano",
@@ -1989,6 +2032,7 @@
   "The Cage over the Pit": "the-cage-over-the-pit",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The City of Pine": "the-city-of-pine",
+  "The Conversion Rite": "the-conversion-rite",
   "The Curse of the Huntress": "the-curse-of-the-huntress",
   "The Curseblood Hunters": "the-curseblood-hunters",
   "The Deadstone Cells": "the-deadstone-cells",
@@ -2016,6 +2060,7 @@
   "The Green Road": "the-green-road",
   "The Guardian Scarab": "the-guardian-scarab",
   "The Guardian Treant": "the-guardian-treant",
+  "The Handmaidens": "the-handmaidens",
   "The Healer's Gauntlets": "the-healer-s-gauntlets",
   "The Heart and Hearth": "the-heart-and-hearth",
   "The Heskin Tongue": "the-heskin-tongue",
@@ -2025,9 +2070,11 @@
   "The Knights of Mano": "the-knights-of-mano",
   "The Librarium": "the-librarium",
   "The Living Vines": "the-living-vines",
+  "The Medallions of Nathalor": "the-medallions-of-nathalor",
   "The Mendakes": "the-mendakes",
   "The Mistwood": "the-mistwood",
   "The Mistwood Spiders": "the-mistwood-spiders",
+  "The Mound": "the-mound",
   "The Nameless Wizard": "the-nameless-wizard",
   "The Nameless Wizard's Staff": "the-nameless-wizard-s-staff",
   "The Night of Blood": "the-night-of-blood",
@@ -2038,12 +2085,14 @@
   "The Pink Leaf": "the-pink-leaf",
   "The Porter's Workshop": "the-porter-s-workshop",
   "The Rainbow Coast": "the-rainbow-coast",
+  "The Ripping Claw of the Blood Huntress": "the-ripping-claw-of-the-blood-huntress",
   "The Rotting Were-bear": "the-rotting-were-bear",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Scroll of True Speech": "the-scroll-of-true-speech",
   "The Shadow Tendrils": "the-shadow-tendrils",
   "The Shifting Sands": "the-shifting-sands",
   "The Shiokian Altar": "the-shiokian-altar",
+  "The Shiokian Druids": "the-shiokian-druids",
   "The Shiokian Wolves": "the-shiokian-wolves",
   "The Shores of Redemption": "the-shores-of-redemption",
   "The Shrine Guard": "the-shrine-guard",
@@ -2061,6 +2110,7 @@
   "The Underground Forest": "the-underground-forest",
   "The Verdant Shamans": "the-verdant-shamans",
   "The Wand of Tailwind": "the-wand-of-tailwind",
+  "The Woodland Path": "the-woodland-path",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
   "The Wreath Token of Safe Passage": "the-wreath-token-of-safe-passage",
   "The Zintan": "the-zintan",

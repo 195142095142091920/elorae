@@ -4366,6 +4366,136 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "the-shiokian-druids": {
+      "title": "The Shiokian Druids",
+      "owner": "devin",
+      "path": "articles/the-shiokian-druids.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-mound": {
+      "title": "The Mound",
+      "owner": "devin",
+      "path": "articles/the-mound.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-ripping-claw-of-the-blood-huntress": {
+      "title": "The Ripping Claw of the Blood Huntress",
+      "owner": "devin",
+      "path": "articles/the-ripping-claw-of-the-blood-huntress.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-conversion-rite": {
+      "title": "The Conversion Rite",
+      "owner": "devin",
+      "path": "articles/the-conversion-rite.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-woodland-path": {
+      "title": "The Woodland Path",
+      "owner": "devin",
+      "path": "articles/the-woodland-path.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-medallions-of-nathalor": {
+      "title": "The Medallions of Nathalor",
+      "owner": "devin",
+      "path": "articles/the-medallions-of-nathalor.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-archive-of-pethengorom": {
+      "title": "The Archive of Pethengorom",
+      "owner": "devin",
+      "path": "articles/the-archive-of-pethengorom.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-handmaidens": {
+      "title": "The Handmaidens",
+      "owner": "devin",
+      "path": "articles/the-handmaidens.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "galand-s-maul": {
+      "title": "Galand’s Maul",
+      "owner": "devin",
+      "path": "articles/galand-s-maul.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "galand-s-red-scarf": {
+      "title": "Galand’s Red Scarf",
+      "owner": "devin",
+      "path": "articles/galand-s-red-scarf.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
