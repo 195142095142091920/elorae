@@ -3941,6 +3941,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "taer-para-township": {
+      "path": "assets/taer-para-township.webp",
+      "title": "Taer Para Township",
+      "tags": [
+        "Taer Para Township"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-13T19:58:10.924Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
