@@ -477,6 +477,10 @@
    "n": "Galand’s Red Scarf",
    "o": "devin"
   },
+  "galand-s-wings-of-light": {
+   "n": "Galand’s Wings of Light",
+   "o": "devin"
+  },
   "gangaran-expanse": {
    "n": "Gangaran Expanse",
    "o": "devin"
@@ -561,6 +565,10 @@
   "heldranc": {
    "n": "Heldranc",
    "a": "/assets/Heldranc, Human Form.webp"
+  },
+  "heldranc-s-fury": {
+   "n": "Heldranc’s Fury",
+   "o": "devin"
   },
   "heldranc-s-presence": {
    "n": "Heldranc’s Presence",
@@ -1230,6 +1238,10 @@
    "n": "The Ashen Houses",
    "o": "devin"
   },
+  "the-aviary-of-nathalor": {
+   "n": "The Aviary of Nathalor",
+   "o": "devin"
+  },
   "the-axe-of-mano": {
    "n": "The Axe of Mano",
    "o": "devin"
@@ -1327,12 +1339,20 @@
    "n": "The Dragonfire of Heldranc",
    "o": "devin"
   },
+  "the-dragonslayer-s-glaive": {
+   "n": "The Dragonslayer’s Glaive",
+   "o": "devin"
+  },
   "the-dreamless-elixirs": {
    "n": "The Dreamless Elixirs",
    "o": "devin"
   },
   "the-druids-of-athag-ir": {
    "n": "The Druids of Athag’ir",
+   "o": "devin"
+  },
+  "the-ebon-raiment": {
+   "n": "The Ebon Raiment",
    "o": "devin"
   },
   "the-elder-gods": {
@@ -1595,6 +1615,10 @@
    "n": "The Pendant of Mintas Fae",
    "o": "devin"
   },
+  "the-phantasmal-servant": {
+   "n": "The Phantasmal Servant",
+   "o": "devin"
+  },
   "the-phantoms": {
    "n": "The Phantoms",
    "o": "devin"
@@ -1603,12 +1627,20 @@
    "n": "The Pink Leaf",
    "o": "devin"
   },
+  "the-pit-of-darkness": {
+   "n": "The Pit of Darkness",
+   "o": "devin"
+  },
   "the-portal-network": {
    "n": "The Portal Network",
    "o": "devin"
   },
   "the-porter-s-workshop": {
    "n": "The Porter's Workshop",
+   "o": "devin"
+  },
+  "the-purifying-icicle": {
+   "n": "The Purifying Icicle",
    "o": "devin"
   },
   "the-quarry": {
@@ -1937,6 +1969,10 @@
    "n": "Vorn",
    "a": "/assets/Vorn.png"
   },
+  "whispering-shadow": {
+   "n": "Whispering Shadow",
+   "o": "devin"
+  },
   "white-rose": {
    "n": "White Rose",
    "o": "devin"
@@ -2152,6 +2188,7 @@
   "Galand’s Divine Spark": "galand-s-divine-spark",
   "Galand’s Maul": "galand-s-maul",
   "Galand’s Red Scarf": "galand-s-red-scarf",
+  "Galand’s Wings of Light": "galand-s-wings-of-light",
   "Gangara": "ito-gangara",
   "Gangaran": "gangaran-expanse",
   "Gangaran Expanse": "gangaran-expanse",
@@ -2183,6 +2220,7 @@
   "Heavy Helm": "heavy-helm",
   "Heen": "nil-heen",
   "Heldranc": "heldranc",
+  "Heldranc’s Fury": "heldranc-s-fury",
   "Heldranc’s Presence": "heldranc-s-presence",
   "Helm": "heavy-helm",
   "Helviath": "galand-helviath",
@@ -2397,6 +2435,7 @@
   "The Archive of Pethengorom": "the-archive-of-pethengorom",
   "The Armor Potency Runes": "the-armor-potency-runes",
   "The Ashen Houses": "the-ashen-houses",
+  "The Aviary of Nathalor": "the-aviary-of-nathalor",
   "The Axe of Mano": "the-axe-of-mano",
   "The Battle Cant": "the-battle-cant",
   "The Beastmaster": "the-beastmaster",
@@ -2421,8 +2460,10 @@
   "The Desecrated Tree": "the-desecrated-tree",
   "The Dimensional Portals": "the-dimensional-portals",
   "The Dragonfire of Heldranc": "the-dragonfire-of-heldranc",
+  "The Dragonslayer’s Glaive": "the-dragonslayer-s-glaive",
   "The Dreamless Elixirs": "the-dreamless-elixirs",
   "The Druids of Athag’ir": "the-druids-of-athag-ir",
+  "The Ebon Raiment": "the-ebon-raiment",
   "The Elder Gods": "the-elder-gods",
   "The Embered Sword": "the-embered-sword",
   "The Empire of Raim": "the-empire-of-raim",
@@ -2488,10 +2529,13 @@
   "The Oracene": "the-oracene",
   "The Overseer": "the-overseer",
   "The Pendant of Mintas Fae": "the-pendant-of-mintas-fae",
+  "The Phantasmal Servant": "the-phantasmal-servant",
   "The Phantoms": "the-phantoms",
   "The Pink Leaf": "the-pink-leaf",
+  "The Pit of Darkness": "the-pit-of-darkness",
   "The Portal Network": "the-portal-network",
   "The Porter's Workshop": "the-porter-s-workshop",
+  "The Purifying Icicle": "the-purifying-icicle",
   "The Quarry": "the-quarry",
   "The Rainbow Coast": "the-rainbow-coast",
   "The Ripping Claw of the Blood Huntress": "the-ripping-claw-of-the-blood-huntress",
@@ -2580,6 +2624,7 @@
   "Vial": "bubbling-vial",
   "Vorn": "vorn",
   "Ward": "sanctum-ward",
+  "Whispering Shadow": "whispering-shadow",
   "White Rose": "white-rose",
   "Wildsong": "wildsong",
   "Winterlands": "winterlands",

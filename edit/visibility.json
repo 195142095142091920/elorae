@@ -5640,6 +5640,123 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "the-ebon-raiment": {
+      "title": "The Ebon Raiment",
+      "owner": "devin",
+      "path": "articles/the-ebon-raiment.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-dragonslayer-s-glaive": {
+      "title": "The Dragonslayer’s Glaive",
+      "owner": "devin",
+      "path": "articles/the-dragonslayer-s-glaive.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-pit-of-darkness": {
+      "title": "The Pit of Darkness",
+      "owner": "devin",
+      "path": "articles/the-pit-of-darkness.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-aviary-of-nathalor": {
+      "title": "The Aviary of Nathalor",
+      "owner": "devin",
+      "path": "articles/the-aviary-of-nathalor.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "galand-s-wings-of-light": {
+      "title": "Galand’s Wings of Light",
+      "owner": "devin",
+      "path": "articles/galand-s-wings-of-light.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "heldranc-s-fury": {
+      "title": "Heldranc’s Fury",
+      "owner": "devin",
+      "path": "articles/heldranc-s-fury.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-purifying-icicle": {
+      "title": "The Purifying Icicle",
+      "owner": "devin",
+      "path": "articles/the-purifying-icicle.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "whispering-shadow": {
+      "title": "Whispering Shadow",
+      "owner": "devin",
+      "path": "articles/whispering-shadow.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-phantasmal-servant": {
+      "title": "The Phantasmal Servant",
+      "owner": "devin",
+      "path": "articles/the-phantasmal-servant.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
