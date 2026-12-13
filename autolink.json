@@ -333,6 +333,10 @@
    "o": "devin",
    "a": "/assets/entet-thalane.webp"
   },
+  "enthar": {
+   "n": "Enthar",
+   "o": "devin"
+  },
   "eremir": {
    "n": "Eremir",
    "o": "devin"
@@ -1106,6 +1110,14 @@
    "n": "Telorin Nelis",
    "a": "/assets/telorin-nelis-2.webp"
   },
+  "telorin-s-appraisal-lens": {
+   "n": "Telorin’s Appraisal Lens",
+   "o": "devin"
+  },
+  "telorin-s-workshop": {
+   "n": "Telorin’s Workshop",
+   "o": "devin"
+  },
   "tenn": {
    "n": "Tenn",
    "o": "devin"
@@ -1227,6 +1239,10 @@
    "n": "The Empire of Reim",
    "o": "devin"
   },
+  "the-everdark": {
+   "n": "The Everdark",
+   "o": "devin"
+  },
   "the-extending-blade": {
    "n": "The Extending Blade",
    "o": "devin"
@@ -1267,8 +1283,16 @@
    "n": "The God Tree Cutting",
    "o": "devin"
   },
+  "the-godfall": {
+   "n": "The Godfall",
+   "o": "devin"
+  },
   "the-golden-apples": {
    "n": "The Golden Apples",
+   "o": "devin"
+  },
+  "the-grappling-arrows": {
+   "n": "The Grappling Arrows",
    "o": "devin"
   },
   "the-great-green-domain": {
@@ -1323,8 +1347,16 @@
    "n": "The Knights of Mano",
    "o": "devin"
   },
+  "the-legions-of-shasir": {
+   "n": "The Legions of Shasir",
+   "o": "devin"
+  },
   "the-librarium": {
    "n": "The Librarium",
+   "o": "devin"
+  },
+  "the-living-dark": {
+   "n": "The Living Dark",
    "o": "devin"
   },
   "the-living-vines": {
@@ -1379,12 +1411,24 @@
    "n": "The Overseer",
    "o": "devin"
   },
+  "the-pendant-of-mintas-fae": {
+   "n": "The Pendant of Mintas Fae",
+   "o": "devin"
+  },
   "the-pink-leaf": {
    "n": "The Pink Leaf",
    "o": "devin"
   },
+  "the-portal-network": {
+   "n": "The Portal Network",
+   "o": "devin"
+  },
   "the-porter-s-workshop": {
    "n": "The Porter's Workshop",
+   "o": "devin"
+  },
+  "the-quarry": {
+   "n": "The Quarry",
    "o": "devin"
   },
   "the-rainbow-coast": {
@@ -1403,8 +1447,16 @@
    "n": "The Scarab Swarm",
    "o": "devin"
   },
+  "the-scouting-arrows": {
+   "n": "The Scouting Arrows",
+   "o": "devin"
+  },
   "the-scroll-of-true-speech": {
    "n": "The Scroll of True Speech",
+   "o": "devin"
+  },
+  "the-sethians": {
+   "n": "The Sethians",
    "o": "devin"
   },
   "the-shadow-tendrils": {
@@ -1448,6 +1500,10 @@
    "n": "The Spacious Pouch",
    "o": "devin"
   },
+  "the-spawn-wars": {
+   "n": "The Spawn Wars",
+   "o": "devin"
+  },
   "the-standing-stones": {
    "n": "The Standing Stones",
    "o": "devin"
@@ -1462,6 +1518,10 @@
   },
   "the-stone-man": {
    "n": "The Stone Man",
+   "o": "devin"
+  },
+  "the-sunken-fields": {
+   "n": "The Sunken Fields",
    "o": "devin"
   },
   "the-swords-of-mano": {
@@ -1486,6 +1546,18 @@
   },
   "the-verdant-shamans": {
    "n": "The Verdant Shamans",
+   "o": "devin"
+  },
+  "the-vessels": {
+   "n": "The Vessels",
+   "o": "devin"
+  },
+  "the-vestments-of-salhinurash": {
+   "n": "The Vestments of Salhinurash",
+   "o": "devin"
+  },
+  "the-vigors": {
+   "n": "The Vigors",
    "o": "devin"
   },
   "the-wand-of-tailwind": {
@@ -1760,6 +1832,7 @@
   "Elrinal": "elrinal",
   "Entet": "entet-thalane",
   "Entet Thalane": "entet-thalane",
+  "Enthar": "enthar",
   "Eremir": "eremir",
   "Eren": "eren-dominion",
   "Eren Dominion": "eren-dominion",
@@ -2012,6 +2085,8 @@
   "Teloch": "sen-teloch-ini",
   "Telorin": "telorin",
   "Telorin Nelis": "telorin",
+  "Telorin’s Appraisal Lens": "telorin-s-appraisal-lens",
+  "Telorin’s Workshop": "telorin-s-workshop",
   "Tenn": "tenn",
   "Tess": "ara-tess",
   "Thalancord": "thalancord",
@@ -2044,6 +2119,7 @@
   "The Embered Sword": "the-embered-sword",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
+  "The Everdark": "the-everdark",
   "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
@@ -2054,7 +2130,9 @@
   "The Glaurfeldt": "the-glaurfeldt",
   "The Gnawing Worms": "the-gnawing-worms",
   "The God Tree Cutting": "the-god-tree-cutting",
+  "The Godfall": "the-godfall",
   "The Golden Apples": "the-golden-apples",
+  "The Grappling Arrows": "the-grappling-arrows",
   "The Great Green Domain": "the-great-green-domain",
   "The Great Wheel": "the-great-wheel",
   "The Green Road": "the-green-road",
@@ -2068,7 +2146,9 @@
   "The K'bas Forest": "the-k-bas-forest",
   "The Kingdom of Redemption": "the-kingdom-of-redemption",
   "The Knights of Mano": "the-knights-of-mano",
+  "The Legions of Shasir": "the-legions-of-shasir",
   "The Librarium": "the-librarium",
+  "The Living Dark": "the-living-dark",
   "The Living Vines": "the-living-vines",
   "The Medallions of Nathalor": "the-medallions-of-nathalor",
   "The Mendakes": "the-mendakes",
@@ -2082,13 +2162,18 @@
   "The Old Mother": "the-old-mother",
   "The Oracene": "the-oracene",
   "The Overseer": "the-overseer",
+  "The Pendant of Mintas Fae": "the-pendant-of-mintas-fae",
   "The Pink Leaf": "the-pink-leaf",
+  "The Portal Network": "the-portal-network",
   "The Porter's Workshop": "the-porter-s-workshop",
+  "The Quarry": "the-quarry",
   "The Rainbow Coast": "the-rainbow-coast",
   "The Ripping Claw of the Blood Huntress": "the-ripping-claw-of-the-blood-huntress",
   "The Rotting Were-bear": "the-rotting-were-bear",
   "The Scarab Swarm": "the-scarab-swarm",
+  "The Scouting Arrows": "the-scouting-arrows",
   "The Scroll of True Speech": "the-scroll-of-true-speech",
+  "The Sethians": "the-sethians",
   "The Shadow Tendrils": "the-shadow-tendrils",
   "The Shifting Sands": "the-shifting-sands",
   "The Shiokian Altar": "the-shiokian-altar",
@@ -2099,16 +2184,21 @@
   "The Shrine of the Stars": "the-shrine-of-the-stars",
   "The Six Kings": "the-six-kings",
   "The Spacious Pouch": "the-spacious-pouch",
+  "The Spawn Wars": "the-spawn-wars",
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
   "The Stone Man": "the-stone-man",
+  "The Sunken Fields": "the-sunken-fields",
   "The Swords of Mano": "the-swords-of-mano",
   "The Thinking Pools": "the-thinking-pools",
   "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
   "The Tremor Signs": "the-tremor-signs",
   "The Underground Forest": "the-underground-forest",
   "The Verdant Shamans": "the-verdant-shamans",
+  "The Vessels": "the-vessels",
+  "The Vestments of Salhinurash": "the-vestments-of-salhinurash",
+  "The Vigors": "the-vigors",
   "The Wand of Tailwind": "the-wand-of-tailwind",
   "The Woodland Path": "the-woodland-path",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",
