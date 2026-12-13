@@ -1118,6 +1118,10 @@
    "n": "The Adarans",
    "o": "devin"
   },
+  "the-air-wisps": {
+   "n": "The Air Wisps",
+   "o": "devin"
+  },
   "the-armor-potency-runes": {
    "n": "The Armor Potency Runes",
    "o": "devin"
@@ -1128,6 +1132,14 @@
   },
   "the-axe-of-mano": {
    "n": "The Axe of Mano",
+   "o": "devin"
+  },
+  "the-battle-cant": {
+   "n": "The Battle Cant",
+   "o": "devin"
+  },
+  "the-beastmaster": {
+   "n": "The Beastmaster",
    "o": "devin"
   },
   "the-beckoning-bell": {
@@ -1167,8 +1179,16 @@
    "n": "The Deadstone Cells",
    "o": "devin"
   },
+  "the-desecrated-tree": {
+   "n": "The Desecrated Tree",
+   "o": "devin"
+  },
   "the-dimensional-portals": {
    "n": "The Dimensional Portals",
+   "o": "devin"
+  },
+  "the-dragonfire-of-heldranc": {
+   "n": "The Dragonfire of Heldranc",
    "o": "devin"
   },
   "the-druids-of-athag-ir": {
@@ -1177,6 +1197,10 @@
   },
   "the-elder-gods": {
    "n": "The Elder Gods",
+   "o": "devin"
+  },
+  "the-embered-sword": {
+   "n": "The Embered Sword",
    "o": "devin"
   },
   "the-empire-of-raim": {
@@ -1257,6 +1281,10 @@
   },
   "the-heart-and-hearth": {
    "n": "The Heart and Hearth",
+   "o": "devin"
+  },
+  "the-heskin-tongue": {
+   "n": "The Heskin Tongue",
    "o": "devin"
   },
   "the-house-of-luck": {
@@ -1347,8 +1375,20 @@
    "n": "The Scroll of True Speech",
    "o": "devin"
   },
+  "the-shadow-tendrils": {
+   "n": "The Shadow Tendrils",
+   "o": "devin"
+  },
   "the-shifting-sands": {
    "n": "The Shifting Sands",
+   "o": "devin"
+  },
+  "the-shiokian-altar": {
+   "n": "The Shiokian Altar",
+   "o": "devin"
+  },
+  "the-shiokian-wolves": {
+   "n": "The Shiokian Wolves",
    "o": "devin"
   },
   "the-shores-of-redemption": {
@@ -1402,6 +1442,10 @@
   },
   "the-tremor-signs": {
    "n": "The Tremor Signs",
+   "o": "devin"
+  },
+  "the-underground-forest": {
+   "n": "The Underground Forest",
    "o": "devin"
   },
   "the-verdant-shamans": {
@@ -1933,9 +1977,12 @@
   "Thalane": "entet-thalane",
   "The Accursed Altar": "the-accursed-altar",
   "The Adarans": "the-adarans",
+  "The Air Wisps": "the-air-wisps",
   "The Armor Potency Runes": "the-armor-potency-runes",
   "The Ashen Houses": "the-ashen-houses",
   "The Axe of Mano": "the-axe-of-mano",
+  "The Battle Cant": "the-battle-cant",
+  "The Beastmaster": "the-beastmaster",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
@@ -1945,9 +1992,12 @@
   "The Curse of the Huntress": "the-curse-of-the-huntress",
   "The Curseblood Hunters": "the-curseblood-hunters",
   "The Deadstone Cells": "the-deadstone-cells",
+  "The Desecrated Tree": "the-desecrated-tree",
   "The Dimensional Portals": "the-dimensional-portals",
+  "The Dragonfire of Heldranc": "the-dragonfire-of-heldranc",
   "The Druids of Athag’ir": "the-druids-of-athag-ir",
   "The Elder Gods": "the-elder-gods",
+  "The Embered Sword": "the-embered-sword",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
   "The Extending Blade": "the-extending-blade",
@@ -1968,6 +2018,7 @@
   "The Guardian Treant": "the-guardian-treant",
   "The Healer's Gauntlets": "the-healer-s-gauntlets",
   "The Heart and Hearth": "the-heart-and-hearth",
+  "The Heskin Tongue": "the-heskin-tongue",
   "The House of Luck": "the-house-of-luck",
   "The K'bas Forest": "the-k-bas-forest",
   "The Kingdom of Redemption": "the-kingdom-of-redemption",
@@ -1990,7 +2041,10 @@
   "The Rotting Were-bear": "the-rotting-were-bear",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Scroll of True Speech": "the-scroll-of-true-speech",
+  "The Shadow Tendrils": "the-shadow-tendrils",
   "The Shifting Sands": "the-shifting-sands",
+  "The Shiokian Altar": "the-shiokian-altar",
+  "The Shiokian Wolves": "the-shiokian-wolves",
   "The Shores of Redemption": "the-shores-of-redemption",
   "The Shrine Guard": "the-shrine-guard",
   "The Shrine of the Stars": "the-shrine-of-the-stars",
@@ -2004,6 +2058,7 @@
   "The Thinking Pools": "the-thinking-pools",
   "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
   "The Tremor Signs": "the-tremor-signs",
+  "The Underground Forest": "the-underground-forest",
   "The Verdant Shamans": "the-verdant-shamans",
   "The Wand of Tailwind": "the-wand-of-tailwind",
   "The Wreath Brooch of Arleth": "the-wreath-brooch-of-arleth",

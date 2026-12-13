@@ -4223,6 +4223,149 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "the-beastmaster": {
+      "title": "The Beastmaster",
+      "owner": "devin",
+      "path": "articles/the-beastmaster.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-shiokian-wolves": {
+      "title": "The Shiokian Wolves",
+      "owner": "devin",
+      "path": "articles/the-shiokian-wolves.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-underground-forest": {
+      "title": "The Underground Forest",
+      "owner": "devin",
+      "path": "articles/the-underground-forest.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-dragonfire-of-heldranc": {
+      "title": "The Dragonfire of Heldranc",
+      "owner": "devin",
+      "path": "articles/the-dragonfire-of-heldranc.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-battle-cant": {
+      "title": "The Battle Cant",
+      "owner": "devin",
+      "path": "articles/the-battle-cant.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-embered-sword": {
+      "title": "The Embered Sword",
+      "owner": "devin",
+      "path": "articles/the-embered-sword.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-shiokian-altar": {
+      "title": "The Shiokian Altar",
+      "owner": "devin",
+      "path": "articles/the-shiokian-altar.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-desecrated-tree": {
+      "title": "The Desecrated Tree",
+      "owner": "devin",
+      "path": "articles/the-desecrated-tree.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-heskin-tongue": {
+      "title": "The Heskin Tongue",
+      "owner": "devin",
+      "path": "articles/the-heskin-tongue.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-air-wisps": {
+      "title": "The Air Wisps",
+      "owner": "devin",
+      "path": "articles/the-air-wisps.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-shadow-tendrils": {
+      "title": "The Shadow Tendrils",
+      "owner": "devin",
+      "path": "articles/the-shadow-tendrils.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
