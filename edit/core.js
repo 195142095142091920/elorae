@@ -246,30 +246,51 @@
     e.status = status; e.data = data; return e;
   }
 
+  var TIMEOUTS = { read: 45000, write: 120000 }; // ms; exposed as EloraeEdit.timeouts
   function api(path, opts) {
     opts = opts || {};
     var s = opts.token ? { token: opts.token } : session.get();
     var headers = { "Accept": opts.accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     if (s && s.token) headers.Authorization = "Bearer " + s.token;
     if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+    /* sv1: every GitHub call has a deadline, so a request that never answers ends in a clear error
+       instead of leaving the editor on "Saving..." for ever (reads 45 s, writes 120 s: the journal
+       is a ~3 MB file, so its blob upload is slow on a weak connection). */
+    var method = opts.method || "GET", limit = opts.timeout || (method === "GET" ? TIMEOUTS.read : TIMEOUTS.write);
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, timedOut = false, timer = null;
+    if (ctl) timer = setTimeout(function () { timedOut = true; try { ctl.abort(); } catch (e) {} }, limit);
+    function timeoutErr() {
+      var e = ApiError(0, method === "GET"
+        ? "GitHub did not answer in time. Nothing was saved. Your changes are still here — press Save again."
+        : "GitHub took too long to confirm the save. Your changes are still here — wait a moment and press Save again.");
+      e.timeout = true; return e;
+    }
     return fetch(API + path, {
-      method: opts.method || "GET",
+      method: method,
       headers: headers,
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
-      cache: "no-store"
+      cache: "no-store",
+      signal: ctl ? ctl.signal : undefined
     }).then(function (r) {
       var ct = r.headers.get("content-type") || "";
       // ed1: opts.text reads the body as text even when GitHub labels it JSON (the raw media type
       // answers "application/vnd.github.raw+json", so r.json() used to fail on files > 1 MB).
       var p = (!opts.text && /json/.test(ct)) ? r.json() : r.text();
       return p.then(function (data) {
+        if (timer) clearTimeout(timer);
         if (!r.ok) throw ApiError(r.status, (data && data.message) || r.statusText, data);
         if (opts.withHeaders) return { data: data, scopes: r.headers.get("x-oauth-scopes") };
         return data;
       }, function () {
+        if (timer) clearTimeout(timer);
+        if (timedOut) throw timeoutErr();
         if (!r.ok) throw ApiError(r.status, r.statusText);
         return null;
       });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      if (timedOut) throw timeoutErr();
+      throw err;
     });
   }
 
@@ -347,7 +368,11 @@
     return crypto.subtle.digest("SHA-1", all).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); });
   }
   var PAGE = pagePath(), PAGES = [PAGE, twinOf(PAGE)].filter(Boolean), known = {}, staleHit = false;
-  function servedText(mode) { return fetch(location.pathname + location.search, { cache: mode, credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : null; }, function () { return null; }); }
+  function servedText(mode) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, t = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 30000) : null;
+    return fetch(location.pathname + location.search, { cache: mode, credentials: "same-origin", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.text().then(function (x) { if (t) clearTimeout(t); return x; }) : (t && clearTimeout(t), null); }, function () { if (t) clearTimeout(t); return null; });
+  }
   // sg2: the copy the page was built from (force-cache) AND a fresh read right now: a browser cache
   // holding an older copy must not make an up-to-date page look stale.
   var baseline = (/\.html$/.test(PAGE) ? Promise.all([servedText("force-cache"), servedText("no-store")]) : Promise.resolve([])).then(function (two) {
@@ -377,7 +402,18 @@
         }, function () { setTimeout(tick, 3000); });
     })();
   }
+  /* sv1: the editor registers hasUnsaved (edit mode open). A stale page that still holds unsaved
+     edits is never reloaded behind the person's back (that was the "stuck on Updated, then the browser
+     warns the page may reload" hang): the write is refused with a plain message, the edits stay, and the
+     guard is not latched, so the next Save (which merges onto the latest main) can go through. */
+  var staleApi = { hasUnsaved: null };
   function stale(want) {
+    var keep = false;
+    try { keep = !!(staleApi.hasUnsaved && staleApi.hasUnsaved()); } catch (e) {}
+    if (keep) {
+      var se = new Error("This page changed on the site after you opened it, so nothing was saved. Your changes are still here — press Save again.");
+      se.stale = true; return Promise.reject(se);
+    }
     staleHit = true; window.__eeStale = true; stalePill();
     // sg2: no "Saving…" left on the bar.
     var m = document.querySelector("#ee-bar .ee-msg"); if (m) m.textContent = "";
@@ -407,8 +443,13 @@
     return Promise.all(files.filter(function (f) { return tracked(f.path) && typeof f.text === "string"; }).map(function (f) { return blobSha(f.text).then(function (x) { if (x) known[x] = 1; }); }));
   }
 
-  function putFile(path, text, sha, message, branch) {
-    if (tracked(path)) {
+  /* sv1: opts.merged = the caller just read this file at the commit it writes on top of and merged only
+     its own edited regions into it (the editor's Save: buildOutput refuses with a conflict if an edited
+     region itself changed). Such a write cannot overwrite anyone else's change, so the whole-file
+     stale guard does not apply: a push that only touched other parts of the file (a ?v= bump, a new
+     chapter elsewhere) no longer blocks the save. */
+  function putFile(path, text, sha, message, branch, opts) {
+    if (tracked(path) && !(opts && opts.merged)) {
       return guardShas([{ path: path, sha: sha }]).then(function () { return putFile0(path, text, sha, message, branch); })
         .then(function (r) { return learn([{ path: path, text: text }]).then(function () { return r; }); });
     }
@@ -455,7 +496,7 @@
       return t ? files.concat([{ path: A.PATH, text: t }]) : files;
     }).catch(function () { return files; });
   }
-  function commitFiles(files, message, branch, parentSha) {
+  function commitFiles(files, message, branch, parentSha, opts) {
     branch = branch || BRANCH;
     var parent, baseTree;
     return (parentSha ? Promise.resolve(parentSha) : headSha(branch)).then(function (sha) {
@@ -463,7 +504,7 @@
       return withUsage(files, sha).then(function (fs1) { return withAutolink(fs1, sha); });
     }).then(function (fs2) {
       files = fs2;
-      return guardCommit(files, parent);
+      return opts && opts.merged ? null : guardCommit(files, parent);
     }).then(function () {
       return api(repoPath("/git/commits/" + parent));
     }).then(function (c) {
@@ -578,10 +619,11 @@
   }
 
   window.EloraeEdit = {
+    timeouts: TIMEOUTS,
     closePhoneRail: closePhoneRail,
     tokenKind: tokenKind, TOKEN_LINKS: TOKEN_LINKS, OWNER: owner,
     REPO: REPO, BRANCH: BRANCH, API: API, ROOT: ROOT,
-    pagePath: pagePath, staleGuard: { baseline: function () { return baseline; }, known: known, check: guardShas }, __reload: function () { location.reload(); }, session: session, api: api, repoPath: repoPath,
+    pagePath: pagePath, staleGuard: { baseline: function () { return baseline; }, known: known, check: guardShas, setHasUnsaved: function (fn) { staleApi.hasUnsaved = fn; } }, __reload: function () { location.reload(); }, session: session, api: api, repoPath: repoPath,
     getFile: getFile, listDir: listDir, listTree: listTree, putFile: putFile, headSha: headSha, commitFiles: commitFiles, isRace: isRace, retrySave: retrySave, RACE_MSG: RACE_MSG, loadJSON: loadJSON, loadScript: loadScript,
     b64EncodeUtf8: b64EncodeUtf8, b64EncodeBytes: b64EncodeBytes, b64DecodeUtf8: b64DecodeUtf8,
     loginWho: function () { return readPhraseWho(); }

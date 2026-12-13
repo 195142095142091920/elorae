@@ -12,7 +12,7 @@
   function isAdmin() { var s = sess(); return !!(s && s.token && (s.role === "admin" || s.person === "devin")); }
   function loadCore() {
     if (window.EloraeEdit) return Promise.resolve(window.EloraeEdit);
-    return new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = ROOT + "edit/core.js?v=ed1"; sc.onload = function () { res(window.EloraeEdit); }; sc.onerror = rej; document.head.appendChild(sc); });
+    return new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = ROOT + "edit/core.js?v=sv1"; sc.onload = function () { res(window.EloraeEdit); }; sc.onerror = rej; document.head.appendChild(sc); });
   }
   function json(o) { return JSON.stringify(o, null, 2) + "\n"; }
   function placeholder(k) { return typeof k === "string" && k.charAt(0) === "<" && k.charAt(k.length - 1) === ">"; }

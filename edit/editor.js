@@ -4305,12 +4305,12 @@
         if (prep.used.length) msg = "Edit " + PATH + " via edit mode (+" + prep.used.length + " image" + (prep.used.length > 1 ? "s" : "") + ") [edit-mode]";
         var one = files.length === 1;
         if (mode === "direct") {
-          return (one ? E.putFile(PATH, r.out, latest.sha, msg, E.BRANCH) : E.commitFiles(files, msg, E.BRANCH, latestRef))
+          return (one ? E.putFile(PATH, r.out, latest.sha, msg, E.BRANCH, { merged: true }) : E.commitFiles(files, msg, E.BRANCH, latestRef, { merged: true }))
             .then(function (res) { return { res: res, r: r, multi: !one }; });
         }
         branch = "edit/" + slug(s.login) + "/" + slug(PATH) + "-" + stamp();
         return E.api(E.repoPath("/git/refs"), { method: "POST", body: { ref: "refs/heads/" + branch, sha: latestRef } })
-          .then(function () { return one ? E.putFile(PATH, r.out, latest.sha, msg, branch) : E.commitFiles(files, msg, branch, latestRef); })
+          .then(function () { return one ? E.putFile(PATH, r.out, latest.sha, msg, branch, { merged: true }) : E.commitFiles(files, msg, branch, latestRef, { merged: true }); })
           .then(function (res) {
             return E.api(E.repoPath("/pulls"), { method: "POST", body: {
               title: "Edit " + PATH + " via edit mode",
@@ -4715,5 +4715,6 @@
     },
     setCycle: function (n) { var A = state.arts; if (!A) return; A.cycle = Number(n); state.dirty = state.dirty || artsDirty(); artsNotify(); }
   };
+  if (E.staleGuard && E.staleGuard.setHasUnsaved) E.staleGuard.setHasUnsaved(function () { return !!state.editing; }); // sv1
   window.EloraeEditor = { heroArts: heroArts, gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
 })();

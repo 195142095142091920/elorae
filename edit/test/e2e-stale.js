@@ -126,9 +126,10 @@ const reloadSpy = () => { window.__eeReloads = 0; const E = window.EloraeEdit; i
     mock.setUpstream("articles/baiji.html", String(mock.file("articles/baiji.html")).replace("</h1>", " Zremote</h1>"));
     n = mock.log.length;
     await artEdit(page, "Zqc"); await page.click("#ee-save");
-    await page.waitForSelector("#ee-stale", { timeout: 10000 }).catch(() => {});
+    await page.waitForFunction(() => /Saved|failed|refused|changed/i.test(((document.getElementById("ee-bar") || {}).textContent || "") + ((document.getElementById("ee-toast") || {}).textContent || "")), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(500);
-    check("article stale: pill shown, nothing written", !!(await page.$("#ee-stale")) && commitsSince(n).length === 0 && !String(mock.file("articles/baiji/index.html")).includes("Zqc"));
+    // sv1: Save re-reads main and merges only the edited region, so a remote change to another part of the twin copy no longer blocks it: one commit, both copies carry the typed text, the remote change is kept.
+    check("article: remote change to another part of the twin is merged, not blocked (sv1)", !(await page.$("#ee-stale")) && commitsSince(n).length === 1 && String(mock.file("articles/baiji/index.html")).includes("Zqc") && String(mock.file("articles/baiji.html")).includes("Zqc") && String(mock.file("articles/baiji.html")).includes("Zremote"));
     check("article: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();
     // ---- 4) sg2: Art strip — upload a new art, save; then a second save (own writes never trip the guard) ----

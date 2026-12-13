@@ -53,7 +53,7 @@ class MockGitHub {
       if (this.noRepo.includes(auth)) return json(404, { message: "Not Found" });
       return json(200, { full_name: this.repo, permissions: { pull: true, push: !this.noPush.includes(auth), admin: false } });
     }
-    if (this.hooks.before) { const r = this.hooks.before(entry); if (r) return json(r.status, r.data); }
+    if (this.hooks.before) { const r = this.hooks.before(entry); if (r && r.hang) return new Promise(() => {}); /* never answers: a stalled GitHub request */ if (r) return json(r.status, r.data); }
     let m;
     if ((m = p.match(new RegExp("^" + R + "/contents/(.+)$")))) {
       const fp = decodeURIComponent(m[1]);
