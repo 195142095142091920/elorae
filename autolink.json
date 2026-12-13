@@ -70,6 +70,10 @@
    "n": "Anahita",
    "o": "devin"
   },
+  "andos": {
+   "n": "Andos",
+   "o": "devin"
+  },
   "annbokar": {
    "n": "Annbokar",
    "o": "devin"
@@ -329,6 +333,10 @@
   },
   "dragonslayers-of-raim": {
    "n": "Dragonslayers of Raim",
+   "o": "devin"
+  },
+  "druid-s-instruction": {
+   "n": "Druid’s Instruction",
    "o": "devin"
   },
   "eig": {
@@ -1215,6 +1223,10 @@
    "o": "devin",
    "a": "/assets/Ghostly Wanderer - Vorn's Congregation.png"
   },
+  "the-bewitching-bloom": {
+   "n": "The Bewitching Bloom",
+   "o": "devin"
+  },
   "the-boon-of-the-crimson-moon": {
    "n": "The Boon of the Crimson Moon",
    "o": "devin"
@@ -1287,6 +1299,10 @@
    "n": "The Empire of Reim",
    "o": "devin"
   },
+  "the-entertainer-s-lute": {
+   "n": "The Entertainer’s Lute",
+   "o": "devin"
+  },
   "the-everdark": {
    "n": "The Everdark",
    "o": "devin"
@@ -1309,6 +1325,14 @@
   },
   "the-forest-folk": {
    "n": "The Forest Folk",
+   "o": "devin"
+  },
+  "the-fourth-age": {
+   "n": "The Fourth Age",
+   "o": "devin"
+  },
+  "the-fourth-rank-spell-scrolls": {
+   "n": "The Fourth-Rank Spell Scrolls",
    "o": "devin"
   },
   "the-fragments-of-the-god-stone": {
@@ -1419,6 +1443,10 @@
    "n": "The Librarium",
    "o": "devin"
   },
+  "the-life-markings": {
+   "n": "The Life Markings",
+   "o": "devin"
+  },
   "the-living-dark": {
    "n": "The Living Dark",
    "o": "devin"
@@ -1519,6 +1547,10 @@
    "n": "The Rotting Were-bear",
    "o": "devin"
   },
+  "the-salute-of-the-kindred": {
+   "n": "The Salute of the Kindred",
+   "o": "devin"
+  },
   "the-scarab-swarm": {
    "n": "The Scarab Swarm",
    "o": "devin"
@@ -1545,6 +1577,10 @@
   },
   "the-shiokian-altar": {
    "n": "The Shiokian Altar",
+   "o": "devin"
+  },
+  "the-shiokian-archdruid-s-sigil": {
+   "n": "The Shiokian Archdruid’s Sigil",
    "o": "devin"
   },
   "the-shiokian-druids": {
@@ -1610,6 +1646,10 @@
   },
   "the-swords-of-mano": {
    "n": "The Swords of Mano",
+   "o": "devin"
+  },
+  "the-telorin-clef": {
+   "n": "The Telorin Clef",
    "o": "devin"
   },
   "the-thinking-pools": {
@@ -1853,6 +1893,7 @@
   "Amberhill": "amberhill",
   "Amora": "amora",
   "Anahita": "anahita",
+  "Andos": "andos",
   "Annbokar": "annbokar",
   "Anoram": "rallice-anoram",
   "Anoram’s Trust": "anoram-s-trust",
@@ -1929,6 +1970,7 @@
   "Dragonguard of Nathalor": "dragonguard-of-nathalor",
   "Dragonlords": "dragonlords",
   "Dragonslayers of Raim": "dragonslayers-of-raim",
+  "Druid’s Instruction": "druid-s-instruction",
   "Eig": "eig",
   "Elemental": "elemental-instruction",
   "Elemental Instruction": "elemental-instruction",
@@ -2213,6 +2255,7 @@
   "The Battle Cant": "the-battle-cant",
   "The Beastmaster": "the-beastmaster",
   "The Beckoning Bell": "the-beckoning-bell",
+  "The Bewitching Bloom": "the-bewitching-bloom",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Cage over the Pit": "the-cage-over-the-pit",
@@ -2231,12 +2274,15 @@
   "The Embered Sword": "the-embered-sword",
   "The Empire of Raim": "the-empire-of-raim",
   "The Empire of Reim": "the-empire-of-reim",
+  "The Entertainer’s Lute": "the-entertainer-s-lute",
   "The Everdark": "the-everdark",
   "The Extending Blade": "the-extending-blade",
   "The Fade Root": "the-fade-root",
   "The Fading": "the-fading",
   "The Five Paths": "the-five-paths",
   "The Forest Folk": "the-forest-folk",
+  "The Fourth Age": "the-fourth-age",
+  "The Fourth-Rank Spell Scrolls": "the-fourth-rank-spell-scrolls",
   "The Fragments of the God Stone": "the-fragments-of-the-god-stone",
   "The Giant Scorpions": "the-giant-scorpions",
   "The Glaurfeldt": "the-glaurfeldt",
@@ -2264,6 +2310,7 @@
   "The Knights of Mano": "the-knights-of-mano",
   "The Legions of Shasir": "the-legions-of-shasir",
   "The Librarium": "the-librarium",
+  "The Life Markings": "the-life-markings",
   "The Living Dark": "the-living-dark",
   "The Living Vines": "the-living-vines",
   "The Medallions of Nathalor": "the-medallions-of-nathalor",
@@ -2289,6 +2336,7 @@
   "The Rainbow Coast": "the-rainbow-coast",
   "The Ripping Claw of the Blood Huntress": "the-ripping-claw-of-the-blood-huntress",
   "The Rotting Were-bear": "the-rotting-were-bear",
+  "The Salute of the Kindred": "the-salute-of-the-kindred",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Scouting Arrows": "the-scouting-arrows",
   "The Scroll of True Speech": "the-scroll-of-true-speech",
@@ -2296,6 +2344,7 @@
   "The Shadow Tendrils": "the-shadow-tendrils",
   "The Shifting Sands": "the-shifting-sands",
   "The Shiokian Altar": "the-shiokian-altar",
+  "The Shiokian Archdruid’s Sigil": "the-shiokian-archdruid-s-sigil",
   "The Shiokian Druids": "the-shiokian-druids",
   "The Shiokian Wolves": "the-shiokian-wolves",
   "The Shores of Redemption": "the-shores-of-redemption",
@@ -2312,6 +2361,7 @@
   "The Stone Man": "the-stone-man",
   "The Sunken Fields": "the-sunken-fields",
   "The Swords of Mano": "the-swords-of-mano",
+  "The Telorin Clef": "the-telorin-clef",
   "The Thinking Pools": "the-thinking-pools",
   "The Throne of Stone and Flame": "the-throne-of-stone-and-flame",
   "The Tremor Signs": "the-tremor-signs",

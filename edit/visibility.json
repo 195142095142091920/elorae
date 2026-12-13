@@ -5055,6 +5055,136 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "the-entertainer-s-lute": {
+      "title": "The Entertainer’s Lute",
+      "owner": "devin",
+      "path": "articles/the-entertainer-s-lute.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-bewitching-bloom": {
+      "title": "The Bewitching Bloom",
+      "owner": "devin",
+      "path": "articles/the-bewitching-bloom.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-telorin-clef": {
+      "title": "The Telorin Clef",
+      "owner": "devin",
+      "path": "articles/the-telorin-clef.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "druid-s-instruction": {
+      "title": "Druid’s Instruction",
+      "owner": "devin",
+      "path": "articles/druid-s-instruction.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-fourth-rank-spell-scrolls": {
+      "title": "The Fourth-Rank Spell Scrolls",
+      "owner": "devin",
+      "path": "articles/the-fourth-rank-spell-scrolls.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-shiokian-archdruid-s-sigil": {
+      "title": "The Shiokian Archdruid’s Sigil",
+      "owner": "devin",
+      "path": "articles/the-shiokian-archdruid-s-sigil.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-life-markings": {
+      "title": "The Life Markings",
+      "owner": "devin",
+      "path": "articles/the-life-markings.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-salute-of-the-kindred": {
+      "title": "The Salute of the Kindred",
+      "owner": "devin",
+      "path": "articles/the-salute-of-the-kindred.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-fourth-age": {
+      "title": "The Fourth Age",
+      "owner": "devin",
+      "path": "articles/the-fourth-age.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "andos": {
+      "title": "Andos",
+      "owner": "devin",
+      "path": "articles/andos.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
