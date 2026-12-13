@@ -904,6 +904,10 @@
    "n": "Pethengorom",
    "a": "/assets/Pethengorom.png"
   },
+  "pethengorom-s-protective-prism": {
+   "n": "Pethengorom’s Protective Prism",
+   "o": "devin"
+  },
   "petra-blaine": {
    "n": "Petra Blaine",
    "o": "devin"
@@ -938,6 +942,10 @@
   },
   "rallice-anoram": {
    "n": "Rallice Anoram",
+   "o": "devin"
+  },
+  "rallice-s-cloak": {
+   "n": "Rallice’s Cloak",
    "o": "devin"
   },
   "ramona": {
@@ -1243,6 +1251,14 @@
    "n": "The Bewitching Bloom",
    "o": "devin"
   },
+  "the-bloom-tenders": {
+   "n": "The Bloom Tenders",
+   "o": "devin"
+  },
+  "the-blooms-of-the-celestial-sands": {
+   "n": "The Blooms of the Celestial Sands",
+   "o": "devin"
+  },
   "the-boon-of-the-crimson-moon": {
    "n": "The Boon of the Crimson Moon",
    "o": "devin"
@@ -1257,6 +1273,10 @@
   },
   "the-cage-over-the-pit": {
    "n": "The Cage over the Pit",
+   "o": "devin"
+  },
+  "the-chamber-of-the-fallen": {
+   "n": "The Chamber of the Fallen",
    "o": "devin"
   },
   "the-champions-of-celurna": {
@@ -1479,6 +1499,10 @@
    "n": "The Knights of Mano",
    "o": "devin"
   },
+  "the-last-rites-of-benedine": {
+   "n": "The Last Rites of Benedine",
+   "o": "devin"
+  },
   "the-legions-of-shasir": {
    "n": "The Legions of Shasir",
    "o": "devin"
@@ -1491,12 +1515,20 @@
    "n": "The Life Markings",
    "o": "devin"
   },
+  "the-lightning-glass": {
+   "n": "The Lightning Glass",
+   "o": "devin"
+  },
   "the-living-dark": {
    "n": "The Living Dark",
    "o": "devin"
   },
   "the-living-vines": {
    "n": "The Living Vines",
+   "o": "devin"
+  },
+  "the-magic-of-the-void": {
+   "n": "The Magic of the Void",
    "o": "devin"
   },
   "the-medallions-of-nathalor": {
@@ -1563,6 +1595,10 @@
    "n": "The Pendant of Mintas Fae",
    "o": "devin"
   },
+  "the-phantoms": {
+   "n": "The Phantoms",
+   "o": "devin"
+  },
   "the-pink-leaf": {
    "n": "The Pink Leaf",
    "o": "devin"
@@ -1589,6 +1625,10 @@
   },
   "the-rotting-were-bear": {
    "n": "The Rotting Were-bear",
+   "o": "devin"
+  },
+  "the-ruins-of-akath": {
+   "n": "The Ruins of Akath",
    "o": "devin"
   },
   "the-salute-of-the-kindred": {
@@ -1688,6 +1728,10 @@
    "n": "The Spectral Sorcerer",
    "o": "devin"
   },
+  "the-spectre-king": {
+   "n": "The Spectre King",
+   "o": "devin"
+  },
   "the-standing-stones": {
    "n": "The Standing Stones",
    "o": "devin"
@@ -1702,6 +1746,10 @@
   },
   "the-stone-man": {
    "n": "The Stone Man",
+   "o": "devin"
+  },
+  "the-storms-of-akath": {
+   "n": "The Storms of Akath",
    "o": "devin"
   },
   "the-sunken-fields": {
@@ -1758,6 +1806,10 @@
   },
   "the-voices-of-the-leaf": {
    "n": "The Voices of the Leaf",
+   "o": "devin"
+  },
+  "the-wand-of-protection": {
+   "n": "The Wand of Protection",
    "o": "devin"
   },
   "the-wand-of-tailwind": {
@@ -1847,6 +1899,10 @@
   "vaerek": {
    "n": "Vaerek Rathkin",
    "a": "/assets/Vaerek, At Ease.png"
+  },
+  "vaerek-s-draconic-sight": {
+   "n": "Vaerek’s Draconic Sight",
+   "o": "devin"
   },
   "val-norein": {
    "n": "Val Norein",
@@ -2237,6 +2293,7 @@
   "Perstrin Naba": "perstrin-naba",
   "Perstrin’s Tattoos": "perstrin-s-tattoos",
   "Pethengorom": "pethengorom",
+  "Pethengorom’s Protective Prism": "pethengorom-s-protective-prism",
   "Petra": "petra-blaine",
   "Petra Blaine": "petra-blaine",
   "Phantom Cavern": "phantom-cavern",
@@ -2251,6 +2308,7 @@
   "Raith": "raith",
   "Rallice": "rallice-anoram",
   "Rallice Anoram": "rallice-anoram",
+  "Rallice’s Cloak": "rallice-s-cloak",
   "Ramona": "ramona",
   "Rathalon": "rathalon",
   "Rathkin": "vaerek",
@@ -2344,10 +2402,13 @@
   "The Beastmaster": "the-beastmaster",
   "The Beckoning Bell": "the-beckoning-bell",
   "The Bewitching Bloom": "the-bewitching-bloom",
+  "The Bloom Tenders": "the-bloom-tenders",
+  "The Blooms of the Celestial Sands": "the-blooms-of-the-celestial-sands",
   "The Boon of the Crimson Moon": "the-boon-of-the-crimson-moon",
   "The Breath of Aszurithice": "the-breath-of-aszurithice",
   "The Broken Black Gem": "the-broken-black-gem",
   "The Cage over the Pit": "the-cage-over-the-pit",
+  "The Chamber of the Fallen": "the-chamber-of-the-fallen",
   "The Champions of Celurna": "the-champions-of-celurna",
   "The Chapel of Amora": "the-chapel-of-amora",
   "The Chapel of Astar": "the-chapel-of-astar",
@@ -2403,11 +2464,14 @@
   "The K'bas Forest": "the-k-bas-forest",
   "The Kingdom of Redemption": "the-kingdom-of-redemption",
   "The Knights of Mano": "the-knights-of-mano",
+  "The Last Rites of Benedine": "the-last-rites-of-benedine",
   "The Legions of Shasir": "the-legions-of-shasir",
   "The Librarium": "the-librarium",
   "The Life Markings": "the-life-markings",
+  "The Lightning Glass": "the-lightning-glass",
   "The Living Dark": "the-living-dark",
   "The Living Vines": "the-living-vines",
+  "The Magic of the Void": "the-magic-of-the-void",
   "The Medallions of Nathalor": "the-medallions-of-nathalor",
   "The Mendakes": "the-mendakes",
   "The Mistwood": "the-mistwood",
@@ -2424,6 +2488,7 @@
   "The Oracene": "the-oracene",
   "The Overseer": "the-overseer",
   "The Pendant of Mintas Fae": "the-pendant-of-mintas-fae",
+  "The Phantoms": "the-phantoms",
   "The Pink Leaf": "the-pink-leaf",
   "The Portal Network": "the-portal-network",
   "The Porter's Workshop": "the-porter-s-workshop",
@@ -2431,6 +2496,7 @@
   "The Rainbow Coast": "the-rainbow-coast",
   "The Ripping Claw of the Blood Huntress": "the-ripping-claw-of-the-blood-huntress",
   "The Rotting Were-bear": "the-rotting-were-bear",
+  "The Ruins of Akath": "the-ruins-of-akath",
   "The Salute of the Kindred": "the-salute-of-the-kindred",
   "The Scarab Swarm": "the-scarab-swarm",
   "The Scouting Arrows": "the-scouting-arrows",
@@ -2455,10 +2521,12 @@
   "The Spacious Pouch": "the-spacious-pouch",
   "The Spawn Wars": "the-spawn-wars",
   "The Spectral Sorcerer": "the-spectral-sorcerer",
+  "The Spectre King": "the-spectre-king",
   "The Standing Stones": "the-standing-stones",
   "The Starfolk": "the-starfolk",
   "The Starry Kingdom": "the-starry-kingdom",
   "The Stone Man": "the-stone-man",
+  "The Storms of Akath": "the-storms-of-akath",
   "The Sunken Fields": "the-sunken-fields",
   "The Swords of Mano": "the-swords-of-mano",
   "The Telorin Clef": "the-telorin-clef",
@@ -2473,6 +2541,7 @@
   "The Vestments of Salhinurash": "the-vestments-of-salhinurash",
   "The Vigors": "the-vigors",
   "The Voices of the Leaf": "the-voices-of-the-leaf",
+  "The Wand of Protection": "the-wand-of-protection",
   "The Wand of Tailwind": "the-wand-of-tailwind",
   "The Wildwood": "the-wildwood",
   "The Winter Ghosts": "the-winter-ghosts",
@@ -2498,6 +2567,7 @@
   "Vabaldinur": "vabaldinur",
   "Vaerek": "vaerek",
   "Vaerek Rathkin": "vaerek",
+  "Vaerek’s Draconic Sight": "vaerek-s-draconic-sight",
   "Val Norein": "val-norein",
   "Valash": "imani-valash",
   "Valeburn": "valeburn",

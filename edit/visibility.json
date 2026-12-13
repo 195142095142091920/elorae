@@ -5458,6 +5458,188 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "the-chamber-of-the-fallen": {
+      "title": "The Chamber of the Fallen",
+      "owner": "devin",
+      "path": "articles/the-chamber-of-the-fallen.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-ruins-of-akath": {
+      "title": "The Ruins of Akath",
+      "owner": "devin",
+      "path": "articles/the-ruins-of-akath.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "rallice-s-cloak": {
+      "title": "Rallice’s Cloak",
+      "owner": "devin",
+      "path": "articles/rallice-s-cloak.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-wand-of-protection": {
+      "title": "The Wand of Protection",
+      "owner": "devin",
+      "path": "articles/the-wand-of-protection.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-lightning-glass": {
+      "title": "The Lightning Glass",
+      "owner": "devin",
+      "path": "articles/the-lightning-glass.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-phantoms": {
+      "title": "The Phantoms",
+      "owner": "devin",
+      "path": "articles/the-phantoms.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-bloom-tenders": {
+      "title": "The Bloom Tenders",
+      "owner": "devin",
+      "path": "articles/the-bloom-tenders.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-magic-of-the-void": {
+      "title": "The Magic of the Void",
+      "owner": "devin",
+      "path": "articles/the-magic-of-the-void.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-last-rites-of-benedine": {
+      "title": "The Last Rites of Benedine",
+      "owner": "devin",
+      "path": "articles/the-last-rites-of-benedine.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "vaerek-s-draconic-sight": {
+      "title": "Vaerek’s Draconic Sight",
+      "owner": "devin",
+      "path": "articles/vaerek-s-draconic-sight.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "pethengorom-s-protective-prism": {
+      "title": "Pethengorom’s Protective Prism",
+      "owner": "devin",
+      "path": "articles/pethengorom-s-protective-prism.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-storms-of-akath": {
+      "title": "The Storms of Akath",
+      "owner": "devin",
+      "path": "articles/the-storms-of-akath.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-blooms-of-the-celestial-sands": {
+      "title": "The Blooms of the Celestial Sands",
+      "owner": "devin",
+      "path": "articles/the-blooms-of-the-celestial-sands.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
+    "the-spectre-king": {
+      "title": "The Spectre King",
+      "owner": "devin",
+      "path": "articles/the-spectre-king.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
