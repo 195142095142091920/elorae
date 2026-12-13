@@ -496,6 +496,33 @@
       return t ? files.concat([{ path: A.PATH, text: t }]) : files;
     }).catch(function () { return files; });
   }
+  /* bg1: blob uploads for a commit.
+     - Identical content is uploaded ONCE per commit (the journal and its twin copy are the same ~3 MB:
+       the save used to send it twice) and once per session (a save retried after a race re-sends nothing
+       that GitHub already has: the picture, the catalog, an unchanged twin).
+     - A transient failure (network drop, 5xx, 429, a secondary rate limit) is retried twice with backoff
+       before the save fails; blob creation is idempotent, so retrying can never write anything twice. */
+  var blobSent = new Map();
+  function transientBlobErr(e) {
+    if (!e) return false;
+    if (e.timeout || e.status === undefined || e.status === 0) return true; // network error / abort / deadline
+    return e.status >= 500 || e.status === 429 || (e.status === 403 && /rate limit|abuse|retry/i.test(String(e.message || "")));
+  }
+  function uploadBlob(content) {
+    if (blobSent.has(content)) return blobSent.get(content);
+    var tries = 0;
+    function go() {
+      return api(repoPath("/git/blobs"), { method: "POST", body: { content: content, encoding: "base64" } }).then(function (b) { return b.sha; }, function (e) {
+        if (tries < 2 && transientBlobErr(e)) { tries++; return new Promise(function (r) { setTimeout(r, 900 * tries); }).then(go); }
+        throw e;
+      });
+    }
+    var p = go();
+    blobSent.set(content, p);
+    while (blobSent.size > 6) blobSent.delete(blobSent.keys().next().value); // bounded: a few MB of strings at most
+    p.catch(function () { if (blobSent.get(content) === p) blobSent.delete(content); }); // never cache a failure
+    return p;
+  }
   function commitFiles(files, message, branch, parentSha, opts) {
     branch = branch || BRANCH;
     var parent, baseTree;
@@ -517,8 +544,7 @@
         // { path, delete: true } removes the file in the same commit.
         if (f.delete) { out[k] = { path: f.path, mode: "100644", type: "blob", sha: null }; return one(); }
         var content = f.binary ? (f.contentBase64 || b64EncodeBytes(f.bytes)) : b64EncodeUtf8(f.text);
-        return api(repoPath("/git/blobs"), { method: "POST", body: { content: content, encoding: "base64" } })
-          .then(function (b) { out[k] = { path: f.path, mode: "100644", type: "blob", sha: b.sha }; return one(); });
+        return uploadBlob(content).then(function (sha) { out[k] = { path: f.path, mode: "100644", type: "blob", sha: sha }; return one(); });
       }
       var workers = [];
       for (var w = 0; w < Math.min(6, files.length); w++) workers.push(one());
@@ -529,7 +555,7 @@
       return api(repoPath("/git/commits"), { method: "POST", body: { message: message, tree: t.sha, parents: [parent] } });
     }).then(function (commit) {
       return api(repoPath("/git/refs/heads/" + enc(branch)), { method: "PATCH", body: { sha: commit.sha, force: false } })
-        .then(function () { return learn(files); }).then(function () { return commit; });
+        .then(function () { blobSent.clear(); return learn(files); }).then(function () { return commit; }); // bg1: the next save has other content
     });
   }
 

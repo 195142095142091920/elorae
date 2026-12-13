@@ -2597,26 +2597,42 @@
     if (state.hero && state.hero.pending && !state.hero.viaArts) used.push({ pd: state.hero.pending, hero: true });
     if (state.arts && artsDirty()) state.arts.list.forEach(function (a) { if (a.pending) used.push({ pd: a.pending, art: a }); });
     if (!used.length) return Promise.resolve([]);
+    /* bg1: only the pictures are resized/validated here (once per Save). The catalog entry, the /assets/ path
+       and the files to commit are built by stagePending() on every attempt, from the catalog at the commit
+       that attempt writes on top of. */
+    var seq = Promise.resolve();
+    used.forEach(function (u) {
+      seq = seq.then(function () { return Media.validateFile(u.pd.file); }).then(function (info) {
+        u.info = info;
+        u.blob = info.blob || u.pd.file;
+      });
+    });
+    return seq.then(function () { return { files: [], used: used }; });
+  }
+  /* bg1: the catalog is read at `ref` (the commit this attempt writes on top of), never from an earlier read:
+     a save retried after a race, or made after someone else's Gallery change, can no longer write back an
+     old catalog. Only a missing catalog (404) starts an empty one; any other failure stops the save with its
+     error (it used to fall back to an EMPTY catalog, which the commit would then have written over the real one). */
+  function stagePending(prep, ref) {
+    if (!prep.used.length) return Promise.resolve();
     var who = (state.profile && state.profile.person) || "devin";
-    return E.getFile(Media.CATALOG).then(function (f) { return JSON.parse(f.text); }, function () { return { version: 1, media: {} }; }).then(function (catalog) {
-      var bins = [], seq = Promise.resolve();
-      used.forEach(function (u) {
-        seq = seq.then(function () { return Media.validateFile(u.pd.file); }).then(function (info) {
-          var m = u.pd.meta || {};
-          var prep = Media.prepareUpload(catalog, info, {
-            title: m.title || info.name, tags: m.tags || ["paste"], owner: who, uploadedBy: who,
-            everyone: m.everyone !== false, allowed: m.everyone === false ? [who] : Media.PEOPLE.slice()
-          });
-          catalog = prep.catalog;
-          bins.push(prep.files[1]);
-          u.rel = gallerySrc(prep.entry);
-          u.entry = prep.entry;
-          u.blob = info.blob || u.pd.file;
+    return E.getFile(Media.CATALOG, ref).then(function (f) { return JSON.parse(f.text); }, function (err) {
+      if (err && err.status === 404) return { version: 1, media: {} };
+      throw err;
+    }).then(function (catalog) {
+      var bins = [];
+      prep.used.forEach(function (u) {
+        var m = u.pd.meta || {};
+        var pp = Media.prepareUpload(catalog, u.info, {
+          title: m.title || u.info.name, tags: m.tags || ["paste"], owner: who, uploadedBy: who,
+          everyone: m.everyone !== false, allowed: m.everyone === false ? [who] : Media.PEOPLE.slice()
         });
+        catalog = pp.catalog;
+        bins.push(pp.files[1]);
+        u.rel = gallerySrc(pp.entry);
+        u.entry = pp.entry;
       });
-      return seq.then(function () {
-        return { files: [{ path: Media.CATALOG, text: JSON.stringify(catalog, null, 2) + "\n" }].concat(bins), used: used };
-      });
+      prep.files = [{ path: Media.CATALOG, text: JSON.stringify(catalog, null, 2) + "\n" }].concat(bins);
     });
   }
   // Real paths for the save; returns an undo that puts the in-memory previews back
@@ -4322,7 +4338,9 @@
     };
     p.then(function () {
       return E.retrySave(function () {
-        return E.headSha(E.BRANCH).then(function (sha) { latestRef = sha; return E.getFile(PATH, sha); }).then(attempt);
+        return E.headSha(E.BRANCH).then(function (sha) { latestRef = sha; return E.getFile(PATH, sha); }).then(function (latest) {
+          return stagePending(prep, latestRef).then(function () { return attempt(latest); });
+        });
       }, function (n) { editBar("Someone else saved at the same time \u2014 retrying (" + n + "/3)\u2026", "ee-busy"); });
     }).then(function (done) {
       if (!done) return;
@@ -4382,6 +4400,8 @@
       if (err.race) m = E.RACE_MSG;
       else if (err.conflict || err.status === 409 || (err.status === 422 && /sha|match|fast.forward/i.test(err.message))) m = conflictMsg();
       else if (err.status === 401) m = "Your session expired, so nothing was saved. Keep this tab open, enter again (Edit, then Enter), then press Save again.";
+      /* bg1: a dropped connection, a GitHub 5xx / 429 or a rate limit is not a refusal: say what happened and that nothing is lost */
+      else if (err.timeout || err.status === undefined || err.status === 0 || err.status >= 500 || err.status === 429 || (err.status === 403 && /rate limit|abuse|retry/i.test(String(err.message || "")))) m = "GitHub didn't take the save (" + (err.status ? "error " + err.status : "no answer") + "). Nothing was saved. Your text and pictures are still here \u2014 press Save again.";
       else if (err.status === 403 || err.status === 404) m = "GitHub refused the save (" + err.status + "): the token may lack Contents write access" + (mode === "pr" ? " or Pull requests access" : "") + ". Nothing was saved.";
       else m = err.message || "Save failed. Nothing was saved.";
       editBar(m, "ee-bad-bar");
