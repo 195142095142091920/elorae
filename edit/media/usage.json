@@ -1329,19 +1329,19 @@
     "assets/Kojin.png": [
      "inline"
     ],
-    "assets/Yuo Nanaga.png": [
+    "assets/Hanto Han.png": [
      "inline"
     ],
-    "assets/Hanto Han.png": [
+    "assets/Yuo Nanaga.png": [
      "inline"
     ],
     "assets/Ashforge Kuroishi.png": [
      "inline"
     ],
-    "assets/Kojin, in Redroot Village.png": [
+    "assets/Montmorian in his Chamber .png": [
      "inline"
     ],
-    "assets/Montmorian in his Chamber .png": [
+    "assets/Kojin, in Redroot Village.png": [
      "inline"
     ],
     "assets/Baiji.png": [
@@ -1350,16 +1350,16 @@
     "assets/Pethengorom's Fate.png": [
      "inline"
     ],
-    "assets/cadarinost-falls-to-eig.webp": [
-     "inline"
-    ],
-    "assets/Montmorian Rages.png": [
-     "inline"
-    ],
     "assets/Montmorian and the Alabaster Blade.png": [
      "inline"
     ],
     "assets/Galand's First Flight.png": [
+     "inline"
+    ],
+    "assets/cadarinost-falls-to-eig.webp": [
+     "inline"
+    ],
+    "assets/Montmorian Rages.png": [
      "inline"
     ],
     "assets/Revenant Host.png": [
@@ -1371,19 +1371,16 @@
     "assets/Saoirse In the Burning Canyon.png": [
      "inline"
     ],
-    "assets/pethengorom-the-sagedragon-burns-the-host.png": [
-     "inline"
-    ],
     "assets/old-ruins-in-akath-the-southern.png": [
      "inline"
     ],
     "assets/the-revenant-host-an-unknown-force.png": [
      "inline"
     ],
-    "assets/the-phantoms-enemies-of-the-revenants.png": [
+    "assets/pethengorom-the-sagedragon-burns-the-host.png": [
      "inline"
     ],
-    "assets/pethengorom-casts-a-protective-bubble-to.png": [
+    "assets/the-phantoms-enemies-of-the-revenants.png": [
      "inline"
     ],
     "assets/how-a-dragon-sees-the-world.png": [
@@ -1392,7 +1389,7 @@
     "assets/aszurithice-describes-her-absence-surveying-the.png": [
      "inline"
     ],
-    "assets/rallice-anoram-is-laid-to-rest.png": [
+    "assets/pethengorom-casts-a-protective-bubble-to.png": [
      "inline"
     ],
     "assets/aszurithice-uses-her-draconic-frost-to.png": [
@@ -1401,7 +1398,7 @@
     "assets/king-montmorian-carries-rallice-to-be.png": [
      "inline"
     ],
-    "assets/rallice-anoram-son-of-regnal-anoram.png": [
+    "assets/rallice-anoram-is-laid-to-rest.png": [
      "inline"
     ],
     "assets/the-frozen-mountains-of-the-northernmost.png": [
@@ -1411,6 +1408,9 @@
      "inline"
     ],
     "assets/aszurithice-rimes-the-cliffside-with-draconic.png": [
+     "inline"
+    ],
+    "assets/rallice-anoram-son-of-regnal-anoram.png": [
      "inline"
     ],
     "assets/queen-primwyn-gives-audience-to-the.png": [
@@ -1470,13 +1470,13 @@
     "assets/the-town-of-greymoor-in-the.png": [
      "inline"
     ],
-    "assets/greyguard-talke-rises-as-one-of.png": [
-     "inline"
-    ],
     "assets/a-ruined-chapel-of-astar-provides.png": [
      "inline"
     ],
     "assets/the-twlight-of-the-setting-suns.png": [
+     "inline"
+    ],
+    "assets/greyguard-talke-rises-as-one-of.png": [
      "inline"
     ]
    }
