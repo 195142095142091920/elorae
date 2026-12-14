@@ -3418,7 +3418,14 @@
     window.removeEventListener("click", onNavClick, true);
     window.removeEventListener("beforeunload", onBeforeUnload);
   }
+  /* pv1: a page script may keep part of the editable column out of the document while editing (journal-rise keeps only
+     the chapter on screen, so the browser's caret and selection never walk the hidden rest). The editor asks for the
+     whole column back before anything that reads or rebuilds all of it: save, cancel, leaving edit mode. */
+  var pageHolder = null;
+  function holdPage(on) { if (pageHolder) pageHolder(on); }
   function stopEditing() {
+    holdPage(false);
+    pageHolder = null;
     closeTemplateMenu();
     removeDossierTools();
     if (state.page && state.page.el) {
@@ -3461,6 +3468,7 @@
   }
   function cancelEdit() {
     if (!state.editing) return;
+    holdPage(false);
     // Only rebuild the DOM when something was changed (keeps page scripts' listeners).
     if (state.dirty) {
       if (state.page && state.page.el) state.page.el.innerHTML = state.page.original;
@@ -4272,7 +4280,8 @@
 
   function save() {
     if (!state.editing || state.busy) return;
-    if (!confirmDeadImages()) { editBar("Save cancelled."); return; }
+    holdPage(false);
+    if (!confirmDeadImages()) { holdPage(true); editBar("Save cancelled."); return; }
     state.busy = true;
     var pr = state.profile, mode = P.saveMode(pr);
     var msg = "Edit " + PATH + " via edit mode [edit-mode]";
@@ -4409,7 +4418,7 @@
         E.session.clear(); notify();
         openPanel("Your token expired or was deleted. Make a new one, enter, then press Save again. Your edits are still on the page.", "info");
       }
-    }).then(function () { state.busy = false; });
+    }).then(function () { state.busy = false; if (state.editing) holdPage(true); });
   }
 
   /* ---------------- Init ---------------- */
@@ -4736,5 +4745,5 @@
     setCycle: function (n) { var A = state.arts; if (!A) return; A.cycle = Number(n); state.dirty = state.dirty || artsDirty(); artsNotify(); }
   };
   if (E.staleGuard && E.staleGuard.setHasUnsaved) E.staleGuard.setHasUnsaved(function () { return !!state.editing; }); // sv1
-  window.EloraeEditor = { heroArts: heroArts, gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow };
+  window.EloraeEditor = { heroArts: heroArts, gallerySrc: gallerySrc, addPending: addPending, pendingImgHtml: pendingImgHtml, canUploadArt: canUploadArt, markDirty: markDirty, openGalleryManager: openGalleryManager, openArtPicker: openArtPicker, openArtPanel: openArtPanel, sanitize: sanitize, preserveEntities: preserveEntities, state: state, startEdit: startEdit, save: save, cancel: cancelEdit, path: PATH, openPanel: openPanel, glyph: glyph, tryEnterEdit: tryEnterEdit, onHash: onHash, deleteDialog: deleteDialog, planDelete: planDelete, deleteArticle: deleteArticleFlow, setPageHolder: function (fn) { pageHolder = fn; } };
 })();

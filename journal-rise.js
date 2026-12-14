@@ -118,8 +118,43 @@
     var st = main.querySelector(":scope > p.ee-al-center strong");
     return (st && st.textContent.trim()) || document.title.replace(/\s+-\s+Elorae\s*$/i, "");
   }
+  /* pv1 (D Dec 14 2026: clicking into a line to type froze the page): in edit mode only the chapter on screen stays in
+     the column. The blocks before and after it wait in two fragments, so the browser's caret, selection and line moves
+     never walk the thousands of hidden blocks of the other chapters. Positions (cur.start, a.idx...) still count the
+     whole column. The editor asks for the whole column back before it saves, cancels or leaves edit mode
+     (EloraeEditor.setPageHolder); the nodes go back exactly as they were. */
+  var parked = null; /* { before, after }: DocumentFragments */
+  function base() { return parked ? parked.before.children.length : 0; }
+  function blocks() {
+    var s = Array.prototype.slice;
+    return parked ? s.call(parked.before.children).concat(s.call(main.children), s.call(parked.after.children)) : main.children;
+  }
+  function posOf(n) { return base() + Array.prototype.indexOf.call(main.children, n) + 1; }
+  function release() {
+    if (!parked) return;
+    /* a caret left in the column would make the browser walk all the blocks coming back */
+    var sel = getSelection(); if (sel.rangeCount && main.contains(sel.anchorNode)) sel.removeAllRanges();
+    main.insertBefore(parked.before, main.firstChild);
+    main.appendChild(parked.after);
+    parked = null;
+    mo.takeRecords();
+    renderCss();
+  }
+  function hold() {
+    var b = blocks(), first = b[cur.start - 1], last = b[cur.end - 1];
+    if (!first || !last || (parked && first.parentNode === main && last.parentNode === main)) return;
+    release();
+    var r = document.createRange();
+    r.setStart(main, 0); r.setEndBefore(first);
+    var before = r.extractContents();
+    r.setStartAfter(last); r.setEnd(main, main.childNodes.length);
+    parked = { before: before, after: r.extractContents() };
+    mo.takeRecords();
+  }
+  var holding = false; /* set on entering edit mode, when the editor can ask for the column back */
+
   function scan() {
-    var kids = main.children, list = [], c = null, seen = {};
+    var kids = blocks(), list = [], c = null, seen = {};
     for (var i = 0; i < kids.length; i++) {
       var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? parseHead(n) : null;
       if (m) {
@@ -257,38 +292,41 @@
   var P = "html.jr:not(.jr-classic) body.journal-rise main.read > ";
   function render(keep, ed) {
     if (!cur) { dyn.textContent = ""; return; }
+    if (holding) hold();
     renderCss();
     renderHead(keep, ed);
   }
   /* ep1: the one-chapter view's generated CSS (which children show, edge <br>s, empty paragraphs) */
   function renderCss() {
     if (!cur) { dyn.textContent = ""; return; }
-    var css = P + ":not(:nth-child(n+" + cur.start + "):nth-child(-n+" + cur.end + ")){display:none!important}";
-    if (cur.idx) css += P + ":nth-child(" + cur.idx + "){text-align:center!important;font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
+    var o = base();
+    function nth(i) { return P + ":nth-child(" + (i - o) + ")"; }
+    var css = P + ":not(:nth-child(n+" + (cur.start - o) + "):nth-child(-n+" + (cur.end - o) + ")){display:none!important}";
+    if (cur.idx) css += nth(cur.idx) + "{text-align:center!important;font-size:calc(22px * var(--fs,1.5094))!important;font-style:normal!important;text-align:center;margin-top:0!important;margin-bottom:26px!important;" +
       "padding:0 0 16px!important;border-top:0!important;border-bottom:1px solid rgba(243,238,230,.18)!important;text-shadow:0 1px 14px rgba(0,0,0,.9)}";
     /* Every picture (and its caption line) leaves the text flow: the art is the background slideshow. */
     var hide = [];
-    cur.arts.forEach(function (a) { if (a.keep) return; hide.push(P + ":nth-child(" + a.idx + ")"); if (a.capIdx) hide.push(P + ":nth-child(" + a.capIdx + ")"); });
+    cur.arts.forEach(function (a) { if (a.keep) return; hide.push(nth(a.idx)); if (a.capIdx) hide.push(nth(a.capIdx)); });
     if (hide.length) css += hide.join(",") + "{display:none!important}";
     /* No blank lines at the edges of a paragraph (a trailing/leading <br> where a picture used to sit), no empty paragraphs.
        Done per paragraph by position, so a <br> in the middle of a paragraph is never touched. */
-    var kids = main.children, edge = [], empty = [], artAt = {};
+    var kids = blocks(), edge = [], empty = [], artAt = {};
     cur.arts.forEach(function (a) { if (a.keep) return; artAt[a.idx] = 1; if (a.capIdx) artAt[a.capIdx] = 1; });
     /* a rule that sat next to a picture (or another rule) would leave a stray divider/gap: hide it */
     for (var q = cur.start; q <= cur.end && q <= kids.length; q++) {
       if (kids[q - 1].tagName !== "HR") continue;
       var pv = kids[q - 2], nx2 = kids[q];
-      if (artAt[q - 1] || artAt[q + 1] || (pv && pv.tagName === "HR") || (nx2 && nx2.tagName === "HR") || q === cur.start || q === cur.end) edge.push(P + ":nth-child(" + q + ")");
+      if (artAt[q - 1] || artAt[q + 1] || (pv && pv.tagName === "HR") || (nx2 && nx2.tagName === "HR") || q === cur.start || q === cur.end) edge.push(nth(q));
     }
     for (var k = cur.start; k <= cur.end && k <= kids.length; k++) {
       var pe = kids[k - 1];
       if (!pe || pe.tagName !== "P" || pe.querySelector("img")) continue;
-      if (!pe.textContent.trim() && !pe.children.length) { empty.push(P + ":nth-child(" + k + ")"); continue; }
+      if (!pe.textContent.trim() && !pe.children.length) { empty.push(nth(k)); continue; }
       var lead = 0, trail = 0, nodes = Array.prototype.filter.call(pe.childNodes, function (c) { return c.nodeType === 1 || (c.nodeType === 3 && c.nodeValue.trim()); });
       while (lead < nodes.length && nodes[lead].nodeName === "BR") lead++;
       while (trail < nodes.length - lead && nodes[nodes.length - 1 - trail].nodeName === "BR") trail++;
-      if (lead) edge.push(P + ":nth-child(" + k + ") > br:nth-child(-n+" + lead + ")");
-      if (trail) edge.push(P + ":nth-child(" + k + ") > br:nth-last-child(-n+" + trail + ")");
+      if (lead) edge.push(nth(k) + " > br:nth-child(-n+" + lead + ")");
+      if (trail) edge.push(nth(k) + " > br:nth-last-child(-n+" + trail + ")");
     }
     if (edge.length) css += edge.join(",") + "{display:none}";
     if (empty.length) css += empty.join(",") + "{display:none!important}";
@@ -668,7 +706,7 @@
     var full = edFull; edFull = false;
     if (full) edRescan(); else renderCss();
   }
-  new MutationObserver(function (recs) {
+  var mo = new MutationObserver(function (recs) {
     if (off()) return;
     if (editing()) {
       if (!edFull) for (var r = 0; r < recs.length; r++) if (structural(recs[r])) { edFull = true; break; }
@@ -676,7 +714,8 @@
       return;
     }
     for (var i = 0; i < recs.length; i++) if (recs[i].type === "childList" && recs[i].target === main) { rescan(); return; }
-  }).observe(main, { childList: true, subtree: true, characterData: true });
+  });
+  mo.observe(main, { childList: true, subtree: true, characterData: true });
   window.addEventListener("elorae-content-swapped", rescan);
 
   /* ---------- jr10: editing in the Rise view (journals) ---------- */
@@ -955,16 +994,6 @@
   apCap.addEventListener("input", function () { if (editing() && !off()) { if (!capEl) capBegin(apArts()[apCur]); capWrite(apCap.value); } });
   apCap.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apCap.blur(); } else if (e.key === "Escape") { e.stopPropagation(); apCap.blur(); } });
   apCap.addEventListener("blur", function () { if (editing() && !off()) { capEnd(); apSync(); } else capEl = null; });
-  /* Select all inside the column picks the chapter on screen, never the hidden ones */
-  document.addEventListener("keydown", function (e) {
-    if (!editing() || off() || !cur) return;
-    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || String(e.key).toLowerCase() !== "a") return;
-    if (!(e.target === main || (main.contains && main.contains(e.target)))) return;
-    var kids = main.children, a = kids[(cur.idx || cur.start) - 1], b = kids[Math.min(cur.end, kids.length) - 1];
-    if (!a || !b) return;
-    e.preventDefault();
-    try { var r = document.createRange(); r.setStartBefore(a); r.setEndAfter(b); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (x) {}
-  }, true);
   /* re-read in edit mode: stay on the chapter being edited (by its heading), or move to a chapter just made by typing a heading */
   var edBusy = false;
   function edRescan() {
@@ -978,7 +1007,7 @@
       var sel = window.getSelection && window.getSelection(), an = sel && sel.rangeCount ? sel.anchorNode : null;
       if (an && main.contains(an)) {
         var top = an; while (top && top.parentNode !== main) top = top.parentNode;
-        var ix = top ? Array.prototype.indexOf.call(main.children, top) + 1 : 0;
+        var ix = top ? posOf(top) : 0;
         var inCh = null; chapters.forEach(function (c) { if (ix && ix >= c.start && ix <= c.end && (c.idx || c.start) <= ix) inCh = c; });
         if (inCh && inCh.head && heads.indexOf(inCh.head) < 0) ch = inCh; /* a heading typed just now */
       }
@@ -1007,7 +1036,7 @@
       var sl = getSelection(), an = sl && sl.rangeCount ? sl.anchorNode : null;
       if (an && main.contains(an) && cur) {
         var top = an; while (top && top.parentNode !== main) top = top.parentNode;
-        var ix = top ? Array.prototype.indexOf.call(main.children, top) + 1 : 0;
+        var ix = top ? posOf(top) : 0;
         if (!ix || ix < (cur.idx || cur.start) || ix > cur.end || getComputedStyle(top).display === "none") sl.removeAllRanges();
       }
     } catch (x) {}
@@ -1016,10 +1045,14 @@
     cap.setAttribute("spellcheck", "true"); cap.setAttribute("aria-label", "Background caption"); cap.removeAttribute("aria-hidden");
     clearInterval(dockT); dockT = setInterval(dockSync, 400); dockSync();
     headAt = new WeakMap(); secs.forEach(function (x) { headAt.set(x.el, hText(x.el)); });
+    var E = EE();
+    holding = !!(E && E.setPageHolder);
+    if (holding) E.setPageHolder(function (on) { if (!on) release(); else if (cur) hold(); });
     setMast();
     edRescan(); apRender(); queue();
   }
   function exitEdit() {
+    holding = false; release();
     setAp(false);
     cap.removeAttribute("contenteditable"); cap.removeAttribute("spellcheck"); cap.removeAttribute("aria-label"); cap.setAttribute("aria-hidden", "true");
     clearInterval(dockT); dockT = 0; root.style.removeProperty("--jr-edock");
