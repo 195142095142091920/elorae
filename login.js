@@ -841,6 +841,152 @@ function onGithubFailed(msg) {
 }
 
 applyLogin();
+
+/* Top-left Log out (lo1): a small "Log out" at the top-left corner of the navbar on every page
+   that has the mast and loads login.js. Hidden (opacity 0, hit area kept) until the pointer
+   hovers it or it gets keyboard focus. Touch (hover: none): first tap reveals, second tap logs
+   out; a tap elsewhere hides it again. Shown only when signed in or guest-browsing, never on
+   the login page. Desktop: sits in the left corner, or just right of the sidebar glyph /
+   article INDEX back link when those occupy the corner. Phone: left end of the top (mark) row.
+   Logout reuses the existing #login-logout handler (clears session, guest, secret key -> /login/).
+   Runtime node, data-ee-ui (never saved by the editor). */
+(function () {
+  var ID = "corner-logout";
+  var path = location.pathname || "";
+  if (document.body.classList.contains("login-page")) return;
+  if (/(^|\/)(login|seal)(\.html)?\/?$/i.test(path)) return;
+  var css = document.createElement("style");
+  css.id = "corner-logout-css";
+  css.setAttribute("data-ee-ui", "");
+  css.textContent =
+    "#corner-logout{position:absolute;left:22px;top:0;height:56px;display:inline-flex;align-items:center;margin:0;padding:0 4px;border:0;background:none;appearance:none;-webkit-appearance:none;" +
+    "font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;font-size:calc((11px) * var(--fs,1.5094));font-weight:400;letter-spacing:.16em;text-transform:uppercase;line-height:1;white-space:nowrap;" +
+    "color:#8f8a82;cursor:pointer;opacity:0;transition:opacity .22s ease,color .18s ease;z-index:6;-webkit-tap-highlight-color:transparent}" +
+    "#corner-logout:hover,#corner-logout:focus-visible,#corner-logout.is-shown{opacity:1}" +
+    "#corner-logout:hover,#corner-logout:focus-visible{color:#f3eee6;outline:none}" +
+    "#corner-logout:focus-visible{text-decoration:underline;text-underline-offset:4px}" +
+    "@media (max-width:800px){#corner-logout{left:12px;top:0;height:40px;padding:0 2px;font-size:calc((10px) * var(--fs,1.5094));letter-spacing:.1em}}" +
+    "#corner-logout.corner-logout-icon{left:8px;padding:0 4px}#corner-logout.corner-logout-icon svg{display:block;width:18px;height:18px}" +
+    "@media (prefers-reduced-motion:reduce){#corner-logout{transition:none}}";
+  document.head.appendChild(css);
+
+  function noHover() {
+    try { return window.matchMedia("(hover: none)").matches; } catch (e) { return false; }
+  }
+  function phone() { return window.innerWidth <= 800; }
+  function visible(el) {
+    if (!el) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  /* Phone, Devin: GALLERY starts near the left edge of the top row, so the "Log out" word would
+     run into it. There the button becomes the small door glyph from the nav icon set (same
+     aria-label "Log out"); everywhere else it stays the word. Decided by measuring the word. */
+  var DOOR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 6v15h9z"/><path d="M15 4h5v17h-5"/><circle cx="10.5" cy="13" r=".9" fill="currentColor"/></svg>';
+  function setIcon(btn, on) {
+    if (on && !btn.classList.contains("corner-logout-icon")) { btn.classList.add("corner-logout-icon"); btn.innerHTML = DOOR; }
+    else if (!on && btn.classList.contains("corner-logout-icon")) { btn.classList.remove("corner-logout-icon"); btn.textContent = "Log out"; }
+  }
+  function textWidth(btn) {
+    var probe = document.createElement("span");
+    probe.textContent = "Log out";
+    var cs = getComputedStyle(btn);
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;text-transform:uppercase;left:-9999px;top:0";
+    probe.style.fontFamily = cs.fontFamily; probe.style.fontSize = cs.fontSize; probe.style.letterSpacing = cs.letterSpacing; probe.style.fontWeight = cs.fontWeight;
+    document.body.appendChild(probe);
+    var w = probe.getBoundingClientRect().width + 4;
+    probe.parentNode.removeChild(probe);
+    return w;
+  }
+  function fitPhone(btn) {
+    var bar = btn.parentNode;
+    var base = bar.getBoundingClientRect();
+    var left = base.left + 12;
+    var right = left + textWidth(btn);
+    var limit = Infinity;
+    var items = bar.querySelectorAll(".mark *, .filters a, .filters button");
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      if (el === btn || btn.contains(el) || el.children.length) continue;
+      if (!visible(el)) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top >= base.top + 40 || r.bottom <= base.top) continue; /* only the top row */
+      if (r.left > left && r.left < limit) limit = r.left;
+    }
+    setIcon(btn, right + 8 > limit);
+  }
+  function place(btn) {
+    var bar = btn.parentNode;
+    if (!bar) return;
+    if (phone()) { btn.style.left = ""; btn.style.top = ""; btn.style.height = ""; fitPhone(btn); return; }
+    setIcon(btn, false);
+    var base = bar.getBoundingClientRect();
+    var left = 22;
+    var rt = bar.querySelector(".rail-toggle");
+    if (visible(rt)) left = Math.max(left, rt.getBoundingClientRect().right - base.left + 16);
+    var ab = document.querySelector("body.article .art-back");
+    if (visible(ab)) left = Math.max(left, ab.getBoundingClientRect().right - base.left + 18);
+    btn.style.left = Math.round(left) + "px";
+    /* Vertically centre on the navbar row the left-side controls sit in. */
+    var ref = visible(rt) ? rt : bar;
+    var rr = ref.getBoundingClientRect();
+    btn.style.top = Math.round(rr.top - base.top) + "px";
+    btn.style.height = Math.round(rr.height) + "px";
+  }
+  function ensure() {
+    var who = readLoginWho();
+    var guest = !who && isGuest();
+    var btn = document.getElementById(ID);
+    if (!who && !guest) { if (btn) btn.parentNode.removeChild(btn); return; }
+    var bar = document.querySelector(".mast .topbar") || document.querySelector(".topbar");
+    if (!bar || !bar.closest(".mast")) return;
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = ID;
+      btn.className = "corner-logout";
+      btn.textContent = "Log out";
+      btn.setAttribute("aria-label", "Log out");
+      btn.setAttribute("title", "Log out");
+      btn.setAttribute("data-ee-ui", "");
+      btn.addEventListener("click", function (e) {
+        if (noHover() && !btn.classList.contains("is-shown")) {
+          e.preventDefault();
+          e.stopPropagation();
+          btn.classList.add("is-shown");
+          return;
+        }
+        var lo = document.getElementById("login-logout");
+        if (lo) { lo.click(); return; }
+        clearLoginSession();
+        clearGuest();
+        clearMyKey();
+        location.href = loginHref();
+      });
+      bar.appendChild(btn);
+    }
+    place(btn);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = document.getElementById(ID);
+    if (btn && btn.classList.contains("is-shown") && e.target !== btn && !btn.contains(e.target)) btn.classList.remove("is-shown");
+  }, true);
+  var qt = 0;
+  function later() { if (qt) return; qt = setTimeout(function () { qt = 0; ensure(); }, 50); }
+  ensure();
+  document.addEventListener("DOMContentLoaded", ensure);
+  window.addEventListener("load", function () { ensure(); setTimeout(ensure, 400); });
+  window.addEventListener("resize", later);
+  /* The sidebar glyph / INDEX link are added or shown after load on some pages: re-place. */
+  if (window.MutationObserver) {
+    var mast = document.querySelector(".mast");
+    if (mast) new MutationObserver(later).observe(mast, { childList: true, subtree: true });
+    new MutationObserver(later).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
+})();
 /* Visibility among friends: private pieces shared beyond their owner (edit/visibility.json). */
 (function () {
   if (window.__visGate || !document.head) return;
