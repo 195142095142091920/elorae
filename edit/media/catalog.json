@@ -3981,6 +3981,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "rallice-and-corvyr-speak-on-the-road": {
+      "path": "assets/rallice-and-corvyr-speak-on-the-road.webp",
+      "title": "Rallice and Corvyr Speak on the Road",
+      "tags": [
+        "Rallice and Corvyr Speak on the Road"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-14T00:50:40.813Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
