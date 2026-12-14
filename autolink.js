@@ -59,52 +59,64 @@
     var t = map.terms, k = word.replace(/\u2019/g, "'");
     return t[word] || t[k] || t[word.replace(/'/g, "\u2019")] || "";
   }
-  function linkIn(scope) {
-    var list = [], w = doc.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
-      if (!t.nodeValue || t.nodeValue.length < 3 || !/[A-Z\u00C0-\u00DE]/.test(t.nodeValue)) return NodeFilter.FILTER_REJECT;
-      var p = t.parentElement;
-      return !p || p.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-    } });
-    while (w.nextNode()) list.push(w.currentNode);
-    var n = 0;
-    list.forEach(function (t) {
-      var s = t.nodeValue, m, last = 0, frag = null;
-      rx.lastIndex = 0;
-      while ((m = rx.exec(s))) {
-        var start = m.index + m[1].length, word = m[2], slug = slugFor(word);
-        if (!slug) continue;
-        frag = frag || doc.createDocumentFragment();
-        if (start > last) frag.appendChild(doc.createTextNode(s.slice(last, start)));
-        var a = doc.createElement("a");
-        a.className = "al-link"; a.href = "/articles/" + slug + "/";
-        a.textContent = word;
-        frag.appendChild(a); n++;
-        last = start + word.length;
-        rx.lastIndex = last;
-      }
-      if (!frag) return;
-      if (last < s.length) frag.appendChild(doc.createTextNode(s.slice(last)));
-      t.parentNode.replaceChild(frag, t);
-    });
+  function accept(t) {
+    if (!t.nodeValue || t.nodeValue.length < 3 || !/[A-Z\u00C0-\u00DE]/.test(t.nodeValue)) return false;
+    var p = t.parentElement;
+    return !!p && !p.closest(SKIP);
+  }
+  function linkText(t) {
+    var s = t.nodeValue, m, last = 0, frag = null, n = 0;
+    rx.lastIndex = 0;
+    while ((m = rx.exec(s))) {
+      var start = m.index + m[1].length, word = m[2], slug = slugFor(word);
+      if (!slug) continue;
+      frag = frag || doc.createDocumentFragment();
+      if (start > last) frag.appendChild(doc.createTextNode(s.slice(last, start)));
+      var a = doc.createElement("a");
+      a.className = "al-link"; a.href = "/articles/" + slug + "/";
+      a.textContent = word;
+      frag.appendChild(a); n++;
+      last = start + word.length;
+      rx.lastIndex = last;
+    }
+    if (!frag) return 0;
+    if (last < s.length) frag.appendChild(doc.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag, t);
     return n;
   }
+  function linkIn(node) {
+    if (node.nodeType === 3) return accept(node) ? linkText(node) : 0;
+    var list = [], w = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return accept(t) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    while (w.nextNode()) list.push(w.currentNode);
+    return list.reduce(function (n, t) { return n + linkText(t); }, 0);
+  }
+  /* lp1 (Dec 14 2026): the page's top-level blocks are linked in short idle slices instead of one long task (about 1s on
+     a phone for the Journal), in page order; the links made are the same. A newer run, off() or edit mode ends a pass. */
+  var pass = 0;
   function run() {
     scheduled = 0;
     if (stopped || editing() || !map) return;
     var t0 = performance.now();
     if (!build()) return;
-    var n = 0;
-    Array.prototype.forEach.call(doc.querySelectorAll(SCOPE), function (s) { n += linkIn(s); });
-    root.setAttribute("data-autolinked", String(n + (+root.getAttribute("data-autolinked") || 0)));
-    stats.links = n; stats.ms = Math.round((performance.now() - t0) * 10) / 10;
+    var me = ++pass, blocks = [], i = 0, n = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll(SCOPE), function (s) { blocks.push.apply(blocks, s.childNodes); });
+    (function slice() {
+      if (me !== pass || stopped || editing()) return;
+      var until = performance.now() + 8;
+      while (i < blocks.length && performance.now() < until) n += linkIn(blocks[i++]);
+      if (i < blocks.length) { idle(slice); return; }
+      root.setAttribute("data-autolinked", String(n + (+root.getAttribute("data-autolinked") || 0)));
+      stats.links = n; stats.ms = Math.round((performance.now() - t0) * 10) / 10;
+    })();
   }
+  function idle(f) { return (window.requestIdleCallback || function (g) { return setTimeout(g, 1); })(f, { timeout: 400 }); }
   function later() {
     if (scheduled) return;
-    var ric = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
-    scheduled = ric(run, { timeout: 400 });
+    scheduled = idle(run);
   }
   // Remove every generated link (text is put back exactly as it was).
   function off() {
+    pass++;
     var parents = [];
     Array.prototype.forEach.call(doc.querySelectorAll("a.al-link"), function (a) {
       var p = a.parentNode; if (!p) return;

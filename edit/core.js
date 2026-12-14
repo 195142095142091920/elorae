@@ -375,11 +375,22 @@
   }
   // sg2: the copy the page was built from (force-cache) AND a fresh read right now: a browser cache
   // holding an older copy must not make an up-to-date page look stale.
-  var baseline = (/\.html$/.test(PAGE) ? Promise.all([servedText("force-cache"), servedText("no-store")]) : Promise.resolve([])).then(function (two) {
-    var texts = two.filter(function (x) { return x != null; }), t = texts.length ? texts[0] : null;
-    try { var o = JSON.parse(localStorage.getItem("elorae-edit-recent") || "null"); PAGES.forEach(function (p) { var e = o && o.files && o.files[p]; if (e && typeof e.text === "string") texts.push(e.text); }); } catch (e) {}
-    return Promise.all(texts.map(blobSha)).then(function (shas) { shas.forEach(function (x) { if (x) known[x] = 1; }); return t != null; });
-  }).catch(function () { return false; });
+  // lp1 (Dec 14 2026): the two reads wait until the page has loaded and gone idle (or the first guarded write, if
+  // sooner), so they no longer compete with the page's own load (3 MB for the Journal). The editor's own recent saves
+  // are taken now, before recent.js prunes them.
+  var recentTexts = [];
+  try { var o = JSON.parse(localStorage.getItem("elorae-edit-recent") || "null"); PAGES.forEach(function (p) { var e = o && o.files && o.files[p]; if (e && typeof e.text === "string") recentTexts.push(e.text); }); } catch (e) {}
+  var baselineP = null;
+  function baseline() {
+    return baselineP || (baselineP = (/\.html$/.test(PAGE) ? Promise.all([servedText("force-cache"), servedText("no-store")]) : Promise.resolve([])).then(function (two) {
+      var texts = two.filter(function (x) { return x != null; }), t = texts.length ? texts[0] : null;
+      return Promise.all(texts.concat(recentTexts).map(blobSha)).then(function (shas) { shas.forEach(function (x) { if (x) known[x] = 1; }); return t != null; });
+    }).catch(function () { return false; }));
+  }
+  (function () {
+    function soon() { (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(baseline, { timeout: 2000 }); }
+    if (document.readyState === "complete") soon(); else window.addEventListener("load", soon, { once: true });
+  })();
   function tracked(path) { return PAGES.indexOf(path) >= 0; }
   function stalePill() {
     if (document.getElementById("ee-stale")) return;
@@ -424,7 +435,7 @@
   function guardShas(list) {
     if (staleHit) return new Promise(function () {});
     if (!list.length) return Promise.resolve();
-    return baseline.then(function (have) {
+    return baseline().then(function (have) {
       if (!have) return; // could not read what the page was built from: do not block saves
       var bad = list.filter(function (x) { return x.sha && !known[x.sha]; });
       window.__eeStaleInfo = { at: new Date().toISOString(), page: PAGE, known: Object.keys(known), main: list }; // sg2: for diagnosis
@@ -649,7 +660,7 @@
     closePhoneRail: closePhoneRail,
     tokenKind: tokenKind, TOKEN_LINKS: TOKEN_LINKS, OWNER: owner,
     REPO: REPO, BRANCH: BRANCH, API: API, ROOT: ROOT,
-    pagePath: pagePath, staleGuard: { baseline: function () { return baseline; }, known: known, check: guardShas, setHasUnsaved: function (fn) { staleApi.hasUnsaved = fn; } }, __reload: function () { location.reload(); }, session: session, api: api, repoPath: repoPath,
+    pagePath: pagePath, staleGuard: { baseline: baseline, known: known, check: guardShas, setHasUnsaved: function (fn) { staleApi.hasUnsaved = fn; } }, __reload: function () { location.reload(); }, session: session, api: api, repoPath: repoPath,
     getFile: getFile, listDir: listDir, listTree: listTree, putFile: putFile, headSha: headSha, commitFiles: commitFiles, isRace: isRace, retrySave: retrySave, RACE_MSG: RACE_MSG, loadJSON: loadJSON, loadScript: loadScript,
     b64EncodeUtf8: b64EncodeUtf8, b64EncodeBytes: b64EncodeBytes, b64DecodeUtf8: b64DecodeUtf8,
     loginWho: function () { return readPhraseWho(); }

@@ -11,6 +11,13 @@
 html:not(.jr-done) body.journal-rise main.read,
 html:not(.jr-done) body.journal-rise aside.toc { opacity: 0; animation: jr-show 0s 2.5s forwards; }
 @keyframes jr-show { to { opacity: 1; } }
+/* lp1 (Dec 14 2026): until journal-rise.js has picked the chapter (html.jr-done, or its 3s failsafe), the column's blocks stay
+   out of layout instead of laying out all ~14,000; if the script never arrives they return after 20s. */
+@media (scripting: enabled) {
+  html:not(.jr-done) body.journal-rise main.read > * { display: var(--jr-pre, none) !important; }
+  html:not(.jr-done) body.journal-rise main.read { animation: jr-show 0s 2.5s forwards, jr-pre 0s 20s forwards; }
+}
+@keyframes jr-pre { to { --jr-pre: block; } }
 
 html:not(.jr) .jr-ui, html.jr-classic .jr-ui { display: none !important; }
 

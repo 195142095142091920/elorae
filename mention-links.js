@@ -130,8 +130,9 @@
       });
       nodes.forEach(function (blk) {
         if (blk.tagName !== "P") return;
-        var walker = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
-          return t.parentNode.closest("a") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        /* text outside links: a link's whole subtree is skipped (lp1: was a closest("a") lookup per text node) */
+        var walker = document.createTreeWalker(blk, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+          return n.nodeType === 3 ? NodeFilter.FILTER_ACCEPT : n.tagName === "A" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP; } });
         var list = []; while (walker.nextNode()) list.push(walker.currentNode);
         list.forEach(function (t) {
           var node = t, m;

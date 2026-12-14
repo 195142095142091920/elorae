@@ -26,6 +26,8 @@
   var main = document.querySelector("body.journal-rise main.read");
   function done() { root.classList.add("jr-done"); }
   if (!main) { done(); return; }
+  /* journal-rise.css keeps the column's blocks out of layout until the chapter is chosen; show them after 3s if anything below throws */
+  setTimeout(done, 3000);
   /* A chapter heading reads "Act III, Chapter XLIX" and may carry a subtitle: after a comma/colon/dash on the same line,
      or on its own line (<br> or a block such as <b>) as in "Act III, XLIX<br><b>Nathalor in Darkness</b>". The word
      "Chapter" is optional. headText() turns <br> and block edges into line breaks so lines never run together. */
@@ -183,9 +185,11 @@
   /* Codex / Atlas section pill (jr8): a section heading reached from the pill arrows, the dropdown list or a #section
      link lands 24px below the pill's bottom edge instead of behind it. Read by --jr-sec-top in journal-rise.css. */
   var SEC_GAP = 24;
+  /* write a custom property only when it changes: one on <html> restyles every block of the page */
+  function setVar(n, k, v) { if (n.style.getPropertyValue(k) !== v) n.style.setProperty(k, v); }
   function setSecTop() {
-    if (!TD || getComputedStyle(nav).display === "none") { root.style.removeProperty("--jr-sec-top"); return; }
-    root.style.setProperty("--jr-sec-top", Math.round(nav.getBoundingClientRect().bottom + SEC_GAP) + "px");
+    if (!TD || getComputedStyle(nav).display === "none") { if (root.style.getPropertyValue("--jr-sec-top")) root.style.removeProperty("--jr-sec-top"); return; }
+    setVar(root, "--jr-sec-top", Math.round(nav.getBoundingClientRect().bottom + SEC_GAP) + "px");
   }
   function setMast() {
     var b = mast ? Math.max(0, Math.round(mast.getBoundingClientRect().bottom)) : 0;
@@ -196,7 +200,7 @@
       if (editing() && sb && getComputedStyle(sb).display !== "none") Array.prototype.forEach.call(sb.querySelectorAll("a"), function (x) { var q = x.getBoundingClientRect(); if (q.height) b = Math.max(b, Math.round(q.bottom)); });
       b = Math.min(b, 260);
     }
-    root.style.setProperty("--jr-mast", b + "px");
+    setVar(root, "--jr-mast", b + "px");
     setSecTop();
   }
 
@@ -533,7 +537,7 @@
     lastY = window.scrollY || 0;
     var y = window.scrollY || 0, h = window.innerHeight || 1, max = root.scrollHeight - h;
     var heroT = clamp(y / (h * 0.34));
-    root.style.setProperty("--jr-hero", (1 - heroT).toFixed(3));
+    setVar(hero, "--jr-hero", (1 - heroT).toFixed(3)); /* on .jr-hero, its only user */
     veil.style.opacity = (clamp(y / (h * 0.75)) * 0.72).toFixed(3);
     if (reduced.matches && slides.length > 1) {
       /* reduced motion: no timed cycling; the picture follows how far you have read */
@@ -833,14 +837,14 @@
       label: "Add", icon: "plus", person: person, upload: !!(E.canUploadArt && E.canUploadArt()),
       onPick: function (entry) {
         var src = E.gallerySrc ? E.gallerySrc(entry) : "/" + entry.path;
-        apInsert('<img src="' + escAttr(src) + '" alt="' + escAttr(entry.title || "") + '">');
+        apInsert('<img src="' + escAttr(src) + '" alt="' + escAttr(entry.title || "") + '" loading="lazy">'); /* in-text copy is hidden behind the background layer */
         setAp(true);
       },
       onFile: function (file, meta) {
         if (!E.addPending || !E.pendingImgHtml) return Promise.resolve(false);
         var nm = (meta && meta.title) || String(file.name || "Art").replace(/\.[^.\/]+$/, "");
         return E.addPending(file, { title: nm, alt: nm, tags: (meta && meta.tags && meta.tags.length) ? meta.tags : ["journal"], everyone: !meta || meta.everyone !== false })
-          .then(function (pd) { apInsert(E.pendingImgHtml(pd)); setAp(true); return true; });
+          .then(function (pd) { apInsert(E.pendingImgHtml(pd).replace(/^<img /, '<img loading="lazy" ')); setAp(true); return true; });
       }
     });
   }
