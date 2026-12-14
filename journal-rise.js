@@ -311,7 +311,6 @@
     startShow(keep);
     /* ep1: a re-read while editing (ed) leaves the scroll-driven bits to the next frame instead of forcing a layout of the
        whole journal on every keystroke */
-    if (!ed) fitPill(); /* dw1: view mode only here; edit re-reads run on every keystroke */
     if (ed) queue(); else update();
     if (editing()) apRender();
   }
@@ -355,7 +354,6 @@
     var pv = i > 0 ? secs[i - 1] : null, nx = i < secs.length - 1 ? secs[i + 1] : null;
     nav.classList.remove("jr-solo");
     arrow(prevA, pv && { href: pv.href, label: pv.label }, "Previous section"); arrow(nextA, nx && { href: nx.href, label: nx.label }, "Next section");
-    fitPill(); /* dw1 */
   }
   function buildTocList() {
     list.innerHTML = "";
@@ -393,31 +391,20 @@
     list.classList.toggle("jr-ptop", ptop);
     if (ptop) { list.insertBefore(more, list.firstChild); if (home) list.insertBefore(home, more.nextSibling); }
     else { list.appendChild(more); if (home) list.appendChild(home); }
-    fitPill();
   }
   /* Private journals the viewer may see: copies of the rail's links (same private/data-owner
      gating; vis-gate.js may reveal more after load, so refreshed on every open). */
-  /* dw1: one width for the pill = the width its longest name needs, so the arrows beside it never move when the
-     chapter / section changes. Measured with the pill at its natural width (names that could show in the pill: the
-     current one, the chapter / tab / section rows, and the Codex page name shown before the first section). The
-     CSS max-widths still cap it on phones and in edit mode. */
-  var fitSig = "";
-  function fitPill(force) {
-    if (!sum.firstElementChild) return;
-    var names = [sum.textContent], key;
-    Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) {
-      if (a.classList.contains("jr-pj") || a.classList.contains("jr-home")) return;
-      names.push(a.textContent.replace(/\s+/g, " ").trim());
-    });
+  /* dw1: the pill is as wide as the longest name in its list, so the arrows beside it stay put. All names are measured
+     together in one probe (one layout) whenever the list is built in view mode; edit-mode re-reads keep the width. */
+  function fitPill() {
+    var names = Array.prototype.map.call(list.querySelectorAll("a:not(.jr-home)"), function (a) { return a.textContent; });
     if (TD) names.push(tocName());
-    key = names.join("\u0001") + "|" + (TD ? 1 : 0);
-    if (key === fitSig && !force) return;
-    fitSig = key;
-    var sp = sum.firstElementChild, keep = sp.textContent, w = 0;
-    sum.classList.remove("jr-fixed");
-    names.forEach(function (t) { sp.textContent = t; w = Math.max(w, sum.getBoundingClientRect().width); });
-    sp.textContent = keep;
-    if (w > 0) { nav.style.setProperty("--jr-ddw", (Math.ceil(w) + 1) + "px"); sum.classList.add("jr-fixed"); }
+    var probe = el("div", "jr-probe"), w = 0;
+    names.forEach(function (t) { var n = document.createElement("span"); n.textContent = t; probe.appendChild(n); });
+    nav.appendChild(probe);
+    Array.prototype.forEach.call(probe.children, function (n) { w = Math.max(w, n.getBoundingClientRect().width); });
+    probe.remove();
+    if (w) nav.style.setProperty("--jr-slw", Math.ceil(w) + "px");
   }
   function refreshMore() {
     var more = list.querySelector(".jr-more"); if (!more) return;
@@ -599,7 +586,8 @@
     if (!chapters.length) { root.classList.remove("jr"); dyn.textContent = ""; done(); return false; }
     buildList();
     root.classList.add("jr");
-    if (!ed) setMast(); /* ep1: not on an edit re-read (the mast's own ResizeObserver keeps it current) */
+    /* ep1: not on an edit re-read (the mast's own ResizeObserver keeps it current); the pill width is only re-fitted in view mode too */
+    if (!ed) { setMast(); fitPill(); }
     return true;
   }
 

@@ -167,12 +167,10 @@ html.jr:not(.jr-classic).jr-noart body.rise-page main.read { margin-top: 0 !impo
 html.jr.jr-tdd:not(.jr-classic) body.rise-page aside.toc { display: none !important; }
 html.jr.jr-tdd:not(.jr-classic) .topbar .rail-toggle { display: none !important; }
 .jr-nav.jr-tdd .jr-dd > summary { max-width: min(54vw, 520px); }
-.jr-nav .jr-sl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-/* dw1: the chapter / journal / section pill keeps one width, so the arrows beside it stay put when the name changes.
-   journal-rise.js sets --jr-ddw to the width the longest name in that dropdown needs; the existing max-widths still cap it
-   (phones: both arrows stay on screen, a longer name ends in "..."). The name is centred, the caret stays at the right. */
-.jr-nav .jr-dd > summary.jr-fixed { width: var(--jr-ddw); }
-.jr-nav .jr-dd > summary.jr-fixed .jr-sl { flex: 1 1 auto; text-align: center; }
+/* dw1: the name takes the width of the longest name in the dropdown (--jr-slw, set by journal-rise.js), so the arrows stay put;
+   the max-widths below still cap it and a longer name ends in "..." */
+.jr-nav .jr-sl { width: var(--jr-slw, auto); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.jr-probe { position: fixed; visibility: hidden; white-space: nowrap; pointer-events: none; }
 .jr-nav.jr-tdd .jr-list { width: max-content; min-width: 200px; max-width: min(92vw, 440px); }
 .jr-nav.jr-tdd .jr-list a { white-space: normal; text-transform: none; letter-spacing: .04em; line-height: 1.35; }
 .jr-nav.jr-tdd .jr-list a.on::before { display: inline-block; }
