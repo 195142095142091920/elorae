@@ -4021,6 +4021,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "the-bubbling-vial": {
+      "path": "assets/the-bubbling-vial.webp",
+      "title": "The Bubbling Vial",
+      "tags": [
+        "The Bubbling Vial"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-15T20:13:46.117Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
