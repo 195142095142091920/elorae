@@ -4001,6 +4001,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "magara-township": {
+      "path": "assets/magara-township.webp",
+      "title": "Magara Township",
+      "tags": [
+        "Magara Township"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-15T15:51:43.892Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
