@@ -124,6 +124,57 @@
      whole column. The editor asks for the whole column back before it saves, cancels or leaves edit mode
      (EloraeEditor.setPageHolder); the nodes go back exactly as they were. */
   var parked = null; /* { before, after }: DocumentFragments */
+  /* Chapter identities held for the current edit session. Each record is the heading node plus the nodes beside it. */
+  var editIds = null;
+  function keptHead(n) {
+    if (!editIds) return null;
+    for (var i = 0; i < editIds.length; i++) {
+      var k = editIds[i];
+      if (k.used) continue;
+      if (k.head === n || (k.after && n.nextSibling === k.after) || (k.before && n.previousSibling === k.before)) {
+        k.used = true;
+        k.head = n;
+        return { act: k.act, num: k.num, sub: k.sub, slug: k.slug };
+      }
+    }
+    return null;
+  }
+  function idHead(n) {
+    var id = String(n.id || "").toLowerCase().replace(/-b$/, "");
+    var p = /^(prologue|[ivxlcdm]+)-([ivxlcdm]+)$/.exec(id);
+    if (!p) return null;
+    var text = headText(n).replace(/\s+/g, " ").trim();
+    return { act: p[1] === "prologue" ? "0" : p[1], num: p[2], sub: text, slug: n.id };
+  }
+  /* Before the editor reads the column to save, a chapter heading whose text no longer names the chapter
+     gets that chapter's slug as its id, so the saved page still lists the chapter after edit mode ends. */
+  function pinHeads() {
+    if (!editIds) return;
+    editIds.forEach(function (k) { k.used = false; });
+    var kids = blocks();
+    for (var i = 0; i < kids.length; i++) {
+      var n = kids[i];
+      if (!/^H[12]$/.test(n.tagName) || parseHead(n)) continue;
+      var m = keptHead(n);
+      if (m && !n.id) n.id = m.slug;
+    }
+  }
+  function rememberHeads() {
+    editIds = chapters.filter(function (c) { return c.head; }).map(function (c) {
+      return { head: c.head, before: c.head.previousSibling, after: c.head.nextSibling, act: c.act, num: c.num, sub: c.sub, slug: c.slug };
+    });
+  }
+  function refreshHeads() {
+    if (!editIds) return;
+    editIds.forEach(function (k) { k.used = false; });
+    chapters.forEach(function (c) {
+      if (!c.head) return;
+      for (var i = 0; i < editIds.length; i++) {
+        var k = editIds[i];
+        if (k.slug === c.slug) { k.head = c.head; k.before = c.head.previousSibling; k.after = c.head.nextSibling; k.sub = c.sub; return; }
+      }
+    });
+  }
   function base() { return parked ? parked.before.children.length : 0; }
   function blocks() {
     var s = Array.prototype.slice;
@@ -155,10 +206,16 @@
 
   function scan() {
     var kids = blocks(), list = [], c = null, seen = {};
+    if (editIds) editIds.forEach(function (k) { k.used = false; });
     for (var i = 0; i < kids.length; i++) {
       var n = kids[i], m = !RP && /^H[12]$/.test(n.tagName) ? parseHead(n) : null;
+      /* Edit mode: a chapter heading keeps the identity it had when edit mode began, even if its text is cleared
+         or rewritten so it no longer reads "Prologue, IV" / "Act III, L". The browser may replace the heading node,
+         so the match is the heading itself or the blocks that sat on either side of it. */
+      if (!m && !RP && /^H[12]$/.test(n.tagName)) m = idHead(n);
+      if (!m && editIds && /^H[12]$/.test(n.tagName)) m = keptHead(n);
       if (m) {
-        var slug = n.id || ((m.act === "0" ? "prologue" : m.act) + "-" + m.num).toLowerCase();
+        var slug = m.slug || n.id || ((m.act === "0" ? "prologue" : m.act) + "-" + m.num).toLowerCase();
         while (seen[slug]) slug += "-b";
         seen[slug] = 1;
         c = { head: n, idx: i + 1, start: i + 1, end: i + 1, slug: slug, act: m.act.toUpperCase(), num: m.num.toUpperCase(), sub: m.sub,
@@ -1013,6 +1070,7 @@
       }
       if (!ch && prevHead) chapters.forEach(function (c) { if (c.head === prevHead) ch = c; });
       cur = ch || bySlug[prevSlug] || chapters[0];
+      refreshHeads();
       render(keep, true);
     } finally { edBusy = false; }
   }
@@ -1047,12 +1105,14 @@
     headAt = new WeakMap(); secs.forEach(function (x) { headAt.set(x.el, hText(x.el)); });
     var E = EE();
     holding = !!(E && E.setPageHolder);
-    if (holding) E.setPageHolder(function (on) { if (!on) release(); else if (cur) hold(); });
+    if (holding) E.setPageHolder(function (on) { if (!on) { release(); pinHeads(); } else if (cur) hold(); });
+    rememberHeads();
     setMast();
     edRescan(); apRender(); queue();
   }
   function exitEdit() {
     holding = false; release();
+    editIds = null;
     setAp(false);
     cap.removeAttribute("contenteditable"); cap.removeAttribute("spellcheck"); cap.removeAttribute("aria-label"); cap.setAttribute("aria-hidden", "true");
     clearInterval(dockT); dockT = 0; root.style.removeProperty("--jr-edock");

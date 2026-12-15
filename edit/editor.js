@@ -3760,6 +3760,17 @@
     if (!/&nbsp;|&#160;|&#xa0;/i.test(rawInner)) html = html.replace(/&nbsp;/g, " ");
     return preserveEntities(html, rawInner);
   }
+  function syncOpenId(open, n) {
+    var id = n.getAttribute("id");
+    if (id && !/^[\w-]+$/.test(id)) id = null;
+    var re = /\sid\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i;
+    var had = re.exec(open);
+    var was = had ? had[1].replace(/^["']|["']$/g, "") : null;
+    if ((id || null) === (was || null)) return open;
+    if (!id) return had ? open.replace(re, "") : open;
+    if (had) return open.replace(re, ' id="' + id + '"');
+    return open.replace(/^<([a-zA-Z][\w-]*)/, '<$1 id="' + id + '"');
+  }
   function emitElement(n, s) {
     var P0 = pageSrc(), T = P0.text;
     var verbatim = T.slice(s.start, s.end);
@@ -3768,6 +3779,7 @@
     if (c0 && c1.all === c0.all) return verbatim;
     var open = T.slice(s.start, s.openEnd), close = T.slice(s.closeStart, s.end);
     if (c0 && c1.cls !== c0.cls) open = rebuildOpenTag(open, n);
+    open = syncOpenId(open, n);
     if (srcIsContainer(s)) return open + emitChildren(n, s) + close;
     if (s.closeStart === s.openEnd && s.end === s.openEnd) return emitNew(n); // void (img etc.)
     var rawInner = T.slice(s.openEnd, s.closeStart);
