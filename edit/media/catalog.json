@@ -4053,14 +4053,9 @@
       "owner": "devin",
       "allowed": [
         "devin",
-        "jack",
-        "jon",
-        "julie",
-        "sawyer",
-        "sylum",
-        "jason"
+        "jack"
       ],
-      "everyone": true
+      "everyone": false
     }
   },
   "hidden": [
