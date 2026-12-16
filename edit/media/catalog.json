@@ -4041,6 +4041,26 @@
         "jason"
       ],
       "everyone": true
+    },
+    "dul-haarnon": {
+      "path": "assets/dul-haarnon.webp",
+      "title": "Dul-Haarnon",
+      "tags": [
+        "Dul-Haarnon"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-16T00:55:00.607Z",
+      "owner": "devin",
+      "allowed": [
+        "devin",
+        "jack",
+        "jon",
+        "julie",
+        "sawyer",
+        "sylum",
+        "jason"
+      ],
+      "everyone": true
     }
   },
   "hidden": [
