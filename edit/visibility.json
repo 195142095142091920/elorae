@@ -6095,6 +6095,19 @@
       "epoch": 0,
       "keys": {},
       "openKey": null
+    },
+    "sindel": {
+      "title": "Sindel",
+      "owner": "devin",
+      "path": "articles/sindel.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
     }
   }
 }
