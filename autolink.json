@@ -1166,6 +1166,9 @@
    "n": "Silver Hole",
    "o": "devin"
   },
+  "sindel": {
+   "n": "Sindel"
+  },
   "sindelvasymor": {
    "n": "Sindelvasymor"
   },
@@ -2518,6 +2521,7 @@
   "Silent City": "silent-city",
   "Silver Forest": "silver-forest",
   "Silver Hole": "silver-hole",
+  "Sindel": "sindel",
   "Sindelvasymor": "sindelvasymor",
   "Sorok": "sorok",
   "Sthistu": "sthistu",
