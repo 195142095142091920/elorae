@@ -4056,6 +4056,20 @@
         "jack"
       ],
       "everyone": false
+    },
+    "sindelvasymors-demise": {
+      "path": "assets/sindelvasymors-demise.webp",
+      "title": "Sindelvasymor's Demise",
+      "tags": [
+        "Sindelvasymor's Demise"
+      ],
+      "uploadedBy": "devin",
+      "date": "2026-12-18T02:25:46.317Z",
+      "owner": "devin",
+      "allowed": [
+        "devin"
+      ],
+      "everyone": false
     }
   },
   "hidden": [

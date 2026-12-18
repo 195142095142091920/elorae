@@ -1167,8 +1167,9 @@
    "o": "devin"
   },
   "sindel": {
-   "n": "Sindel",
-   "o": "devin"
+   "n": "Sindelvasymor",
+   "o": "devin",
+   "a": "/assets/sindelvasymors-demise.webp"
   },
   "sindelvasymor": {
    "n": "Sindelvasymor"
@@ -2522,8 +2523,7 @@
   "Silent City": "silent-city",
   "Silver Forest": "silver-forest",
   "Silver Hole": "silver-hole",
-  "Sindel": "sindel",
-  "Sindelvasymor": "sindelvasymor",
+  "Sindelvasymor's Demise": "sindel",
   "Sorok": "sorok",
   "Sthistu": "sthistu",
   "Sura": "uma-sura",
@@ -2801,6 +2801,10 @@
    "corvyr-norntide",
    "corwin-norntide",
    "marisha-norntide"
+  ],
+  "Sindelvasymor": [
+   "sindel",
+   "sindelvasymor"
   ]
  },
  "reserved": [

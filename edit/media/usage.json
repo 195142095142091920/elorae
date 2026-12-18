@@ -691,6 +691,14 @@
     ]
    }
   },
+  "/articles/sindel/": {
+   "t": "Sindelvasymor",
+   "u": {
+    "assets/sindelvasymors-demise.webp": [
+     "hero"
+    ]
+   }
+  },
   "/articles/sthistu/": {
    "t": "Sthistu",
    "u": {
@@ -1202,6 +1210,9 @@
      "card"
     ],
     "assets/Sen Teloch Ini.png": [
+     "card"
+    ],
+    "assets/sindelvasymors-demise.webp": [
      "card"
     ],
     "assets/darcdressil.webp": [
