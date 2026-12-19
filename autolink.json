@@ -363,6 +363,11 @@
    "n": "Druid’s Instruction",
    "o": "devin"
   },
+  "dul-haarnon": {
+   "n": "Dul-Haarnon",
+   "o": "devin",
+   "a": "/assets/dul-haarnon.webp"
+  },
   "eig": {
    "n": "Eig",
    "o": "devin"
@@ -2265,6 +2270,7 @@
   "Dragonlords": "dragonlords",
   "Dragonslayers of Raim": "dragonslayers-of-raim",
   "Druid’s Instruction": "druid-s-instruction",
+  "Dul-Haarnon": "dul-haarnon",
   "Eig": "eig",
   "Elemental": "elemental-instruction",
   "Elemental Instruction": "elemental-instruction",

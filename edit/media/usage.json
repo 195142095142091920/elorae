@@ -208,6 +208,14 @@
     ]
    }
   },
+  "/articles/dul-haarnon/": {
+   "t": "Dul-Haarnon",
+   "u": {
+    "assets/dul-haarnon.webp": [
+     "hero"
+    ]
+   }
+  },
   "/articles/elraim/": {
    "t": "Elraim",
    "u": {
@@ -1216,6 +1224,9 @@
      "card"
     ],
     "assets/darcdressil.webp": [
+     "card"
+    ],
+    "assets/dul-haarnon.webp": [
      "card"
     ],
     "assets/Haethlin in the Dream .png": [

@@ -54,6 +54,19 @@
       "keys": {},
       "openKey": null
     },
+    "dul-haarnon": {
+      "title": "Dul-Haarnon",
+      "owner": "devin",
+      "path": "articles/dul-haarnon.html",
+      "status": "plaintext",
+      "everyone": false,
+      "allowed": [
+        "devin"
+      ],
+      "epoch": 0,
+      "keys": {},
+      "openKey": null
+    },
     "darmstadt": {
       "title": "Darmstadt",
       "owner": "devin",
