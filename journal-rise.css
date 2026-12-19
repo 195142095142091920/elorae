@@ -332,3 +332,25 @@ html:not(.ee-editing) body.journal-rise main.read > h3.jb-c {
   html:not(.ee-editing) body.journal-rise main.read > .jb-s.jb-bot,
   html:not(.ee-editing) body.journal-rise main.read > .jb-c.jb-bot { padding-bottom: 20px !important; }
 }
+
+/* cv1 (D, Dec 19 2026): private journal chapters (edit/visibility.json "journalChapters"). While a reader other than Devin
+   waits for that list, the column stays unshown past the lp1 failsafe; private chapters' links in the Chapters rail are hidden.
+   Devin: a lock marks private chapters in the dropdown, and the lock / eye button beside the chapter pill flips the chapter
+   on screen between private and public. */
+@media (scripting: enabled) {
+  html.jr-cv-wait:not(.jr-done) body.journal-rise main.read > * { display: none !important; }
+}
+.jr-cv-hide { display: none !important; }
+.jr-cv-btn { box-sizing: border-box; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: #d8d1c5; background: rgba(7,7,7,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(243,238,230,.14); }
+.jr-cv-btn[hidden] { display: none !important; }
+.jr-cv-btn:hover, .jr-cv-btn:focus-visible { color: #fff; border-color: rgba(243,238,230,.4); outline: none; }
+.jr-cv-btn:disabled { opacity: .5; cursor: default; }
+.jr-cv-btn.jr-cv-on { color: #e6c98d; border-color: rgba(230,201,141,.45); }
+.jr-cv-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.jr-list a.jr-cv-priv { color: #b9a98a; }
+.jr-list a .jr-cv-i { width: 11px; height: 11px; margin-left: 7px; vertical-align: -1px; fill: none; stroke: #e6c98d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.jr-cv-msg { position: fixed; z-index: 40; left: 50%; bottom: 28px; transform: translate(-50%, 6px); padding: 7px 14px; border-radius: 999px;
+  background: rgba(7,7,7,.9); border: 1px solid rgba(243,238,230,.18); color: #f3eee6; font: calc(12px * var(--fs,1.5094)) "Helvetica Neue", Helvetica, Arial, sans-serif;
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+.jr-cv-msg.on { opacity: 1; transform: translate(-50%, 0); }

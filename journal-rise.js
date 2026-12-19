@@ -86,7 +86,42 @@
   var ARROW_L = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>';
   var ARROW_R = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg>';
 
-  /* ---------- reading the journal ---------- */
+  /* ---------- cv1: private chapters (Devin, Dec 19 2026) ----------
+     edit/visibility.json "journalChapters" = { "<journal page>": [slugs private to Devin] }. A chapter not listed is public.
+     Everyone but Devin never gets a private chapter: not in the dropdown, the arrows, the foot links or the Chapters rail,
+     and not by #slug (the newest public chapter opens instead). Until the list is known the column stays unshown (lp1), so a
+     private chapter never flashes. Devin sees every chapter, with a lock on the private ones, and a lock / eye button beside
+     the chapter pill flips the chapter on screen; the change is committed to edit/visibility.json through edit/core.js. */
+  var CV_DEVIN = (function () {
+    try { var m = document.cookie.match(/(?:^|;\s*)elorae-(?:login|seal)=([a-z]+)/); if (m) return m[1] === "devin"; } catch (e) {}
+    try { return (localStorage.getItem("elorae-login") || localStorage.getItem("elorae-seal") || "") === "devin"; } catch (e) { return false; }
+  })();
+  function cvPage() {
+    var p = decodeURIComponent(location.pathname).replace(/^\//, "");
+    if (p === "" || /\/$/.test(p)) p += "index.html";
+    else if (!/\.html$/i.test(p)) p += "/index.html";
+    return p.replace(/\/index\.html$/, ".html").replace(/\.html$/, "/index.html");
+  }
+  var CV_LOCK = '<svg class="jr-cv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
+  var CV_EYE = '<svg class="jr-cv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+  var cvKey = cvPage(), cvPriv = null, cvFail = false, cvWait = !CV_DEVIN && !RP;
+  if (cvWait) root.classList.add("jr-cv-wait");
+  function cvList(man) { var l = man && man.journalChapters && man.journalChapters[cvKey]; return Array.isArray(l) ? l : []; }
+  function cvHidden(ch) { return !CV_DEVIN && !!ch && !ch.page && (cvFail || (!!cvPriv && cvPriv.indexOf(ch.slug) >= 0)); }
+  function cvIsPriv(ch) { return !!ch && !!cvPriv && cvPriv.indexOf(ch.slug) >= 0; }
+  /* the chapter to show for a wanted slug: itself when visible, else the newest visible one */
+  function cvPick(slug) {
+    var ch = slug && bySlug[slug];
+    if (ch && !cvHidden(ch)) return ch;
+    for (var i = 0; i < chapters.length; i++) if (!cvHidden(chapters[i])) return chapters[i];
+    return null;
+  }
+  function cvRail() {
+    Array.prototype.forEach.call(document.querySelectorAll("aside.toc .toc-list a[href^='#'], #section-bar a[href^='#']"), function (a) {
+      var sl = a.getAttribute("href").slice(1);
+      a.classList.toggle("jr-cv-hide", !CV_DEVIN && (cvFail || (!!cvPriv && cvPriv.indexOf(sl) >= 0)));
+    });
+  }
   var chapters = [], bySlug = {}, cur = null;
   function artOf(n) {
     var im, cap = "", capEl = null;
@@ -400,6 +435,7 @@
       nav.classList.toggle("jr-solo", !older && !newer && !(cur.page && tabs().length > 1) && chapters.length < 2);
       arrow(prevA, older, "Previous"); arrow(nextA, newer, "Next");
     }
+    cvSync();
     foot.innerHTML = "";
     if (older) foot.appendChild(link(older, "jr-earlier", "\u2039\u2002" + older.label, "Previous, " + older.label));
     if (newer) foot.appendChild(link(newer, "jr-later", newer.label + "\u2002\u203a", "Next, " + newer.label));
@@ -420,6 +456,8 @@
       return { prev: i > 0 ? t[i - 1] : null, next: i >= 0 && i < t.length - 1 ? t[i + 1] : null };
     }
     var o = chapters[cur.pos + 1], n = chapters[cur.pos - 1];
+    while (o && cvHidden(o)) o = chapters[o.pos + 1];
+    while (n && cvHidden(n)) n = chapters[n.pos - 1];
     return { prev: o ? { href: "#" + o.slug, label: o.label } : null, next: n ? { href: "#" + n.slug, label: n.label } : null };
   }
   function link(ch, cls, text, label) {
@@ -469,7 +507,7 @@
       tl.forEach(function (t) { var a = document.createElement("a"); a.href = t.href; a.textContent = t.label; if (t.on) a.className = "on"; list.appendChild(a); });
     }
     chapters.forEach(function (ch) {
-      if (ch.page) return;
+      if (ch.page || cvHidden(ch)) return;
       if (ch.act !== act) { act = ch.act; var h = document.createElement("div"); h.className = "jr-act"; h.textContent = act === "0" ? "Prologue" : "Act " + act; list.appendChild(h); }
       var a = document.createElement("a"); a.href = "#" + ch.slug; a.setAttribute("data-jr", ch.slug);
       /* dd1: "III. XXX · The Title" as number / separator / title spans (same textContent), so a long title wraps under itself */
@@ -479,6 +517,7 @@
         sn.className = "jr-n"; sn.textContent = ch.label.slice(0, si); ss.className = "jr-s"; ss.textContent = " \u00b7 "; st.className = "jr-t"; st.textContent = ch.label.slice(si + 3);
         a.appendChild(sn); a.appendChild(ss); a.appendChild(st);
       } else a.textContent = ch.label;
+      if (CV_DEVIN && cvIsPriv(ch)) { a.classList.add("jr-cv-priv"); a.insertAdjacentHTML("beforeend", CV_LOCK); a.title = "Private"; }
       list.appendChild(a);
     });
     var more = document.createElement("div"); more.className = "jr-more"; more.textContent = GW ? "Journals" : "Private journals"; more.hidden = !GW;
@@ -666,8 +705,10 @@
     return t;
   }
   function go(slug, how) {
-    var ch = bySlug[slug] || chapters[0];
-    if (!ch) return;
+    var ch = cvPick(slug);
+    if (!ch) { cur = null; dyn.textContent = P + "{display:none!important}"; nav.hidden = true; foot.innerHTML = ""; return; }
+    nav.hidden = false;
+    if (ch.slug !== slug && bySlug[slug]) { try { history.replaceState(null, "", "#" + ch.slug); } catch (e) {} }
     cur = ch;
     if (how === "push") { try { history.pushState(null, "", "#" + ch.slug); } catch (e) { location.hash = ch.slug; } }
     render();
@@ -737,7 +778,7 @@
       if (editing()) { edRescan(); return; }
       var keep = cur && cur.slug;
       if (!start()) return;
-      cur = bySlug[keep] || chapters[0];
+      cur = cvPick(keep) || cvPick("");
       render();
     }, 60);
   }
@@ -1133,21 +1174,91 @@
     var keepJ = cur && cur.slug, keepH = cur && cur.head;
     if (!start()) return;
     var chJ = null; if (keepH) chapters.forEach(function (c) { if (c.head === keepH) chJ = c; });
-    cur = chJ || bySlug[keepJ] || chapters[0];
+    cur = (chJ && !cvHidden(chJ)) ? chJ : (cvPick(keepJ) || cvPick(""));
     render();
     queue();
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 
   setMast();
   if (window.ResizeObserver && mast) new ResizeObserver(function () { setMast(); queue(); }).observe(mast);
-  if (start()) {
+  function cvBoot() {
+    if (start()) {
     var first = fromHash();
     go(first || chapters[0].slug, "none");
+    cvRail(); cvSync();
     /* the browser jumps to #iii-xlvii on load; a chapter link opens on its art */
     var reset = function () { if (RP) { setMast(); queue(); return; } if (!userMoved && fromHash() && !editing()) window.scrollTo(0, 0); setMast(); queue(); };
     document.addEventListener("DOMContentLoaded", reset);
     window.addEventListener("load", function () { reset(); setTimeout(reset, 60); });
     done();
+    }
+  }
+  function cvApply(man) { cvPriv = cvList(man); cvRail(); if (cur && cvHidden(cur)) go(cur.slug, "none"); else if (cur) { buildList(); render(); } cvSync(); }
+  var cvLoaded = fetch("/edit/visibility.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  if (cvWait) {
+    /* list unknown: on a failed read every chapter stays hidden for non-Devin readers rather than showing a private one */
+    cvLoaded.then(function (m) { cvPriv = cvList(m); }, function () { cvFail = true; }).then(function () { cvWait = false; root.classList.remove("jr-cv-wait"); cvBoot(); });
+  } else {
+    cvBoot();
+    cvLoaded.then(function (m) { cvApply(m); }).catch(function () {});
+  }
+
+  /* Devin's toggle: one icon button beside the chapter pill (lock = private, eye = public). */
+  var cvBtn = null, cvBusy = false;
+  function cvSync() {
+    if (!cvBtn) return;
+    var ok = CV_DEVIN && !RP && cur && !cur.page && cvPriv !== null;
+    cvBtn.hidden = !ok;
+    if (!ok) return;
+    var p = cvIsPriv(cur);
+    cvBtn.innerHTML = p ? CV_LOCK : CV_EYE;
+    cvBtn.classList.toggle("jr-cv-on", p);
+    cvBtn.setAttribute("aria-pressed", p ? "true" : "false");
+    cvBtn.setAttribute("aria-label", p ? "Private: make public" : "Public: make private");
+    cvBtn.title = p ? "Private" : "Public";
+  }
+  function cvSay(msg, bad) {
+    if (window.EloraeToast && !bad) { window.EloraeToast(msg); return; }
+    var t = document.getElementById("jr-cv-msg");
+    if (!t) { t = el("div", "jr-ui jr-cv-msg"); t.id = "jr-cv-msg"; t.setAttribute("role", "status"); t.setAttribute("data-ee-ui", "1"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(cvSay.t); cvSay.t = setTimeout(function () { t.classList.remove("on"); }, 3000);
+  }
+  function cvSave(slug, makePriv, label) {
+    var E = window.EloraeEdit;
+    if (!E || !E.session || !E.session.get()) { cvSay("Connect GitHub to change chapter visibility", true); return Promise.resolve(); }
+    var path = "edit/visibility.json";
+    return E.retrySave(function () {
+      return E.headSha("main").then(function (sha) {
+        return E.getFile(path, sha).then(function (f) {
+          var man = JSON.parse(f.text), all = man.journalChapters && typeof man.journalChapters === "object" ? man.journalChapters : {};
+          var l = cvList(man).filter(function (x) { return x !== slug; });
+          if (makePriv) l.push(slug);
+          if (l.length) all[cvKey] = l; else delete all[cvKey];
+          if (Object.keys(all).length) man.journalChapters = all; else delete man.journalChapters;
+          var text = JSON.stringify(man, null, 2) + "\n";
+          if (text === f.text) return { man: man, same: true };
+          return E.commitFiles([{ path: path, text: text }], "Visibility: " + label + " \u2192 " + (makePriv ? "Devin only" : "everyone") + " via journal [edit-mode]", "main", sha)
+            .then(function () { return { man: man }; });
+        });
+      });
+    }).then(function (r) {
+      cvPriv = cvList(r.man);
+      buildList(); render(); cvSync();
+      cvSay(label + (makePriv ? " is private" : " is public"));
+    });
+  }
+  if (CV_DEVIN && !RP) {
+    cvBtn = el("button", "jr-cv-btn"); cvBtn.type = "button"; cvBtn.hidden = true; cvBtn.setAttribute("data-ee-ui", "1");
+    nav.appendChild(cvBtn);
+    cvBtn.addEventListener("click", function () {
+      if (cvBusy || !cur || cur.page) return;
+      cvBusy = true; cvBtn.disabled = true;
+      var ch = cur;
+      cvSave(ch.slug, !cvIsPriv(ch), ch.label).catch(function (e) { cvSay((e && e.message) || "Could not save", true); })
+        .then(function () { cvBusy = false; cvBtn.disabled = false; });
+    });
+    cvSync();
   }
 })();
 
